@@ -16,5 +16,6 @@ public abstract class AbstractTanEcon {
 
     public abstract String getMoneyIcon();
 
+    public abstract String getPluginName();
 
 }

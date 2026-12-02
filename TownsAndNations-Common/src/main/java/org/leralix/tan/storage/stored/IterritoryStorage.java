@@ -10,6 +10,10 @@ public interface IterritoryStorage<U extends Territory> {
 
     Map<String, U> getAll();
 
+    default int getNumber() {
+        return getAll().size();
+    }
+
     default boolean isNameUsed(String name){
         return TerritoryUtil.isNameUsed(name, getAll().values());
     }

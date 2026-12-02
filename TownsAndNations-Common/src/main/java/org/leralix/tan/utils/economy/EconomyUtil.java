@@ -109,4 +109,8 @@ public class EconomyUtil {
         removeFromBalance(target, getBalance(target));
         addFromBalance(target, amount);
     }
+
+    public static String getEconomyPluginName(){
+        return econ.getPluginName();
+    }
 }

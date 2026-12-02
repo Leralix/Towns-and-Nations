@@ -68,7 +68,7 @@ public class NoRegionMenu extends BasicGui {
         return iconManager.get(IconKey.BROWSE_REGION_ICON)
                 .setName(Lang.GUI_REGION_BROWSE.translate(tanPlayer))
                 .setDescription(
-                        Lang.GUI_REGION_BROWSE_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getRegionStorage().getAll().size())),
+                        Lang.GUI_REGION_BROWSE_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getRegionStorage().getNumber())),
                         Lang.GUI_REGION_BROWSE_DESC2.get())
                 .setAction(action -> new BrowseTerritoryMenu(player, null, BrowseScope.REGIONS, p -> open()))
                 .asGuiItem(player, langType);

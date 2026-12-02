@@ -73,7 +73,7 @@ public class NoTownMenu extends BasicGui {
         return IconManager.getInstance().get(IconKey.BROWSE_TOWN_ICON)
                 .setName(Lang.GUI_NO_TOWN_JOIN_A_TOWN.translate(tanPlayer))
                 .setDescription(
-                        Lang.GUI_NO_TOWN_JOIN_A_TOWN_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getTownStorage().getNumberOfTown()))
+                        Lang.GUI_NO_TOWN_JOIN_A_TOWN_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getTownStorage().getNumber()))
                 )
                 .setAction(event -> new ApplyToTownMenu(player))
                 .asGuiItem(player, langType);

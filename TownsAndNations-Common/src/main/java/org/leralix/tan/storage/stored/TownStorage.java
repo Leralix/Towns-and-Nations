@@ -24,10 +24,6 @@ public interface TownStorage extends IterritoryStorage<Town> {
 
     Town get(String townId);
 
-    default int getNumberOfTown() {
-        return getAll().size();
-    }
-
     default void checkValidWorlds(){
         for (Town town : new ArrayList<>(getAll().values())) {
             for (TanProperty property : town.getProperties()) {

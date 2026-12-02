@@ -3,7 +3,6 @@ package org.leralix.tan;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.PluginManager;
@@ -54,6 +53,7 @@ import org.leralix.tan.utils.economy.VaultManager;
 import org.leralix.tan.utils.file.FileUtil;
 import org.leralix.tan.utils.gameplay.TANCustomNBT;
 import org.leralix.tan.utils.graphic.TeamUtils;
+import org.leralix.tan.utils.metrics.BstatUtils;
 import org.leralix.tan.utils.text.NameFilter;
 import org.leralix.tan.utils.text.NumberUtil;
 import org.leralix.tan.utils.text.TanChatUtils;
@@ -206,7 +206,7 @@ public class TownsAndNations extends JavaPlugin {
                 "propertyPermissions"
         );
         YamlConfiguration mainConfig = ConfigUtil.saveAndUpdateResource(this, "config.yml", mainBlackList);
-        YamlConfiguration upgradesConfig =  ConfigUtil.saveAndUpdateResource(plugin, "upgrades.yml", List.of("upgrades", "region_upgrades", "nation_upgrades"));
+        YamlConfiguration upgradesConfig = ConfigUtil.saveAndUpdateResource(plugin, "upgrades.yml", List.of("upgrades", "region_upgrades", "nation_upgrades"));
 
         Constants.init(mainConfig, upgradesConfig);
         NameFilter.reload(mainConfig);
@@ -219,7 +219,7 @@ public class TownsAndNations extends JavaPlugin {
 
         getLogger().log(Level.INFO, "[TaN] -Loading Local data");
 
-        if(Constants.isUseRedis()){
+        if (Constants.isUseRedis()) {
             var config = Constants.getRedisConfig();
             playerDataStorage = new PlayerDatabaseStorage(config);
             townStorage = new TownDatabaseStorage(config);
@@ -229,8 +229,7 @@ public class TownsAndNations extends JavaPlugin {
             warStorage = new WarDatabaseStorage(config);
             fortStorage = new FortDatabaseStorage(config);
             claimStorage = new ClaimChunkDatabaseStorage(config);
-        }
-        else {
+        } else {
             playerDataStorage = new PlayerJsonStorage();
             townStorage = new TownDataStorage();
             regionStorage = new RegionDataStorage();
@@ -275,7 +274,7 @@ public class TownsAndNations extends JavaPlugin {
                     regionStorage,
                     nationStorage,
                     localChatStorage
-                    ).register();
+            ).register();
         }
 
         if (Bukkit.getPluginManager().isPluginEnabled("WorldGuard")) {
@@ -283,7 +282,7 @@ public class TownsAndNations extends JavaPlugin {
             WorldGuardManager.getInstance().register();
         }
 
-        if(Bukkit.getPluginManager().isPluginEnabled("LuckPerms")){
+        if (Bukkit.getPluginManager().isPluginEnabled("LuckPerms")) {
             getLogger().log(Level.INFO, "[TaN] -Registering LuckPerms");
             var luckpermAPI = new LuckpermAPI();
             luckpermAPI.createContexts(
@@ -301,7 +300,7 @@ public class TownsAndNations extends JavaPlugin {
 
         TanAPI.register(new InternalAPI(CURRENT_VERSION, this));
 
-        initBStats();
+        BstatUtils.initBStats(this, getLogger(), townStorage, regionStorage, nationStorage);
 
         getLogger().log(Level.INFO, "[TaN] -Registering Tasks");
         saveStats.startSchedule();
@@ -331,20 +330,6 @@ public class TownsAndNations extends JavaPlugin {
         loadedSuccessfully = true;
         getLogger().log(Level.INFO, "[TaN] Plugin loaded successfully");
         getLogger().info("\u001B[33m----------------Towns & Nations------------------\u001B[0m");
-    }
-
-    /**
-     * Initialise BStat if outside a test environment
-     */
-    private void initBStats() {
-        if (!Metrics.class.getPackageName().startsWith("org.leralix.tan")) {
-            return;
-        }
-        try {
-           new Metrics(this, 20527);
-        } catch (IllegalStateException e) {
-            getLogger().log(Level.WARNING, "[TaN] Failed to submit stats to bStats : " + e.getMessage());
-        }
     }
 
     private void loadDB() {
@@ -385,8 +370,7 @@ public class TownsAndNations extends JavaPlugin {
         if (getServer().getPluginManager().getPlugin("Vault") == null) {
             getLogger().log(Level.INFO, "[TaN] -Vault is not detected. Running standalone economy");
             EconomyUtil.register(new TanEconomyStandalone());
-        }
-        else {
+        } else {
             VaultManager.setupVault(getLogger(), playerDataStorage);
         }
     }
