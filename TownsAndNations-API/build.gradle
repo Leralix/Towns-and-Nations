@@ -1,7 +1,6 @@
 import com.vanniktech.maven.publish.SonatypeHost
 
 plugins {
-    id 'java'
     id 'java-library'
     id "com.vanniktech.maven.publish" version "0.31.0"
 }
@@ -9,42 +8,18 @@ plugins {
 group = 'org.leralix.tan-api'
 version = '0.8.0'
 
-
-mavenPublishing {
-    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, true)
-    signAllPublications()
-}
-
-signing {
-    useGpgCmd()
-    sign(publishing.publications)
-}
-
 repositories {
     mavenCentral()
-    gradlePluginPortal()
     maven {
         name = "spigot-repo"
         url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
     }
-    maven {
-        name = "local"
-        url = uri("${rootDir}/../SphereLib/build/repo")
-    }
-
 }
-
-def targetJavaVersion = 25
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+        languageVersion = JavaLanguageVersion.of(25)
     }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    options.release = targetJavaVersion
 }
 
 javadoc {
@@ -56,9 +31,9 @@ dependencies {
     compileOnly 'io.github.leralix:sphere-lib:0.4.6'
 }
 
-
-
 mavenPublishing {
+    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, true)
+    signAllPublications()
     coordinates("io.github.leralix", "tan-api", version)
 
     pom {

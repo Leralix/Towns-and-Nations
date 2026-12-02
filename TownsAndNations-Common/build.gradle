@@ -24,54 +24,28 @@ tasks.build {
 group = 'org.tan'
 version = '1.0.6'
 
-compileJava.options.encoding = 'UTF-8'
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
-
 repositories {
     mavenCentral()
-    mavenLocal()
     maven {
-        name = "spigot-repo"
-        url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
+        name = 'papermc' // paper-api, mockbukkit
+        url = 'https://repo.papermc.io/repository/maven-public/'
     }
     maven {
-        name = "placeholderapi"
-        url = "https://repo.extendedclip.com/content/repositories/placeholderapi/"
-    }
-    maven {
-        name = "sonatype"
-        url = "https://oss.sonatype.org/content/groups/public/"
-    }
-    maven {
-        name = "placeholderapi"
+        name = 'placeholderapi'
         url = 'https://repo.extendedclip.com/content/repositories/placeholderapi/'
     }
     maven {
-        name = 'minecraft-repo'
+        name = 'minecraft-libraries' // authlib
         url = 'https://libraries.minecraft.net/'
     }
     maven {
-        url = 'https://repo.dmulloy2.net/repository/public/'
+        name = 'enginehub' // WorldGuard
+        url = 'https://maven.enginehub.org/repo/'
     }
     maven {
-        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+        name = 'jitpack' // Vault
+        url = 'https://jitpack.io'
     }
-    maven {
-        name = 'WorldGuard'
-        url = "https://maven.enginehub.org/repo/"
-    }
-
-    maven { url = 'https://jitpack.io' } //Vault
-    maven { url = 'https://oss.sonatype.org/content/repositories/snapshots' }
-    maven { url = 'https://oss.sonatype.org/content/repositories/central' }
-    maven {
-        name = 'mockbukkit'
-        url = 'https://repo.papermc.io/repository/maven-public/'
-    }
-
 }
 
 dependencies {
@@ -82,7 +56,9 @@ dependencies {
     compileOnly 'net.luckperms:api:5.4'
     compileOnly "com.github.MilkBowl:VaultAPI:1.7.1"
     compileOnly 'me.clip:placeholderapi:2.11.5'
-    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.9'
+    compileOnly('com.sk89q.worldguard:worldguard-bukkit:7.0.9') {
+        exclude group: 'org.spigotmc' // paper-api already provides it; avoids a capability conflict on the test classpath
+    }
 
     //Implementations
     implementation(project(":TownsAndNations-API"))
@@ -96,27 +72,17 @@ dependencies {
     implementation 'org.xerial:sqlite-jdbc:3.43.2.0'
     implementation 'redis.clients:jedis:7.2.0'
 
-    //Tests
-    testImplementation 'io.github.leralix:sphere-lib:0.6.1'
+    //Tests (compileOnly dependencies are also added to the test classpath, see below)
     testImplementation "org.mockbukkit.mockbukkit:mockbukkit-v26.2:4.116.1"
-    testImplementation  'io.papermc.paper:paper-api:26.2.build.99-stable'
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.mockito:mockito-core:5.7.0'
     testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
-    testImplementation 'me.clip:placeholderapi:2.11.5'
-    testImplementation 'org.xerial:sqlite-jdbc:3.43.2.0'
 }
 
-configurations.configureEach {
-    resolutionStrategy {
-        force 'org.junit.platform:junit-platform-engine:1.10.0'
-        force 'org.junit.platform:junit-platform-launcher:1.10.0'
-        force 'org.junit.jupiter:junit-jupiter-api:5.10.0'
-        force 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
-    }
+configurations {
+    testImplementation.extendsFrom compileOnly
 }
 
 tasks.withType(Test).configureEach {
@@ -125,17 +91,10 @@ tasks.withType(Test).configureEach {
     systemProperty 'user.country', 'US'
 }
 
-def targetJavaVersion = 25
-
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+        languageVersion = JavaLanguageVersion.of(25)
     }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    options.release = targetJavaVersion
 }
 
 processResources {
@@ -146,4 +105,3 @@ processResources {
         expand props
     }
 }
-
