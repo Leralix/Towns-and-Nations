@@ -333,9 +333,15 @@ public class TownsAndNations extends JavaPlugin {
         getLogger().info("\u001B[33m----------------Towns & Nations------------------\u001B[0m");
     }
 
+    /**
+     * Initialise BStat if outside a test environment
+     */
     private void initBStats() {
+        if (!Metrics.class.getPackageName().startsWith("org.leralix.tan")) {
+            return;
+        }
         try {
-            new Metrics(this, 20527);
+           new Metrics(this, 20527);
         } catch (IllegalStateException e) {
             getLogger().log(Level.WARNING, "[TaN] Failed to submit stats to bStats : " + e.getMessage());
         }
