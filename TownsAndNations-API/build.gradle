@@ -34,6 +34,19 @@ repositories {
 
 }
 
+def targetJavaVersion = 25
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = targetJavaVersion
+}
+
 javadoc {
     options.overview = "src/main/javadoc/overview.html"
 }
