@@ -257,6 +257,8 @@ permissions:
       tan.admin.commands.sudo: true
       tan.admin.commands.sudo.other: true
       tan.admin.commands.unclaim: true
+      tan.admin.commands.addupgrade: true
+      tan.admin.commands.removeupgrade: true
       tan.admin.commands.saveall: true
       tan.admin.commands.createBackup: true
       tan.admin.commands.skipday: true
@@ -285,6 +287,14 @@ permissions:
 
   tan.admin.commands.unclaim:
     description: Access to /tanadmin unclaim
+    default: op
+
+  tan.admin.commands.addupgrade:
+    description: Access to /tanadmin addupgrade
+    default: op
+
+  tan.admin.commands.removeupgrade:
+    description: Access to /tanadmin removeupgrade
     default: op
 
   tan.admin.commands.gui:
