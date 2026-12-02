@@ -38,4 +38,9 @@ public class TanEconomyExternal extends AbstractTanEcon {
     public String getMoneyIcon() {
         return externalEconomy.currencyNameSingular();
     }
+
+    @Override
+    public String getPluginName() {
+        return externalEconomy.getName();
+    }
 }

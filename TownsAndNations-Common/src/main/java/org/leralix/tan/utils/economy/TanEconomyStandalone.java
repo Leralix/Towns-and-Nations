@@ -26,4 +26,9 @@ public class TanEconomyStandalone extends AbstractTanEcon{
     public String getMoneyIcon() {
         return Constants.getBaseCurrencyChar();
     }
+
+    @Override
+    public String getPluginName() {
+        return "Towns and Nations - Standalone";
+    }
 }

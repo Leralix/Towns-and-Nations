@@ -30,7 +30,7 @@ public class TanEconomyVault extends TanEconomyStandalone implements Economy {
 
     @Override
     public String getName() {
-        return "Towns and Nations Economy";
+        return "Towns and Nations - Vault integration";
     }
 
     @Override

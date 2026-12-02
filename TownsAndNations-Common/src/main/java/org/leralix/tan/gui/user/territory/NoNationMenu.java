@@ -78,7 +78,7 @@ public class NoNationMenu extends BasicGui {
         return iconManager.get(IconKey.BROWSE_NATION_ICON)
                 .setName(Lang.GUI_NATION_BROWSE.translate(tanPlayer))
                 .setDescription(
-                        Lang.GUI_NATION_BROWSE_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getNationStorage().getAll().size())),
+                        Lang.GUI_NATION_BROWSE_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getNationStorage().getNumber())),
                         Lang.GUI_NATION_BROWSE_DESC2.get()
                 )
                 .setAction(action -> new BrowseTerritoryMenu(player, null, BrowseScope.NATIONS, p -> open()))
