@@ -10,18 +10,10 @@ import java.util.HashMap;
 
 public class TruceStorage extends JsonStorage<HashMap<String, ActiveTruce>> {
 
-    private static TruceStorage instance;
-
-    protected TruceStorage() {
+    public TruceStorage() {
         super("TAN - Truce.json",
                 new TypeToken<HashMap<String, HashMap<String, ActiveTruce>>>() {}.getType(),
                 new GsonBuilder().setPrettyPrinting().create());
-    }
-
-    public static TruceStorage getInstance() {
-        if (instance == null)
-            instance = new TruceStorage();
-        return instance;
     }
 
     public void add(ActiveTruce activeTruce) {

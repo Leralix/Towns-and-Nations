@@ -21,7 +21,6 @@ import org.leralix.tan.lang.LangType;
 import org.leralix.tan.storage.database.transactions.TransactionManager;
 import org.leralix.tan.storage.database.transactions.instance.TerritoryTaxTransaction;
 import org.leralix.tan.utils.gameplay.TerritoryUtil;
-import org.leralix.tan.utils.graphic.TeamUtils;
 import org.leralix.tan.utils.text.StringUtil;
 
 import java.util.*;
@@ -231,7 +230,7 @@ public class RegionData extends TerritoryData implements Region {
     public synchronized void delete() {
         super.delete();
 
-        TeamUtils.updateAllScoreboardColor();
+        TownsAndNations.getPlugin().getTeamUtils().updateAllScoreboardColor();
         TownsAndNations.getPlugin().getRegionStorage().deleteRegion(this);
     }
 

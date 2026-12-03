@@ -1,5 +1,6 @@
 package org.leralix.tan.gui.user.property;
 
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -14,7 +15,6 @@ import org.leralix.tan.listeners.chat.events.ChangeBuildingName;
 import org.leralix.tan.listeners.chat.events.ChangePropertyDescription;
 import org.leralix.tan.listeners.chat.events.ChangePropertyRentPrice;
 import org.leralix.tan.listeners.chat.events.ChangePropertySalePrice;
-import org.leralix.tan.listeners.interact.RightClickListener;
 import org.leralix.tan.listeners.interact.events.property.RelocateSignEvent;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.text.NumberUtil;
@@ -217,7 +217,7 @@ public abstract class PropertyMenus extends BasicGui {
                 .setClickToAcceptMessage(Lang.GUI_GENERIC_CLICK_TO_PROCEED)
                 .setAction(event -> {
                     player.closeInventory();
-                    RightClickListener.register(player, langType, new RelocateSignEvent(propertyData, langType, this));
+                    TownsAndNations.getPlugin().getRightClickListener().register(player, langType, new RelocateSignEvent(propertyData, langType, this));
                 })
                 .asGuiItem(player, langType);
     }

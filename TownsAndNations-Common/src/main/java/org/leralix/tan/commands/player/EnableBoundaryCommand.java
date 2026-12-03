@@ -15,7 +15,10 @@ public class EnableBoundaryCommand extends PlayerSubCommand {
 
     private final PlayerDataStorage playerDataStorage;
 
-    public EnableBoundaryCommand(PlayerDataStorage playerDataStorage) {
+    private final BoundaryRegister boundaryRegister;
+
+    public EnableBoundaryCommand(PlayerDataStorage playerDataStorage, BoundaryRegister boundaryRegister) {
+        this.boundaryRegister = boundaryRegister;
         this.playerDataStorage = playerDataStorage;
     }
 
@@ -52,12 +55,12 @@ public class EnableBoundaryCommand extends PlayerSubCommand {
             TanChatUtils.message(tanPlayer, Lang.SEE_BORDER_COMMAND_DESC.get(getSyntax()));
             return;
         }
-        if (BoundaryRegister.isRegistered(player)) {
+        if (boundaryRegister.isRegistered(player)) {
             TanChatUtils.message(tanPlayer, Lang.DISABLE_BORDER_INFO, SoundEnum.MINOR_GOOD);
         } else {
             TanChatUtils.message(tanPlayer, Lang.ENABLE_BORDER_INFO, SoundEnum.MINOR_GOOD);
         }
-        BoundaryRegister.switchPlayer(player);
+        boundaryRegister.switchPlayer(player);
     }
 }
 

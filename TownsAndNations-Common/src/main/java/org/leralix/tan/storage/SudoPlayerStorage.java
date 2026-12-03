@@ -17,13 +17,13 @@ public class SudoPlayerStorage {
     /**
      * List of UUID of players who are registered in the sudo mode.
      */
-    private static final List<String> sudoPlayersID = new ArrayList<>();
+    private final List<String> sudoPlayersID = new ArrayList<>();
 
     /**
      * Add a player to the sudo list.
      * @param player    Player to add to the sudo list.
      */
-    public static void addSudoPlayer(Player player){
+    public void addSudoPlayer(Player player){
         addSudoPlayer(player.getUniqueId().toString());
     }
 
@@ -31,7 +31,7 @@ public class SudoPlayerStorage {
      * Add a player to the sudo list.
      * @param playerID  ID of player to add to the sudo list.
      */
-   public static void addSudoPlayer(String playerID){
+   public void addSudoPlayer(String playerID){
        sudoPlayersID.add(playerID);
    }
 
@@ -39,7 +39,7 @@ public class SudoPlayerStorage {
      * Remove a player from the sudo list.
      * @param player    Player to remove from the sudo list.
      */
-    public static void removeSudoPlayer(Player player){
+    public void removeSudoPlayer(Player player){
         removeSudoPlayer(player.getUniqueId().toString());
     }
 
@@ -47,7 +47,7 @@ public class SudoPlayerStorage {
      * Remove a player from the sudo list.
      * @param playerID  Player to remove from the sudo list.
      */
-    public static void removeSudoPlayer(String playerID){
+    public void removeSudoPlayer(String playerID){
          sudoPlayersID.remove(playerID);
     }
 
@@ -56,7 +56,7 @@ public class SudoPlayerStorage {
      * @param player    Player to check.
      * @return          True if the player is in the sudo list, false otherwise.
      */
-    public static boolean isSudoPlayer(Player player){
+    public boolean isSudoPlayer(Player player){
         return isSudoPlayer(player.getUniqueId().toString());
     }
 
@@ -65,12 +65,12 @@ public class SudoPlayerStorage {
      * @param playerID  ID of player to check.
      * @return          True if the player is in the sudo list, false otherwise.
      */
-    public static boolean isSudoPlayer(String playerID){
+    public boolean isSudoPlayer(String playerID){
         return sudoPlayersID.contains(playerID);
     }
 
 
-    public static void swap(Player player) {
+    public void swap(Player player) {
         if(sudoPlayersID.contains(player.getUniqueId().toString())){
             removeSudoPlayer(player);
             TanChatUtils.message(player, Lang.SUDO_PLAYER_REMOVED.get(player.getName()), SoundEnum.MINOR_GOOD);
@@ -83,7 +83,7 @@ public class SudoPlayerStorage {
         }
     }
 
-    public static void swap(CommandSender commandSender, Player target) {
+    public void swap(CommandSender commandSender, Player target) {
         if(sudoPlayersID.contains(target.getUniqueId().toString())){
             removeSudoPlayer(target);
             TanChatUtils.message(commandSender, Lang.SUDO_PLAYER_REMOVED.get(target.getName()), SoundEnum.MINOR_GOOD);

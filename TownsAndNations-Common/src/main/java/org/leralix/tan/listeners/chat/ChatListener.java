@@ -15,8 +15,11 @@ public class ChatListener implements Listener {
 
     private final PlayerDataStorage playerDataStorage;
 
-    public ChatListener (PlayerDataStorage playerDataStorage) {
+    private final RightClickListener rightClickListener;
+
+    public ChatListener (PlayerDataStorage playerDataStorage, RightClickListener rightClickListener) {
         this.playerDataStorage = playerDataStorage;
+        this.rightClickListener = rightClickListener;
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -27,7 +30,7 @@ public class ChatListener implements Listener {
         ITanPlayer playerData = playerDataStorage.get(player);
         if (message.equalsIgnoreCase(Lang.CANCEL_WORD.translate(playerData))) {
             TanChatUtils.message(player, Lang.CANCELLED_ACTION.translate(playerData));
-            RightClickListener.removePlayer(player);
+            rightClickListener.removePlayer(player);
             PlayerChatListenerStorage.removePlayer(player);
             event.setCancelled(true);
         }

@@ -12,7 +12,6 @@ import org.leralix.tan.listeners.chat.PlayerChatListenerStorage;
 import org.leralix.tan.listeners.chat.events.CreateTown;
 import org.leralix.tan.listeners.interact.ListenerState;
 import org.leralix.tan.listeners.interact.RightClickListenerEvent;
-import org.leralix.tan.storage.ClaimBlacklistStorage;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.territory.ChunkUtil;
 import org.leralix.tan.utils.text.TanChatUtils;
@@ -54,7 +53,7 @@ public class ChooseCapital extends RightClickListenerEvent {
     }
 
     public ClaimChunkValidationResult test(Chunk chunk){
-        if (ClaimBlacklistStorage.cannotBeClaimed(chunk)) {
+        if (TownsAndNations.getPlugin().getClaimBlacklistStorage().cannotBeClaimed(chunk)) {
             return ClaimChunkValidationResult.failure(Lang.CHUNK_IS_BLACKLISTED.get());
         }
         IClaimedChunk territoryChunk = TownsAndNations.getPlugin().getClaimStorage().get(chunk);

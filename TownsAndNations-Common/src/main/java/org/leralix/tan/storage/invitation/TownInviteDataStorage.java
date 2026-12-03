@@ -4,9 +4,9 @@ import java.util.*;
 
 public class TownInviteDataStorage {
 
-    private static final Map<UUID, ArrayList<String>> townInviteList = new HashMap<>();
+    private final Map<UUID, ArrayList<String>> townInviteList = new HashMap<>();
 
-    public static void addInvitation(UUID playerID, String townId){
+    public void addInvitation(UUID playerID, String townId){
         if(townInviteList.get(playerID) == null){
             ArrayList<String> list = new ArrayList<>();
             list.add(townId);
@@ -17,16 +17,16 @@ public class TownInviteDataStorage {
         }
     }
 
-    public static List<String> getInvitations(UUID playerUUID){
+    public List<String> getInvitations(UUID playerUUID){
         return townInviteList.getOrDefault(playerUUID, new ArrayList<>());
     }
 
 
-    public static void removeInvitation(UUID playerUUID){
+    public void removeInvitation(UUID playerUUID){
         townInviteList.remove(playerUUID);
     }
 
-    public static boolean isInvited(UUID playerUUID, String townID){
+    public boolean isInvited(UUID playerUUID, String townID){
         if(townInviteList.get(playerUUID) == null)
             return false;
         return townInviteList.get(playerUUID).contains(townID);

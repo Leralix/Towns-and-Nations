@@ -5,7 +5,8 @@ import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.leralix.lib.data.SoundEnum;
-import org.leralix.tan.TownsAndNations;
+import org.bukkit.plugin.Plugin;
+import org.leralix.tan.storage.stored.ClaimStorage;
 import org.leralix.tan.data.building.fort.Fort;
 import org.leralix.tan.data.chunk.IClaimedChunk;
 import org.leralix.tan.data.chunk.TerritoryChunk;
@@ -27,14 +28,18 @@ import java.util.UUID;
  */
 public class TeleportationRegister {
 
-    private TeleportationRegister() {
-        throw new IllegalStateException("Utility class");
+    private final Plugin plugin;
+    private final ClaimStorage claimStorage;
+
+    public TeleportationRegister(Plugin plugin, ClaimStorage claimStorage) {
+        this.plugin = plugin;
+        this.claimStorage = claimStorage;
     }
 
     /**
      * This HashMap contains the player's ID and the TeleportationData object.
      */
-    private static final HashMap<UUID, PlannedTeleportation> spawnRegister = new HashMap<>();
+    private final HashMap<UUID, PlannedTeleportation> spawnRegister = new HashMap<>();
 
     /**
      * This method is used to register a player to teleport to a town.
@@ -42,31 +47,31 @@ public class TeleportationRegister {
      * @param player        The player that is teleporting.
      * @param position      The location the player is teleporting to.
      */
-    public static void registerSpawn(ITanPlayer player, Location position) {
+    public void registerSpawn(ITanPlayer player, Location position) {
         spawnRegister.put(player.getID(), new PlannedTeleportation(position));
     }
 
-    public static void removePlayer(ITanPlayer player) {
+    public void removePlayer(ITanPlayer player) {
         spawnRegister.remove(player.getID());
     }
 
-    public static boolean isPlayerRegistered(UUID playerID) {
+    public boolean isPlayerRegistered(UUID playerID) {
         return spawnRegister.containsKey(playerID);
     }
 
-    public static PlannedTeleportation getTeleportationData(UUID playerID) {
+    public PlannedTeleportation getTeleportationData(UUID playerID) {
         return spawnRegister.get(playerID);
     }
 
-    public static PlannedTeleportation getTeleportationData(ITanPlayer tanPlayer) {
+    public PlannedTeleportation getTeleportationData(ITanPlayer tanPlayer) {
         return getTeleportationData(tanPlayer.getID());
     }
 
-    public static PlannedTeleportation getTeleportationData(Player player) {
+    public PlannedTeleportation getTeleportationData(Player player) {
         return getTeleportationData(player.getUniqueId());
     }
 
-    public static void teleportToTerritory(Player player, ITanPlayer tanPlayer, Territory territoryData) {
+    public void teleportToTerritory(Player player, ITanPlayer tanPlayer, Territory territoryData) {
         LangType langType = tanPlayer.getLang();
 
         EnableTownSpawn enableTownSpawn = territoryData.getNewLevel().getStat(EnableTownSpawn.class);
@@ -89,7 +94,7 @@ public class TeleportationRegister {
         }
 
         Chunk chunk = teleportationData.getPosition().getLocation().getChunk();
-        IClaimedChunk claimedChunk = TownsAndNations.getPlugin().getClaimStorage().get(chunk);
+        IClaimedChunk claimedChunk = claimStorage.get(chunk);
 
         if (!(claimedChunk instanceof TerritoryChunk territoryChunk &&
                 territoryChunk.getOwner().equals(territoryData) &&
@@ -108,10 +113,10 @@ public class TeleportationRegister {
 
             registerSpawn(tanPlayer, territoryData.getTeleportationData().getPosition().getLocation());
         }
-        Bukkit.getScheduler().runTaskLater(TownsAndNations.getPlugin(), () -> confirmTeleportation(tanPlayer), secondBeforeTeleport * 20L);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> confirmTeleportation(tanPlayer), secondBeforeTeleport * 20L);
     }
 
-    public static void teleportToFort(Player player, ITanPlayer tanPlayer, Fort fortData) {
+    public void teleportToFort(Player player, ITanPlayer tanPlayer, Fort fortData) {
         LangType langType = tanPlayer.getLang();
 
         Territory territory = fortData.getOwner();
@@ -158,10 +163,10 @@ public class TeleportationRegister {
             location.setYaw(player.getYaw());
             registerSpawn(tanPlayer, location);
         }
-        Bukkit.getScheduler().runTaskLater(TownsAndNations.getPlugin(), () -> confirmTeleportation(tanPlayer), secondBeforeTeleport * 20L);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> confirmTeleportation(tanPlayer), secondBeforeTeleport * 20L);
     }
 
-    public static void confirmTeleportation(ITanPlayer tanPlayer) {
+    public void confirmTeleportation(ITanPlayer tanPlayer) {
 
         if (!spawnRegister.containsKey(tanPlayer.getID())) {
             return;

@@ -41,6 +41,14 @@ import org.leralix.tan.storage.stored.*;
 import org.leralix.tan.storage.stored.database.*;
 import org.leralix.tan.storage.stored.json.*;
 import org.leralix.tan.storage.stored.truce.TruceStorage;
+import org.leralix.tan.data.timezone.TimeZoneManager;
+import org.leralix.tan.storage.stored.json.PremiumStorage;
+import org.leralix.tan.war.capture.CaptureManager;
+import org.leralix.tan.war.cosmetic.BoundaryRegister;
+import org.leralix.tan.storage.invitation.TownInviteDataStorage;
+import org.leralix.tan.storage.SudoPlayerStorage;
+import org.leralix.tan.storage.PlayerAutoClaimStorage;
+import org.leralix.tan.storage.TeleportationRegister;
 import org.leralix.tan.tasks.DailyTasks;
 import org.leralix.tan.tasks.SaveStats;
 import org.leralix.tan.tasks.SecondTask;
@@ -167,6 +175,35 @@ public class TownsAndNations extends JavaPlugin {
 
     private SaveStats saveStats;
 
+    // Former singletons and static storages: their lifetime is now the plugin's (reloads, tests)
+    private TimeZoneManager timeZoneManager;
+
+    private PremiumStorage premiumStorage;
+
+    private ClaimBlacklistStorage claimBlacklistStorage;
+
+    private TruceStorage truceStorage;
+
+    private NewsletterStorage newsletterStorage;
+
+    private CaptureManager captureManager;
+
+    private WorldGuardManager worldGuardManager;
+
+    private TeamUtils teamUtils;
+
+    private BoundaryRegister boundaryRegister;
+
+    private TownInviteDataStorage townInviteDataStorage;
+
+    private SudoPlayerStorage sudoPlayerStorage;
+
+    private PlayerAutoClaimStorage playerAutoClaimStorage;
+
+    private TeleportationRegister teleportationRegister;
+
+    private RightClickListener rightClickListener;
+
     @Override
     public void onEnable() {
         // Plugin startup logic
@@ -210,7 +247,9 @@ public class TownsAndNations extends JavaPlugin {
 
         Constants.init(mainConfig, upgradesConfig);
         NameFilter.reload(mainConfig);
-        ClaimBlacklistStorage.init(mainConfig);
+        claimBlacklistStorage = new ClaimBlacklistStorage(mainConfig);
+        timeZoneManager = new TimeZoneManager();
+        premiumStorage = new PremiumStorage();
         IconManager.getInstance();
         NumberUtil.init();
 
@@ -239,9 +278,10 @@ public class TownsAndNations extends JavaPlugin {
             fortStorage = new FortDataStorage();
             claimStorage = new NewClaimedChunkStorage();
         }
-        chunkClaimValidator = new org.leralix.tan.data.territory.ChunkClaimValidator(claimStorage);
+        chunkClaimValidator = new org.leralix.tan.data.territory.ChunkClaimValidator(claimStorage, claimBlacklistStorage);
         tributeStorage = new TributeJsonStorage();
         currentAttacksStorage = new CurrentAttacksStorage();
+        captureManager = new CaptureManager(playerDataStorage, claimStorage, currentAttacksStorage, fortStorage);
 
         getLogger().log(Level.INFO, "[TaN] -Loading Economy");
         setupEconomy(playerDataStorage);
@@ -249,14 +289,23 @@ public class TownsAndNations extends JavaPlugin {
         localChatStorage = new LocalChatStorage(playerDataStorage, mainConfig.getBoolean("sendPrivateMessagesToConsole", true));
 
         townStorage.checkValidWorlds();
-        NewsletterStorage.getInstance();
-        EventManager.getInstance().registerEvents(new NewsletterEvents());
-        TruceStorage.getInstance();
+        newsletterStorage = new NewsletterStorage(databaseHandler.getDataSource(), playerDataStorage, timeZoneManager);
+        newsletterStorage.clearOldNewsletters();
+        EventManager.getInstance().registerEvents(new NewsletterEvents(newsletterStorage));
+        truceStorage = new TruceStorage();
         FileUtil.setEnable(mainConfig.getBoolean("archiveHistory", false));
         EconomyUtil.init(playerDataStorage);
         TanChatUtils.init(playerDataStorage);
-        TeamUtils.init(playerDataStorage);
+        teamUtils = new TeamUtils(this, playerDataStorage);
         MinimapManager minimapManager = new MinimapManager(playerDataStorage);
+
+        boundaryRegister = new BoundaryRegister();
+        townInviteDataStorage = new TownInviteDataStorage();
+        sudoPlayerStorage = new SudoPlayerStorage();
+        playerAutoClaimStorage = new PlayerAutoClaimStorage();
+        teleportationRegister = new TeleportationRegister(this, claimStorage);
+        rightClickListener = new RightClickListener(playerDataStorage);
+        worldGuardManager = new WorldGuardManager();
 
         this.saveStats = new SaveStats(this);
 
@@ -279,7 +328,7 @@ public class TownsAndNations extends JavaPlugin {
 
         if (Bukkit.getPluginManager().isPluginEnabled("WorldGuard")) {
             getLogger().log(Level.INFO, "[TaN] -Registering WorldGuard");
-            WorldGuardManager.getInstance().register();
+            worldGuardManager.register();
         }
 
         if (Bukkit.getPluginManager().isPluginEnabled("LuckPerms")) {
@@ -305,9 +354,9 @@ public class TownsAndNations extends JavaPlugin {
         getLogger().log(Level.INFO, "[TaN] -Registering Tasks");
         saveStats.startSchedule();
 
-        DailyTasks dailyTasks = new DailyTasks(playerDataStorage, Constants.getDailyTaskHour(), Constants.getDailyTaskMinute());
+        DailyTasks dailyTasks = new DailyTasks(playerDataStorage, Constants.getDailyTaskHour(), Constants.getDailyTaskMinute(), newsletterStorage);
         dailyTasks.scheduleMidnightTask();
-        SecondTask secondTask = new SecondTask(playerDataStorage, minimapManager);
+        SecondTask secondTask = new SecondTask(playerDataStorage, minimapManager, captureManager, boundaryRegister);
         secondTask.startScheduler();
         StartOfServerTask.registerTasks(fortStorage, claimStorage, warStorage);
 
@@ -321,9 +370,13 @@ public class TownsAndNations extends JavaPlugin {
                 fortStorage,
                 claimStorage,
                 localChatStorage,
-                minimapManager)
+                minimapManager,
+                boundaryRegister,
+                playerAutoClaimStorage,
+                townInviteDataStorage,
+                teleportationRegister)
         );
-        getCommand("tanadmin").setExecutor(new AdminCommandManager(playerDataStorage));
+        getCommand("tanadmin").setExecutor(new AdminCommandManager(playerDataStorage, sudoPlayerStorage, claimBlacklistStorage));
         getCommand("tandebug").setExecutor(new DebugCommandManager(saveStats, dailyTasks));
         getCommand("tanserver").setExecutor(new ServerCommandManager(playerDataStorage, townStorage, landmarkStorage));
 
@@ -406,20 +459,20 @@ public class TownsAndNations extends JavaPlugin {
      */
     private void enableEventList(MinimapManager minimapManager) {
         PluginManager pluginManager = getServer().getPluginManager();
-        pluginManager.registerEvents(new ChatListener(playerDataStorage), this);
-        pluginManager.registerEvents(new ChunkListener(playerDataStorage, claimStorage), this);
-        pluginManager.registerEvents(new PlayerJoinListener(playerDataStorage, currentAttacksStorage, minimapManager), this);
-        pluginManager.registerEvents(new PlayerEnterChunkListener(playerDataStorage, claimStorage, minimapManager), this);
+        pluginManager.registerEvents(new ChatListener(playerDataStorage, rightClickListener), this);
+        pluginManager.registerEvents(new ChunkListener(playerDataStorage, claimStorage, sudoPlayerStorage), this);
+        pluginManager.registerEvents(new PlayerJoinListener(playerDataStorage, currentAttacksStorage, minimapManager, premiumStorage, newsletterStorage, teamUtils), this);
+        pluginManager.registerEvents(new PlayerEnterChunkListener(playerDataStorage, claimStorage, minimapManager, playerAutoClaimStorage), this);
         pluginManager.registerEvents(new ChatScopeListener(localChatStorage), this);
         pluginManager.registerEvents(new MobSpawnListener(claimStorage), this);
-        pluginManager.registerEvents(new SpawnListener(playerDataStorage), this);
+        pluginManager.registerEvents(new SpawnListener(playerDataStorage, teleportationRegister), this);
         pluginManager.registerEvents(new PropertySignListener(playerDataStorage, townStorage, claimStorage), this);
         pluginManager.registerEvents(new FortBannerListener(playerDataStorage, fortStorage), this);
         pluginManager.registerEvents(new LandmarkChestListener(playerDataStorage), this);
         pluginManager.registerEvents(new EconomyInitialiser(), this);
         pluginManager.registerEvents(new CommandBlocker(playerDataStorage, currentAttacksStorage), this);
         pluginManager.registerEvents(new AttackListener(playerDataStorage), this);
-        pluginManager.registerEvents(new RightClickListener(playerDataStorage), this);
+        pluginManager.registerEvents(rightClickListener, this);
     }
 
     /**
@@ -564,6 +617,57 @@ public class TownsAndNations extends JavaPlugin {
 
     public CurrentAttacksStorage getCurrentAttackStorage() {
         return currentAttacksStorage;
+    }
+
+    // Accessors below are only for menus and data objects, which do not get constructor injection yet.
+    // Commands, listeners and tasks receive these objects through their constructor.
+
+    public TimeZoneManager getTimeZoneManager() {
+        return timeZoneManager;
+    }
+
+    public PremiumStorage getPremiumStorage() {
+        return premiumStorage;
+    }
+
+    public ClaimBlacklistStorage getClaimBlacklistStorage() {
+        return claimBlacklistStorage;
+    }
+
+    public TruceStorage getTruceStorage() {
+        return truceStorage;
+    }
+
+    public NewsletterStorage getNewsletterStorage() {
+        return newsletterStorage;
+    }
+
+    public CaptureManager getCaptureManager() {
+        return captureManager;
+    }
+
+    public WorldGuardManager getWorldGuardManager() {
+        return worldGuardManager;
+    }
+
+    public TeamUtils getTeamUtils() {
+        return teamUtils;
+    }
+
+    public SudoPlayerStorage getSudoPlayerStorage() {
+        return sudoPlayerStorage;
+    }
+
+    public TownInviteDataStorage getTownInviteDataStorage() {
+        return townInviteDataStorage;
+    }
+
+    public TeleportationRegister getTeleportationRegister() {
+        return teleportationRegister;
+    }
+
+    public RightClickListener getRightClickListener() {
+        return rightClickListener;
     }
 }
 

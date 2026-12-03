@@ -1,7 +1,7 @@
 package org.leralix.tan.war.info;
 
+import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.timezone.TimeZoneEnum;
-import org.leralix.tan.data.timezone.TimeZoneManager;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
@@ -26,7 +26,7 @@ public class AttackNotYetStarted extends AttackResult {
     @Override
     public List<FilledLang> getResultLines(LangType langType, TimeZoneEnum timeZone) {
 
-        FilledLang exactTimeStart = TimeZoneManager.getInstance().formatDate(Instant.ofEpochMilli(startDateTime), timeZone, langType.getLocale());
+        FilledLang exactTimeStart = TownsAndNations.getPlugin().getTimeZoneManager().formatDate(Instant.ofEpochMilli(startDateTime), timeZone, langType.getLocale());
 
         long dateOfStart = startDateTime - System.currentTimeMillis();
 

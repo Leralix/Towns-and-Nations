@@ -1,5 +1,11 @@
 package org.leralix.tan.commands;
 
+import org.leralix.tan.storage.ClaimBlacklistStorage;
+import org.leralix.tan.storage.SudoPlayerStorage;
+import org.leralix.tan.storage.TeleportationRegister;
+import org.leralix.tan.storage.invitation.TownInviteDataStorage;
+import org.leralix.tan.storage.PlayerAutoClaimStorage;
+import org.leralix.tan.war.cosmetic.BoundaryRegister;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
@@ -40,9 +46,17 @@ class CommandPermissionConsistencyTest extends BasicTest {
                 townsAndNations.getFortStorage(),
                 claimStorage,
                 new LocalChatStorage(playerDataStorage, false),
-                new MinimapManager(playerDataStorage))
+                new MinimapManager(playerDataStorage),
+                new BoundaryRegister(),
+                new PlayerAutoClaimStorage(),
+                new TownInviteDataStorage(),
+                new TeleportationRegister(townsAndNations, claimStorage))
         );
-        assertPermissionsExist(permissionsSection, "tan.admin.commands", new AdminCommandManager(playerDataStorage));
+        assertPermissionsExist(permissionsSection, "tan.admin.commands", new AdminCommandManager(
+                playerDataStorage,
+                new SudoPlayerStorage(),
+                new ClaimBlacklistStorage(new YamlConfiguration()))
+        );
         assertPermissionsExist(permissionsSection, "tan.admin.commands", new DebugCommandManager(new SaveStats(townsAndNations), null));
         //assertPermissionsExist(permissionsSection, "tan.server.commands", new ServerCommandManager(playerDataStorage, townStorage, landmarkStorage)); // Server commands are not all register
     }

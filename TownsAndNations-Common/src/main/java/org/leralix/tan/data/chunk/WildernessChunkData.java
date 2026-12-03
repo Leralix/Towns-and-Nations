@@ -1,5 +1,6 @@
 package org.leralix.tan.data.chunk;
 
+import org.leralix.tan.TownsAndNations;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.TextColor;
@@ -13,7 +14,6 @@ import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.territory.permission.ChunkPermissionType;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
-import org.leralix.tan.storage.ClaimBlacklistStorage;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.text.TanChatUtils;
 
@@ -62,7 +62,7 @@ public class WildernessChunkData extends ChunkData implements WildernessChunk {
     @Override
     public Component getMapIcon(LangType langType, boolean isMiddleOfMap) {
 
-        if (ClaimBlacklistStorage.cannotBeClaimed(this)) {
+        if (TownsAndNations.getPlugin().getClaimBlacklistStorage().cannotBeClaimed(this)) {
 
             String text = chunkCoordinateString() +
                     Lang.WILDERNESS.translate(langType) + "\n" +

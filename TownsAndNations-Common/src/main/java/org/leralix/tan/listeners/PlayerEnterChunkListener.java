@@ -35,7 +35,10 @@ public class PlayerEnterChunkListener implements Listener {
     private final PlayerDataStorage playerDataStorage;
     private final MinimapManager minimapManager;
 
-    public PlayerEnterChunkListener(PlayerDataStorage playerDataStorage, ClaimStorage claimStorage, MinimapManager minimapManager) {
+    private final PlayerAutoClaimStorage playerAutoClaimStorage;
+
+    public PlayerEnterChunkListener(PlayerDataStorage playerDataStorage, ClaimStorage claimStorage, MinimapManager minimapManager, PlayerAutoClaimStorage playerAutoClaimStorage) {
+        this.playerAutoClaimStorage = playerAutoClaimStorage;
         this.displayTerritoryNameWithColor = Constants.displayTerritoryColor();
         this.claimStorage = claimStorage;
         this.playerDataStorage = playerDataStorage;
@@ -81,7 +84,7 @@ public class PlayerEnterChunkListener implements Listener {
         if (!claimStorage.isChunkClaimed(currentChunk) &&
                 !claimStorage.isChunkClaimed(nextChunk)) {
 
-            if (PlayerAutoClaimStorage.containsPlayer(player)) {
+            if (playerAutoClaimStorage.containsPlayer(player)) {
                 autoClaimChunk(nextChunk, player);
             }
             return true;
@@ -127,7 +130,7 @@ public class PlayerEnterChunkListener implements Listener {
 
         nextClaimedChunk.playerEnterClaimedArea(player, tanPlayer, displayTerritoryNameWithColor);
 
-        if (nextClaimedChunk instanceof WildernessChunkData && PlayerAutoClaimStorage.containsPlayer(player)) {
+        if (nextClaimedChunk instanceof WildernessChunkData && playerAutoClaimStorage.containsPlayer(player)) {
             autoClaimChunk(nextChunk, player);
         }
         return true;
@@ -137,7 +140,7 @@ public class PlayerEnterChunkListener implements Listener {
             final @NotNull Chunk nextChunk,
             final @NotNull Player player
     ) {
-        ClaimType chunkType = PlayerAutoClaimStorage.getChunkType(player);
+        ClaimType chunkType = playerAutoClaimStorage.getChunkType(player);
         ITanPlayer playerStat = playerDataStorage.get(player.getUniqueId().toString());
 
         if (chunkType == ClaimType.TOWN) {

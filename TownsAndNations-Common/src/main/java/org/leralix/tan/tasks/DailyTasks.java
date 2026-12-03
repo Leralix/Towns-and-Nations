@@ -24,7 +24,10 @@ public class DailyTasks {
     private final int hourTime;
     private final int minuteTime;
 
-    public DailyTasks(PlayerDataStorage playerDataStorage, int hourTime, int minuteTime) {
+    private final NewsletterStorage newsletterStorage;
+
+    public DailyTasks(PlayerDataStorage playerDataStorage, int hourTime, int minuteTime, NewsletterStorage newsletterStorage) {
+        this.newsletterStorage = newsletterStorage;
         this.playerDataStorage = playerDataStorage;
         this.hourTime = hourTime;
         this.minuteTime = minuteTime;
@@ -55,7 +58,7 @@ public class DailyTasks {
         clearOldTransaction();
         updatePlayerUsernames();
 
-        NewsletterStorage.getInstance().clearOldNewsletters();
+        newsletterStorage.clearOldNewsletters();
         TownsAndNations.getPlugin().getLandmarkStorage().generateAllResources();
         ArchiveUtil.archiveFiles();
     }

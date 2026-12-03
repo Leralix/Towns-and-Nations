@@ -14,21 +14,12 @@ import java.util.HashMap;
 
 public class PremiumStorage extends JsonStorage<Boolean> {
 
-    private PremiumStorage() {
+    public PremiumStorage() {
         super("Premium accounts.json",
                 new TypeToken<HashMap<String, Boolean>>() {}.getType(),
                 new GsonBuilder()
                         .setPrettyPrinting()
                         .create());
-    }
-
-    private static PremiumStorage instance;
-
-    public static synchronized PremiumStorage getInstance() {
-        if (instance == null) {
-            instance = new PremiumStorage();
-        }
-        return instance;
     }
 
     public boolean isPremium(String playerName) {

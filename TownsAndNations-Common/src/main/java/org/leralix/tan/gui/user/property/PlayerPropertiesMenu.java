@@ -1,5 +1,6 @@
 package org.leralix.tan.gui.user.property;
 
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.leralix.lib.data.SoundEnum;
@@ -14,7 +15,6 @@ import org.leralix.tan.gui.service.requirements.RankPermissionRequirement;
 import org.leralix.tan.gui.user.player.PlayerMenu;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
-import org.leralix.tan.listeners.interact.RightClickListener;
 import org.leralix.tan.listeners.interact.events.property.CreatePlayerPropertyEvent;
 import org.leralix.tan.utils.text.TanChatUtils;
 
@@ -70,7 +70,7 @@ public class PlayerPropertiesMenu extends IteratorGUI {
                     }
 
                     TanChatUtils.message(player, Lang.PLAYER_RIGHT_CLICK_2_POINTS_TO_CREATE_PROPERTY.translate(langType));
-                    RightClickListener.register(player, langType, new CreatePlayerPropertyEvent(player, tanPlayer, tanPlayer.getTown()));
+                    TownsAndNations.getPlugin().getRightClickListener().register(player, langType, new CreatePlayerPropertyEvent(player, tanPlayer, tanPlayer.getTown()));
                     player.closeInventory();
                 })
                 .asGuiItem(player, langType);

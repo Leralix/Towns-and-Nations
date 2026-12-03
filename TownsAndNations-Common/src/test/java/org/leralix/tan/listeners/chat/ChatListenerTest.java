@@ -1,5 +1,6 @@
 package org.leralix.tan.listeners.chat;
 
+import org.leralix.tan.listeners.interact.RightClickListener;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.junit.jupiter.api.Test;
@@ -23,7 +24,7 @@ class ChatListenerTest extends BasicTest {
         ChatListenerEvent mockedChatListenerEvent = mock(ChatListenerEvent.class);
         PlayerChatListenerStorage.register(player, playerData.getLang(), mockedChatListenerEvent);
         var asyncPlayerChatEvent = new AsyncPlayerChatEvent(false, player, Lang.CANCEL_WORD.translate(langType), Set.of() );
-        ChatListener chatListener = new ChatListener(playerDataStorage);
+        ChatListener chatListener = new ChatListener(playerDataStorage, new RightClickListener(playerDataStorage));
 
         chatListener.checkForCancelWord(asyncPlayerChatEvent);
 

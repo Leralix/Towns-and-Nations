@@ -28,7 +28,16 @@ public class PlayerJoinListener implements Listener {
     private final CurrentAttacksStorage currentAttacksStorage;
     private final MinimapManager minimapManager;
 
-    public PlayerJoinListener(PlayerDataStorage playerDataStorage, CurrentAttacksStorage currentAttacksStorage, MinimapManager minimapManager){
+    private final PremiumStorage premiumStorage;
+
+    private final NewsletterStorage newsletterStorage;
+
+    private final TeamUtils teamUtils;
+
+    public PlayerJoinListener(PlayerDataStorage playerDataStorage, CurrentAttacksStorage currentAttacksStorage, MinimapManager minimapManager, PremiumStorage premiumStorage, NewsletterStorage newsletterStorage, TeamUtils teamUtils){
+        this.teamUtils = teamUtils;
+        this.newsletterStorage = newsletterStorage;
+        this.premiumStorage = premiumStorage;
         this.playerDataStorage = playerDataStorage;
         this.currentAttacksStorage = currentAttacksStorage;
         this.minimapManager = minimapManager;
@@ -44,14 +53,14 @@ public class PlayerJoinListener implements Listener {
 
         PrefixUtil.updatePrefix(player);
 
-        TeamUtils.setIndividualScoreBoard(player);
+        teamUtils.setIndividualScoreBoard(player);
         LangType langType = tanPlayer.getLang();
         if(player.hasPermission("tan.debug") && !TownsAndNations.getPlugin().isLatestVersion()){
             TanChatUtils.message(tanPlayer, Lang.NEW_VERSION_AVAILABLE.get(TownsAndNations.getPlugin().getLatestVersion().toString()));
             TanChatUtils.message(tanPlayer, Lang.NEW_VERSION_AVAILABLE_2);
         }
 
-        int nbNewsletterForPlayer = NewsletterStorage.getInstance().getNbUnreadNewsletterForPlayer(player, tanPlayer);
+        int nbNewsletterForPlayer = newsletterStorage.getNbUnreadNewsletterForPlayer(player, tanPlayer);
         if (nbNewsletterForPlayer > 0) {
             TanChatUtils.message(player, Lang.NEWSLETTER_STRING.translate(langType) + Lang.NEWSLETTER_GREETING.get(Integer.toString(nbNewsletterForPlayer)).translate(langType));
             TextComponent message = new TextComponent(Lang.CLICK_TO_OPEN_NEWSLETTER.translate(langType));
@@ -61,7 +70,7 @@ public class PlayerJoinListener implements Listener {
         }
 
         Bukkit.getScheduler().runTaskAsynchronously(TownsAndNations.getPlugin(), () -> {
-            PremiumStorage.getInstance().isPremium(player.getName());
+            premiumStorage.isPremium(player.getName());
         });
 
         //Used to reset /tan minimap

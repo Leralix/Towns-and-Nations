@@ -9,7 +9,6 @@ import org.leralix.tan.data.territory.relation.TownRelation;
 import org.leralix.tan.gui.IteratorGUI;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.storage.stored.truce.ActiveTruce;
-import org.leralix.tan.storage.stored.truce.TruceStorage;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.constants.RelationConstant;
 import org.leralix.tan.utils.gameplay.TerritoryUtil;
@@ -59,7 +58,7 @@ public class RemoveRelationMenu extends IteratorGUI {
                             int trucePeriod = relationConstant.trucePeriod();
                             if(trucePeriod > 0){
                                 ActiveTruce activeTruce = new ActiveTruce(territoryData, otherTerritory, trucePeriod);
-                                TruceStorage.getInstance().add(activeTruce);
+                                TownsAndNations.getPlugin().getTruceStorage().add(activeTruce);
                             }
 
                             TerritoryUtil.setRelation(territoryData, otherTerritory, TownRelation.NEUTRAL);

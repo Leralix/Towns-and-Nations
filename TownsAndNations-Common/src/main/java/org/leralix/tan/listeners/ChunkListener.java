@@ -52,7 +52,10 @@ public class ChunkListener implements Listener {
 
     private final Set<Material> minecartList = Set.of(Material.MINECART, Material.CHEST_MINECART, Material.FURNACE_MINECART, Material.TNT_MINECART, Material.HOPPER_MINECART);
 
-    public ChunkListener(PlayerDataStorage playerDataStorage, ClaimStorage claimStorage) {
+    private final SudoPlayerStorage sudoPlayerStorage;
+
+    public ChunkListener(PlayerDataStorage playerDataStorage, ClaimStorage claimStorage, SudoPlayerStorage sudoPlayerStorage) {
+        this.sudoPlayerStorage = sudoPlayerStorage;
         this.playerDataStorage = playerDataStorage;
         this.claimStorage = claimStorage;
     }
@@ -386,7 +389,7 @@ public class ChunkListener implements Listener {
 
     private boolean canPvpHappen(Player aggressor, Player receiver) {
 
-        if (SudoPlayerStorage.isSudoPlayer(aggressor)) {
+        if (sudoPlayerStorage.isSudoPlayer(aggressor)) {
             return true;
         }
 
@@ -733,7 +736,7 @@ public class ChunkListener implements Listener {
     private boolean canPlayerDoAction(Location location, Player player, Set<ChunkPermissionType> permissions) {
 
         //Player in admin mode
-        if (SudoPlayerStorage.isSudoPlayer(player))
+        if (sudoPlayerStorage.isSudoPlayer(player))
             return true;
 
         IClaimedChunk claimedChunk = claimStorage.get(location.getChunk());

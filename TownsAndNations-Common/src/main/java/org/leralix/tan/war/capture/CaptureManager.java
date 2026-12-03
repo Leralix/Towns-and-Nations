@@ -2,13 +2,13 @@ package org.leralix.tan.war.capture;
 
 import org.bukkit.entity.Player;
 import org.leralix.lib.position.Vector3D;
-import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.building.fort.Fort;
 import org.leralix.tan.data.chunk.TerritoryChunk;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.storage.CurrentAttacksStorage;
 import org.leralix.tan.storage.stored.ClaimStorage;
+import org.leralix.tan.storage.stored.FortStorage;
 import org.leralix.tan.storage.stored.PlayerDataStorage;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.war.War;
@@ -24,28 +24,16 @@ public class CaptureManager {
     private final Map<TerritoryChunk, CaptureChunk> captures = new HashMap<>();
     private final Map<String, CaptureFort> forts = new HashMap<>();
 
-    private static CaptureManager instance;
-
     private final PlayerDataStorage playerDataStorage;
     private final ClaimStorage claimStorage;
     private final CurrentAttacksStorage currentAttacksStorage;
+    private final FortStorage fortStorage;
 
-    public CaptureManager(PlayerDataStorage playerDataStorage, ClaimStorage claimStorage, CurrentAttacksStorage currentAttacksStorage) {
+    public CaptureManager(PlayerDataStorage playerDataStorage, ClaimStorage claimStorage, CurrentAttacksStorage currentAttacksStorage, FortStorage fortStorage) {
         this.playerDataStorage = playerDataStorage;
         this.claimStorage = claimStorage;
         this.currentAttacksStorage = currentAttacksStorage;
-    }
-
-    public static CaptureManager getInstance() {
-        if(instance == null) {
-            instance = new CaptureManager(
-                    TownsAndNations.getPlugin().getPlayerDataStorage(),
-                    TownsAndNations.getPlugin().getClaimStorage(),
-                    TownsAndNations.getPlugin().getCurrentAttackStorage()
-
-            );
-        }
-        return instance;
+        this.fortStorage = fortStorage;
     }
 
     public void updateCapture(){
@@ -74,7 +62,7 @@ public class CaptureManager {
 
         var attackData = currentAttack.getAttackData();
 
-        for(Fort fortAtWar : TownsAndNations.getPlugin().getFortStorage().getOwnedFort(attackData.getWar().getMainDefender())){
+        for(Fort fortAtWar : fortStorage.getOwnedFort(attackData.getWar().getMainDefender())){
             forts.putIfAbsent(fortAtWar.getID(), new CaptureFort(fortAtWar, currentAttack));
         }
 
@@ -205,13 +193,13 @@ public class CaptureManager {
         Territory mainAttacker = warEnded.getMainAttacker();
         Territory mainDefender = warEnded.getMainDefender();
 
-        for(TerritoryChunk territoryChunk : TownsAndNations.getPlugin().getClaimStorage().getAllChunkFrom(mainAttacker)){
+        for(TerritoryChunk territoryChunk : claimStorage.getAllChunkFrom(mainAttacker)){
             if(territoryChunk.isOccupied() && territoryChunk.getOccupierID().equals(mainDefender.getID())){
                 territoryChunk.liberate();
             }
         }
 
-        for(TerritoryChunk territoryChunk : TownsAndNations.getPlugin().getClaimStorage().getAllChunkFrom(mainDefender)){
+        for(TerritoryChunk territoryChunk : claimStorage.getAllChunkFrom(mainDefender)){
             if(territoryChunk.isOccupied() && territoryChunk.getOccupierID().equals(mainAttacker.getID())){
                 territoryChunk.liberate();
             }

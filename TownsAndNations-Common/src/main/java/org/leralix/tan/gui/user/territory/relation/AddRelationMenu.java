@@ -10,7 +10,6 @@ import org.leralix.tan.data.territory.relation.TownRelation;
 import org.leralix.tan.gui.IteratorGUI;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.storage.stored.truce.ActiveTruce;
-import org.leralix.tan.storage.stored.truce.TruceStorage;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.constants.RelationConstant;
 import org.leralix.tan.utils.gameplay.TerritoryUtil;
@@ -96,7 +95,7 @@ public class AddRelationMenu extends IteratorGUI {
                                     TanChatUtils.message(tanPlayer, Lang.CURRENT_RELATION_REQUIRES_TRUCE.get(Integer.toString(trucePeriod)), NOT_ALLOWED);
                                     return;
                                 }
-                                long nbActiveHourTruce = TruceStorage.getInstance().getRemainingTruce(territoryData, otherTerritory);
+                                long nbActiveHourTruce = TownsAndNations.getPlugin().getTruceStorage().getRemainingTruce(territoryData, otherTerritory);
                                 if (nbActiveHourTruce > 0) {
                                     TanChatUtils.message(tanPlayer, Lang.CANNOT_SET_RELATION_TO_NEGATIVE_WHILE_TRUCE.get(Long.toString(nbActiveHourTruce), otherTerritory.getColoredName()), NOT_ALLOWED);
                                     return;
@@ -105,7 +104,7 @@ public class AddRelationMenu extends IteratorGUI {
 
                             //Successfully switched to a new relation. If old relation required a truce, apply it.
                             ActiveTruce activeTruce = new ActiveTruce(territoryData, otherTerritory, trucePeriod);
-                            TruceStorage.getInstance().add(activeTruce);
+                            TownsAndNations.getPlugin().getTruceStorage().add(activeTruce);
                             TerritoryUtil.setRelation(otherTerritory, territoryData, wantedRelation);
                         }
                         new OpenRelationMenu(player, territoryData, wantedRelation);

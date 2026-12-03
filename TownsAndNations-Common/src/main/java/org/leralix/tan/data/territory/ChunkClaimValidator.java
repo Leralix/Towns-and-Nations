@@ -15,12 +15,15 @@ public class ChunkClaimValidator {
 
     private final ClaimStorage claimStorage;
 
-    public ChunkClaimValidator(ClaimStorage claimStorage) {
+    private final ClaimBlacklistStorage claimBlacklistStorage;
+
+    public ChunkClaimValidator(ClaimStorage claimStorage, ClaimBlacklistStorage claimBlacklistStorage) {
         this.claimStorage = claimStorage;
+        this.claimBlacklistStorage = claimBlacklistStorage;
     }
 
     public ClaimChunkValidationResult validate(Territory territory, ITanPlayer tanPlayer, Chunk chunk, boolean ignoreAdjacent) {
-        if (ClaimBlacklistStorage.cannotBeClaimed(chunk)) {
+        if (claimBlacklistStorage.cannotBeClaimed(chunk)) {
             return ClaimChunkValidationResult.failure(Lang.CHUNK_IS_BLACKLISTED.get());
         }
 

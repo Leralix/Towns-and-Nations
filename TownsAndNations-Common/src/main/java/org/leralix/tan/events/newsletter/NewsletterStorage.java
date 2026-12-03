@@ -5,12 +5,14 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
+import org.leralix.tan.data.timezone.TimeZoneManager;
 import org.leralix.tan.events.newsletter.dao.NewsletterDAO;
 import org.leralix.tan.events.newsletter.news.Newsletter;
 import org.leralix.tan.lang.LangType;
 import org.leralix.tan.storage.stored.PlayerDataStorage;
 import org.leralix.tan.utils.constants.Constants;
 
+import javax.sql.DataSource;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -21,21 +23,11 @@ public class NewsletterStorage {
 
     private final NewsletterDAO newsletterDAO;
 
-    private static NewsletterStorage instance;
-
     private final PlayerDataStorage playerDataStorage;
 
-    private NewsletterStorage() {
-        newsletterDAO = new NewsletterDAO(TownsAndNations.getPlugin().getDatabaseHandler().getDataSource());
-        playerDataStorage = TownsAndNations.getPlugin().getPlayerDataStorage();
-    }
-
-    public static NewsletterStorage getInstance() {
-        if (instance == null) {
-            instance = new NewsletterStorage();
-            instance.clearOldNewsletters();
-        }
-        return instance;
+    public NewsletterStorage(DataSource dataSource, PlayerDataStorage playerDataStorage, TimeZoneManager timeZoneManager) {
+        this.newsletterDAO = new NewsletterDAO(dataSource, timeZoneManager);
+        this.playerDataStorage = playerDataStorage;
     }
 
 

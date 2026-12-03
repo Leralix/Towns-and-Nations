@@ -21,6 +21,13 @@ import java.util.Collections;
 import java.util.List;
 
 public class ReloadCommand extends SubCommand {
+
+    private final ClaimBlacklistStorage claimBlacklistStorage;
+
+    public ReloadCommand(ClaimBlacklistStorage claimBlacklistStorage) {
+        this.claimBlacklistStorage = claimBlacklistStorage;
+    }
+
     @Override
     public String getName() {
         return "reload";
@@ -69,7 +76,7 @@ public class ReloadCommand extends SubCommand {
 
             Constants.init(mainConfig, upgradesConfig);
             NameFilter.reload(mainConfig);
-            ClaimBlacklistStorage.init(mainConfig);
+            claimBlacklistStorage.reload(mainConfig);
             IconManager.getInstance();
             NumberUtil.init();
             FileUtil.setEnable(mainConfig.getBoolean("archiveHistory", false));

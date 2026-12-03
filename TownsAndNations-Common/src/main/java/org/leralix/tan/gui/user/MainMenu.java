@@ -1,5 +1,6 @@
 package org.leralix.tan.gui.user;
 
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -60,7 +61,7 @@ public class MainMenu extends BasicGui {
 
     private @NotNull GuiItem getTimeIcon() {
 
-        TimeZoneManager timeManager = TimeZoneManager.getInstance();
+        TimeZoneManager timeManager = TownsAndNations.getPlugin().getTimeZoneManager();
 
         IconKey icon = timeManager.isDayForServer() ?
                 IconKey.TIMEZONE_ICON_DAY :

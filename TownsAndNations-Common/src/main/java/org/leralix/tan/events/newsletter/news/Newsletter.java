@@ -1,10 +1,10 @@
 package org.leralix.tan.events.newsletter.news;
 
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.player.ITanPlayer;
-import org.leralix.tan.events.newsletter.NewsletterStorage;
 import org.leralix.tan.events.newsletter.NewsletterType;
 import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.lang.FilledLang;
@@ -55,7 +55,7 @@ public abstract class Newsletter {
     }
 
     public void markAsRead(UUID playerID) {
-        NewsletterStorage.getInstance().getNewsletterDAO().markAsRead(id, playerID);
+        TownsAndNations.getPlugin().getNewsletterStorage().getNewsletterDAO().markAsRead(id, playerID);
     }
 
     public boolean isRead(Player player) {
@@ -63,7 +63,7 @@ public abstract class Newsletter {
     }
 
     public boolean isRead(UUID playerID) {
-        return NewsletterStorage.getInstance().getNewsletterDAO().hasRead(id, playerID);
+        return TownsAndNations.getPlugin().getNewsletterStorage().getNewsletterDAO().hasRead(id, playerID);
     }
 
     public abstract void broadcast(Player player, ITanPlayer tanPlayer);

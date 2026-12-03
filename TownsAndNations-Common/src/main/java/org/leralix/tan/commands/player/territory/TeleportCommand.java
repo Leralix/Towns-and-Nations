@@ -23,10 +23,14 @@ public class TeleportCommand extends PlayerSubCommand {
     private final PlayerDataStorage playerDataStorage;
     private final FortStorage fortStorage;
 
+    private final TeleportationRegister teleportationRegister;
+
     public TeleportCommand(
             PlayerDataStorage playerDataStorage,
-            FortStorage fortStorage
+            FortStorage fortStorage,
+            TeleportationRegister teleportationRegister
     ){
+        this.teleportationRegister = teleportationRegister;
         this.playerDataStorage = playerDataStorage;
         this.fortStorage = fortStorage;
     }
@@ -82,7 +86,7 @@ public class TeleportCommand extends PlayerSubCommand {
         Optional<Territory> territory = TerritoryUtil.getTerritoryByName(name);
         ITanPlayer tanPlayer = playerDataStorage.get(player);
         if(territory.isPresent()){
-            TeleportationRegister.teleportToTerritory(player, tanPlayer, territory.get());
+            teleportationRegister.teleportToTerritory(player, tanPlayer, territory.get());
             return;
         }
 
@@ -94,7 +98,7 @@ public class TeleportCommand extends PlayerSubCommand {
                     TanChatUtils.message(player, Lang.CANNOT_TELEPORT_TO_FORT_WHILE_AT_WAR.get());
                     return;
                 }
-                TeleportationRegister.teleportToFort(player, tanPlayer, fortOptional.get());
+                teleportationRegister.teleportToFort(player, tanPlayer, fortOptional.get());
                 return;
             }
         }

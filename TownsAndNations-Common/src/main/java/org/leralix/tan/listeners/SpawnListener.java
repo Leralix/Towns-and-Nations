@@ -17,18 +17,21 @@ public class SpawnListener implements Listener {
 
     private final PlayerDataStorage playerDataStorage;
 
-    public SpawnListener(PlayerDataStorage playerDataStorage) {
+    private final TeleportationRegister teleportationRegister;
+
+    public SpawnListener(PlayerDataStorage playerDataStorage, TeleportationRegister teleportationRegister) {
+        this.teleportationRegister = teleportationRegister;
         this.playerDataStorage = playerDataStorage;
     }
 
     @EventHandler
     public void onPlayerHit(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Player player &&
-                TeleportationRegister.isPlayerRegistered(player.getUniqueId()) &&
+                teleportationRegister.isPlayerRegistered(player.getUniqueId()) &&
                 Constants.isCancelTeleportOnDamage() &&
-                !TeleportationRegister.getTeleportationData(player).isCancelled()) {
+                !teleportationRegister.getTeleportationData(player).isCancelled()) {
             ITanPlayer tanPlayer = playerDataStorage.get(player.getUniqueId().toString());
-            TeleportationRegister.getTeleportationData(tanPlayer).setCancelled(true);
+            teleportationRegister.getTeleportationData(tanPlayer).setCancelled(true);
             TanChatUtils.message(player, Lang.TELEPORTATION_CANCELLED.translate(tanPlayer));
         }
     }
@@ -36,8 +39,8 @@ public class SpawnListener implements Listener {
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
-        if (TeleportationRegister.isPlayerRegistered(player.getUniqueId()) &&
-                !TeleportationRegister.getTeleportationData(player).isCancelled()) {
+        if (teleportationRegister.isPlayerRegistered(player.getUniqueId()) &&
+                !teleportationRegister.getTeleportationData(player).isCancelled()) {
 
             Location locationFrom = event.getFrom();
             Location locationTo = event.getTo();
@@ -60,7 +63,7 @@ public class SpawnListener implements Listener {
 
     public void cancelTeleportation(Player player) {
         ITanPlayer tanPlayer = playerDataStorage.get(player.getUniqueId().toString());
-        TeleportationRegister.getTeleportationData(tanPlayer).setCancelled(true);
+        teleportationRegister.getTeleportationData(tanPlayer).setCancelled(true);
         TanChatUtils.message(player, Lang.TELEPORTATION_CANCELLED.translate(tanPlayer));
     }
 }

@@ -7,8 +7,8 @@ public class NewsletterEvents implements TanListener {
 
     private final NewsletterStorage newsletterStorage;
 
-    public NewsletterEvents() {
-        this.newsletterStorage = NewsletterStorage.getInstance();
+    public NewsletterEvents(NewsletterStorage newsletterStorage) {
+        this.newsletterStorage = newsletterStorage;
     }
 
     @EventHandler

@@ -17,9 +17,11 @@ import java.util.*;
 public class NewsletterDAO {
     private final Map<NewsletterType, NewsletterSubDAO<?>> subDaos = new EnumMap<>(NewsletterType.class);
     private final DataSource dataSource;
+    private final TimeZoneManager timeZoneManager;
 
-    public NewsletterDAO(DataSource dataSource) {
+    public NewsletterDAO(DataSource dataSource, TimeZoneManager timeZoneManager) {
         this.dataSource = dataSource;
+        this.timeZoneManager = timeZoneManager;
         createTableIfNotExists();
 
         // Initialiser les sous-DAO
@@ -149,7 +151,7 @@ public class NewsletterDAO {
                         continue;
                     }
 
-                    ZoneOffset zoneOffset = TimeZoneManager.getInstance().getTimezoneEnum().toZoneOffset();
+                    ZoneOffset zoneOffset = timeZoneManager.getTimezoneEnum().toZoneOffset();
                     long createdAtMillis = createdAt.toInstant(zoneOffset).toEpochMilli();
                     Newsletter newsletter = subDAO.load(id, createdAtMillis, conn);
                     if (newsletter != null) {

@@ -2,7 +2,6 @@ package org.leralix.tan.war;
 
 import org.jetbrains.annotations.NotNull;
 import org.leralix.tan.TownsAndNations;
-import org.leralix.tan.data.timezone.TimeZoneManager;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
@@ -81,7 +80,7 @@ public class WarTimeSlot {
     }
 
     public boolean canWarBeDeclared(Instant dateTime) {
-        LocalDateTime localDateTime = LocalDateTime.ofInstant(dateTime, TimeZoneManager.getInstance().getTimezoneEnum().toZoneOffset());
+        LocalDateTime localDateTime = LocalDateTime.ofInstant(dateTime, TownsAndNations.getPlugin().getTimeZoneManager().getTimezoneEnum().toZoneOffset());
 
         // Check if the day of the week is correct
         DayOfWeek dayOfWeek =  localDateTime.getDayOfWeek();

@@ -5,31 +5,29 @@ import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
 import org.bukkit.scoreboard.Team;
-import org.leralix.tan.TownsAndNations;
+import org.bukkit.plugin.Plugin;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.relation.TownRelation;
 import org.leralix.tan.storage.stored.PlayerDataStorage;
 import org.leralix.tan.utils.constants.Constants;
 
 /**
- * Utility class for handling teams for scoreboard color coding
+ * Handles teams for scoreboard color coding
  */
 public class TeamUtils {
 
-    static PlayerDataStorage playerDataStorage;
+    private final Plugin plugin;
+    private final PlayerDataStorage playerDataStorage;
 
-    private TeamUtils() {
-        throw new IllegalStateException("Utility class");
-    }
-
-    public static void init(PlayerDataStorage playerDataStorageInstance){
-        playerDataStorage = playerDataStorageInstance;
+    public TeamUtils(Plugin plugin, PlayerDataStorage playerDataStorage) {
+        this.plugin = plugin;
+        this.playerDataStorage = playerDataStorage;
     }
 
     /**
      * Update the color of all the scoreboards
      */
-    public static void updateAllScoreboardColor(){
+    public void updateAllScoreboardColor(){
         if(Constants.enableColorUsernames()){
             for(Player player : Bukkit.getOnlinePlayers())
                 setIndividualScoreBoard(player);
@@ -41,11 +39,11 @@ public class TeamUtils {
      * @param player    The player to set the scoreboard color of
      */
 
-    public static void setIndividualScoreBoard(Player player) {
-        Bukkit.getScheduler().runTask(TownsAndNations.getPlugin(), () -> setIndividualScoreBoardSync(player));
+    public void setIndividualScoreBoard(Player player) {
+        Bukkit.getScheduler().runTask(plugin, () -> setIndividualScoreBoardSync(player));
     }
 
-    private static void setIndividualScoreBoardSync(Player player) {
+    private void setIndividualScoreBoardSync(Player player) {
         if(!Constants.enableColorUsernames())
             return;
 
@@ -80,7 +78,7 @@ public class TeamUtils {
      * @param player        The player's scoreboard
      * @param playerToAdd         The player to add to the team scoreboard
      */
-    public static void addPlayerToCorrectTeam(Player player, Player playerToAdd) {
+    public void addPlayerToCorrectTeam(Player player, Player playerToAdd) {
 
         ITanPlayer tanPlayer = playerDataStorage.get(player);
         ITanPlayer tanPlayerToAdd = playerDataStorage.get(playerToAdd);
@@ -95,7 +93,7 @@ public class TeamUtils {
         Scoreboard scoreboard = player.getScoreboard();
         Team playerTeam = scoreboard.getTeam(relation.toString());
         if(playerTeam == null){ //Player did not have a town when he logged in. No team was created for him.
-            TeamUtils.setIndividualScoreBoard(player);
+            setIndividualScoreBoard(player);
             playerTeam = scoreboard.getTeam(relation.toString());
         }
         if(playerTeam == null)

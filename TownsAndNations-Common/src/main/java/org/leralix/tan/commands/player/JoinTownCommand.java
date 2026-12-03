@@ -21,10 +21,14 @@ public class JoinTownCommand extends PlayerSubCommand {
     private final PlayerDataStorage playerDataStorage;
     private final TownStorage townDataStorage;
 
+    private final TownInviteDataStorage townInviteDataStorage;
+
     public JoinTownCommand(
             PlayerDataStorage playerDataStorage,
-            TownStorage townDataStorage
+            TownStorage townDataStorage,
+            TownInviteDataStorage townInviteDataStorage
     ) {
+        this.townInviteDataStorage = townInviteDataStorage;
         this.playerDataStorage = playerDataStorage;
         this.townDataStorage = townDataStorage;
     }
@@ -53,7 +57,7 @@ public class JoinTownCommand extends PlayerSubCommand {
     public List<String> getTabCompleteSuggestions(Player player, String lowerCase, String[] args) {
         List<String> suggestions = new ArrayList<>();
         // Get All town IDs that invited this player
-        for(String townId:TownInviteDataStorage.getInvitations(player.getUniqueId())) {
+        for(String townId:townInviteDataStorage.getInvitations(player.getUniqueId())) {
             Town town= townDataStorage.get(townId);
             if(town!=null) {
                 suggestions.add(StringUtil.removeSpaceChar(town.getName()));
@@ -84,7 +88,7 @@ public class JoinTownCommand extends PlayerSubCommand {
 
             String townName = StringUtil.removeSpaceChar(args[1]);
             Optional<Town> optTownData = townDataStorage.getByName(townName); // find town by name
-            if(optTownData.isEmpty() || !TownInviteDataStorage.isInvited(player.getUniqueId(), optTownData.get().getID())) {
+            if(optTownData.isEmpty() || !townInviteDataStorage.isInvited(player.getUniqueId(), optTownData.get().getID())) {
                 TanChatUtils.message(tanPlayer, Lang.TOWN_INVITATION_NO_INVITATION);
                 return;
             }

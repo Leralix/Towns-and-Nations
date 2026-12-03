@@ -1,9 +1,9 @@
 package org.leralix.tan.gui.user.player;
 
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.leralix.tan.events.newsletter.NewsletterScope;
-import org.leralix.tan.events.newsletter.NewsletterStorage;
 import org.leralix.tan.gui.IteratorGUI;
 import org.leralix.tan.gui.cosmetic.IconKey;
 import org.leralix.tan.gui.cosmetic.IconManager;
@@ -32,7 +32,7 @@ public class NewsletterMenu extends IteratorGUI {
     }
 
     private List<GuiItem> getNewsletters() {
-        return NewsletterStorage.getInstance().getNewsletterForPlayer(player, tanPlayer, scope, p -> open(), langType);
+        return TownsAndNations.getPlugin().getNewsletterStorage().getNewsletterForPlayer(player, tanPlayer, scope, p -> open(), langType);
     }
 
     private GuiItem getMarkAllAsReadButton() {
@@ -40,7 +40,7 @@ public class NewsletterMenu extends IteratorGUI {
                 .setName(Lang.MARK_ALL_AS_READ.translate(tanPlayer))
                 .setClickToAcceptMessage(Lang.GUI_GENERIC_CLICK_TO_PROCEED)
                 .setAction(event -> {
-                    NewsletterStorage.getInstance().markAllAsReadForPlayer(player);
+                    TownsAndNations.getPlugin().getNewsletterStorage().markAllAsReadForPlayer(player);
                     open();
                 })
                 .asGuiItem(player, langType);

@@ -1,5 +1,9 @@
 package org.leralix.tan.commands.player;
 
+import org.leralix.tan.war.cosmetic.BoundaryRegister;
+import org.leralix.tan.storage.PlayerAutoClaimStorage;
+import org.leralix.tan.storage.invitation.TownInviteDataStorage;
+import org.leralix.tan.storage.TeleportationRegister;
 import org.leralix.lib.commands.CommandManager;
 import org.leralix.lib.commands.MainHelpCommand;
 import org.leralix.tan.commands.player.claim.AutoClaimCommand;
@@ -25,13 +29,17 @@ public class PlayerCommandManager extends CommandManager {
             FortStorage fortStorage,
             ClaimStorage claimStorage,
             LocalChatStorage localChatStorage,
-            MinimapManager minimapManager
+            MinimapManager minimapManager,
+            BoundaryRegister boundaryRegister,
+            PlayerAutoClaimStorage playerAutoClaimStorage,
+            TownInviteDataStorage townInviteDataStorage,
+            TeleportationRegister teleportationRegister
     ){
         super("tan.base.commands");
-        addSubCommand(new InvitePlayerCommand(playerDataStorage, townStorage));
-        addSubCommand(new JoinTownCommand(playerDataStorage, townStorage));
+        addSubCommand(new InvitePlayerCommand(playerDataStorage, townStorage, townInviteDataStorage));
+        addSubCommand(new JoinTownCommand(playerDataStorage, townStorage, townInviteDataStorage));
         addSubCommand(new ClaimCommand(playerDataStorage));
-        addSubCommand(new EnableBoundaryCommand(playerDataStorage));
+        addSubCommand(new EnableBoundaryCommand(playerDataStorage, boundaryRegister));
         addSubCommand(new UnclaimCommand(playerDataStorage));
         addSubCommand(new MapCommand(playerDataStorage));
         addSubCommand(new SeeBalanceCommand(playerDataStorage));
@@ -39,13 +47,13 @@ public class PlayerCommandManager extends CommandManager {
         addSubCommand(new OpenGuiCommand(playerDataStorage));
         addSubCommand(new OpenNewsletterCommand(playerDataStorage));
         addSubCommand(new ChannelChatScopeCommand(playerDataStorage, localChatStorage));
-        addSubCommand(new AutoClaimCommand(playerDataStorage));
+        addSubCommand(new AutoClaimCommand(playerDataStorage, playerAutoClaimStorage));
         addSubCommand(new ClaimAreaCommand(playerDataStorage, claimStorage));
         addSubCommand(new SetSpawnCommand(playerDataStorage, townStorage, regionStorage, nationStorage));
         addSubCommand(new MainHelpCommand(this));
         addSubCommand(new ShowMinimap(minimapManager));
         addSubCommand(new DepositCommand(playerDataStorage));
-        addSubCommand(new TeleportCommand(playerDataStorage, fortStorage));
+        addSubCommand(new TeleportCommand(playerDataStorage, fortStorage, teleportationRegister));
         addSubCommand(new TrustCommand(playerDataStorage));
         addSubCommand(new UntrustCommand(playerDataStorage));
         addSubCommand(new WikiLinkCommand(playerDataStorage));

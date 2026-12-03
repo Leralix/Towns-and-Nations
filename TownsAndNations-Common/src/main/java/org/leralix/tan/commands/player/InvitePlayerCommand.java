@@ -23,10 +23,14 @@ public class InvitePlayerCommand extends PlayerSubCommand {
     private final PlayerDataStorage playerDataStorage;
     private final TownStorage townStorage;
 
+    private final TownInviteDataStorage townInviteDataStorage;
+
     public InvitePlayerCommand(
             PlayerDataStorage playerDataStorage,
-            TownStorage townStorage
+            TownStorage townStorage,
+            TownInviteDataStorage townInviteDataStorage
     ) {
+        this.townInviteDataStorage = townInviteDataStorage;
         this.playerDataStorage = playerDataStorage;
         this.townStorage = townStorage;
     }
@@ -114,7 +118,7 @@ public class InvitePlayerCommand extends PlayerSubCommand {
             return;
         }
 
-        TownInviteDataStorage.addInvitation(invite.getUniqueId(), townData.getID());
+        townInviteDataStorage.addInvitation(invite.getUniqueId(), townData.getID());
 
         TanChatUtils.message(tanPlayer, Lang.INVITATION_SENT_SUCCESS.get(invite.getName()));
 

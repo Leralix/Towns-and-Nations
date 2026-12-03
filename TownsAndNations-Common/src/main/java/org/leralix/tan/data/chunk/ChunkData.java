@@ -8,7 +8,6 @@ import org.bukkit.entity.Player;
 import org.leralix.lib.position.Vector2D;
 import org.leralix.lib.position.Vector3D;
 import org.leralix.tan.TownsAndNations;
-import org.leralix.tan.api.external.worldguard.WorldGuardManager;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.territory.permission.ChunkPermissionType;
@@ -97,7 +96,7 @@ public abstract class ChunkData implements IClaimedChunk, TanClaimedChunk {
     public boolean canPlayerDo(Player player, ITanPlayer tanPlayer, ChunkPermissionType permissionType, Location location) {
 
         //If worldguard is enabled and a chunk type is ok, add a worldguard check to the default tan's check.
-        var worldGuardManager = WorldGuardManager.getInstance();
+        var worldGuardManager = TownsAndNations.getPlugin().getWorldGuardManager();
         if (worldGuardManager.isEnabled() &&
                 Constants.isWorldGuardEnabledFor(getType()) &&
                 worldGuardManager.isHandledByWorldGuard(location)) {

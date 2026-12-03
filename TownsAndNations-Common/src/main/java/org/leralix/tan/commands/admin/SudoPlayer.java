@@ -14,6 +14,12 @@ import java.util.List;
 
 public class SudoPlayer extends SubCommand {
 
+    private final SudoPlayerStorage sudoPlayerStorage;
+
+    public SudoPlayer(SudoPlayerStorage sudoPlayerStorage) {
+        this.sudoPlayerStorage = sudoPlayerStorage;
+    }
+
     @Override
     public String getName() {
         return "sudo";
@@ -48,7 +54,7 @@ public class SudoPlayer extends SubCommand {
 
         if (args.length == 1) {
             if (commandSender instanceof Player player) {
-                SudoPlayerStorage.swap(player);
+                sudoPlayerStorage.swap(player);
             }
         }
         else if (args.length == 2) {
@@ -59,7 +65,7 @@ public class SudoPlayer extends SubCommand {
             }
             if (commandSender instanceof Player player) {
                 if (target.getUniqueId().equals(player.getUniqueId())) {
-                    SudoPlayerStorage.swap(player);
+                    sudoPlayerStorage.swap(player);
                     return;
                 }
                 if (!player.hasPermission("tan.admin.commands.sudo.other")) {
@@ -68,7 +74,7 @@ public class SudoPlayer extends SubCommand {
                 }
             }
             
-            SudoPlayerStorage.swap(commandSender, target);
+            sudoPlayerStorage.swap(commandSender, target);
         } else {
             TanChatUtils.message(commandSender, Lang.NOT_ENOUGH_ARGS_ERROR, SoundEnum.NOT_ALLOWED);
             TanChatUtils.message(commandSender, Lang.CORRECT_SYNTAX_INFO);

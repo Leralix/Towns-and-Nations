@@ -11,10 +11,8 @@ import org.leralix.tan.data.territory.*;
 import org.leralix.tan.data.territory.rank.RankData;
 import org.leralix.tan.data.territory.relation.TownRelation;
 import org.leralix.tan.data.timezone.TimeZoneEnum;
-import org.leralix.tan.data.timezone.TimeZoneManager;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
-import org.leralix.tan.storage.invitation.TownInviteDataStorage;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.war.War;
 import org.leralix.tan.war.attack.CurrentAttack;
@@ -337,7 +335,7 @@ public class PlayerData implements ITanPlayer {
     }
 
     public void clearAllTownApplications() {
-        TownInviteDataStorage.removeInvitation(getID()); //Remove town invitation
+        TownsAndNations.getPlugin().getTownInviteDataStorage().removeInvitation(getID()); //Remove town invitation
         for (Town allTown : TownsAndNations.getPlugin().getTownStorage().getAll().values()) {
             allTown.removePlayerJoinRequest(getID()); //Remove applications
         }
@@ -358,7 +356,7 @@ public class PlayerData implements ITanPlayer {
 
     public @NotNull TimeZoneEnum getTimeZone() {
         if(timeZone == null){
-            return TimeZoneManager.getInstance().getTimezoneEnum();
+            return TownsAndNations.getPlugin().getTimeZoneManager().getTimezoneEnum();
         }
         return timeZone;
     }

@@ -14,7 +14,6 @@ import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.gameplay.TerritoryUtil;
-import org.leralix.tan.war.capture.CaptureManager;
 import org.leralix.tan.war.info.AttackResultCancelled;
 import org.leralix.tan.war.info.WarRole;
 import org.leralix.tan.war.wargoals.WarGoal;
@@ -115,7 +114,7 @@ public class WarData implements War{
         Territory winner = getTerritory(looserTerritory.opposite());
 
         // All chunks captured due to the war are now released
-        CaptureManager.getInstance().removeCapture(this);
+        TownsAndNations.getPlugin().getCaptureManager().removeCapture(this);
 
         List<WarGoal> goals = getGoals(looserTerritory.opposite());
 

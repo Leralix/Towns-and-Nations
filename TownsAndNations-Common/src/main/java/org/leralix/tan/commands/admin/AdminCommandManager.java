@@ -1,12 +1,14 @@
 package org.leralix.tan.commands.admin;
 
+import org.leralix.tan.storage.SudoPlayerStorage;
+import org.leralix.tan.storage.ClaimBlacklistStorage;
 import org.leralix.lib.commands.CommandManager;
 import org.leralix.lib.commands.MainHelpCommand;
 import org.leralix.tan.storage.stored.PlayerDataStorage;
 
 public class AdminCommandManager extends CommandManager {
 
-    public AdminCommandManager(PlayerDataStorage playerDataStorage){
+    public AdminCommandManager(PlayerDataStorage playerDataStorage, SudoPlayerStorage sudoPlayerStorage, ClaimBlacklistStorage claimBlacklistStorage){
         super("tan.admin.commands");
         addSubCommand(new OpenAdminGUI(playerDataStorage));
         addSubCommand(new AddMoney(playerDataStorage));
@@ -17,8 +19,8 @@ public class AdminCommandManager extends CommandManager {
 
         addSubCommand(new NameFilterAdminCommand());
 
-        addSubCommand(new ReloadCommand());
-        addSubCommand(new SudoPlayer());
+        addSubCommand(new ReloadCommand(claimBlacklistStorage));
+        addSubCommand(new SudoPlayer(sudoPlayerStorage));
         addSubCommand(new MainHelpCommand(this));
     }
 

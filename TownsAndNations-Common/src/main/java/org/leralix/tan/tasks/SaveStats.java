@@ -2,8 +2,6 @@ package org.leralix.tan.tasks;
 
 import org.bukkit.scheduler.BukkitRunnable;
 import org.leralix.tan.TownsAndNations;
-import org.leralix.tan.storage.stored.json.PremiumStorage;
-import org.leralix.tan.storage.stored.truce.TruceStorage;
 
 public class SaveStats {
 
@@ -32,8 +30,8 @@ public class SaveStats {
         plugin.getWarStorage().save();
         plugin.getFortStorage().save();
         plugin.getTributeStorage().save();
-        PremiumStorage.getInstance().save();
-        TruceStorage.getInstance().save();
+        plugin.getPremiumStorage().save();
+        plugin.getTruceStorage().save();
     }
 
 }

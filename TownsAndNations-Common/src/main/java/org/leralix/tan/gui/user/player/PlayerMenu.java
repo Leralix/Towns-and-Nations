@@ -1,9 +1,9 @@
 package org.leralix.tan.gui.user.player;
 
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.timezone.TimeZoneManager;
-import org.leralix.tan.events.newsletter.NewsletterStorage;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
 import org.leralix.tan.gui.user.MainMenu;
@@ -64,14 +64,14 @@ public class PlayerMenu extends BasicGui {
         return iconManager.get(IconKey.NEWSLETTER_ICON)
                 .setName(Lang.GUI_PLAYER_NEWSLETTER.translate(tanPlayer))
                 .setDescription(
-                        Lang.GUI_PLAYER_NEWSLETTER_DESC1.get(Integer.toString(NewsletterStorage.getInstance().getNbUnreadNewsletterForPlayer(player, tanPlayer)))
+                        Lang.GUI_PLAYER_NEWSLETTER_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getNewsletterStorage().getNbUnreadNewsletterForPlayer(player, tanPlayer)))
                 )
                 .setAction(event -> new NewsletterMenu(player).open())
                 .asGuiItem(player, langType);
     }
 
     private GuiItem getTimezoneButton() {
-        TimeZoneManager timeZoneManager = TimeZoneManager.getInstance();
+        TimeZoneManager timeZoneManager = TownsAndNations.getPlugin().getTimeZoneManager();
         return iconManager.get(IconKey.TIMEZONE_BUTTON)
                 .setName(Lang.GUI_TIMEZONE_BUTTON.translate(tanPlayer))
                 .setDescription(

@@ -8,17 +8,8 @@ public class WorldGuardManager {
 
     private WorldGuardImplementation implementation;
 
-    private static WorldGuardManager instance;
+    public WorldGuardManager(){
 
-    private WorldGuardManager(){
-
-    }
-
-    public static WorldGuardManager getInstance(){
-        if(instance == null) {
-            instance = new WorldGuardManager();
-        }
-        return instance;
     }
 
     public void register(){

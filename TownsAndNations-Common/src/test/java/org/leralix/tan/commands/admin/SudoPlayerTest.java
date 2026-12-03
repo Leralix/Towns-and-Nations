@@ -19,13 +19,14 @@ public class SudoPlayerTest {
     private ServerMock server;
 
     private PlayerMock playerMock;
+    private SudoPlayerStorage sudoPlayerStorage;
 
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
 
         MockBukkit.load(SphereLib.class);
-        MockBukkit.load(TownsAndNations.class);
+        sudoPlayerStorage = MockBukkit.load(TownsAndNations.class).getSudoPlayerStorage();
 
 
         playerMock = server.addPlayer("TestPlayer");
@@ -35,11 +36,11 @@ public class SudoPlayerTest {
     @Test
     void standardUse() {
 
-        assertFalse(SudoPlayerStorage.isSudoPlayer(playerMock));
+        assertFalse(sudoPlayerStorage.isSudoPlayer(playerMock));
 
         server.dispatchCommand(playerMock, "tanadmin sudo");
 
-        assertTrue(SudoPlayerStorage.isSudoPlayer(playerMock));
+        assertTrue(sudoPlayerStorage.isSudoPlayer(playerMock));
     }
 
     @Test
@@ -50,8 +51,8 @@ public class SudoPlayerTest {
         server.dispatchCommand(playerMock, "tanadmin sudo " + secondPlayerMock.getName());
 
 
-        assertFalse(SudoPlayerStorage.isSudoPlayer(playerMock));
-        assertTrue(SudoPlayerStorage.isSudoPlayer(secondPlayerMock));
+        assertFalse(sudoPlayerStorage.isSudoPlayer(playerMock));
+        assertTrue(sudoPlayerStorage.isSudoPlayer(secondPlayerMock));
     }
 
     @AfterEach

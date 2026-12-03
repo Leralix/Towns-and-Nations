@@ -11,7 +11,6 @@ import org.leralix.tan.gui.user.player.ApplyToTownMenu;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.listeners.chat.PlayerChatListenerStorage;
 import org.leralix.tan.listeners.chat.events.CreateTown;
-import org.leralix.tan.listeners.interact.RightClickListener;
 import org.leralix.tan.listeners.interact.events.ChooseCapital;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.economy.EconomyUtil;
@@ -57,7 +56,7 @@ public class NoTownMenu extends BasicGui {
                     else {
                         if(Constants.shouldSetCapitalAtCreation()){
                             TanChatUtils.message(tanPlayer, Lang.RIGHT_CLICK_TO_SELECT_CAPITAL);
-                            RightClickListener.register(player, langType, new ChooseCapital(tanPlayer, townPrice));
+                            TownsAndNations.getPlugin().getRightClickListener().register(player, langType, new ChooseCapital(tanPlayer, townPrice));
                         }
                         else {
                             TanChatUtils.message(tanPlayer, Lang.PLAYER_WRITE_TOWN_NAME_IN_CHAT);

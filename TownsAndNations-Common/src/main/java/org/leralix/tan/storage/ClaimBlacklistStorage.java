@@ -14,13 +14,13 @@ import java.util.Map;
 
 public class ClaimBlacklistStorage {
 
-    private ClaimBlacklistStorage() {
-        throw new IllegalStateException("Utility class");
+    public ClaimBlacklistStorage(FileConfiguration config) {
+        reload(config);
     }
 
-    private static List<IBlackList> blacklist;
+    private List<IBlackList> blacklist;
 
-    public static void init(FileConfiguration config) {
+    public void reload(FileConfiguration config) {
         blacklist = new ArrayList<>();
         for (Object item : config.getList("claimBlacklist", Collections.emptyList())){
             if (item instanceof Map<?, ?> map) {
@@ -43,7 +43,7 @@ public class ClaimBlacklistStorage {
         }
     }
 
-    public static boolean cannotBeClaimed(Chunk chunk) {
+    public boolean cannotBeClaimed(Chunk chunk) {
         for(IBlackList blacklist : blacklist) {
             if(blacklist.isChunkInArea(chunk)) {
                 return true;
@@ -52,7 +52,7 @@ public class ClaimBlacklistStorage {
         return false;
     }
 
-    public static boolean cannotBeClaimed(ChunkData claimedChunk) {
+    public boolean cannotBeClaimed(ChunkData claimedChunk) {
         return cannotBeClaimed(claimedChunk.getChunk());
     }
 

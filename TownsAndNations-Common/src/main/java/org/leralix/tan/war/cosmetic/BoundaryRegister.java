@@ -7,10 +7,10 @@ import java.util.Set;
 
 public class BoundaryRegister {
 
-    private static final Set<Player> players = new HashSet<>();
+    private final Set<Player> players = new HashSet<>();
 
 
-    public static void switchPlayer(Player player){
+    public void switchPlayer(Player player){
         if(players.contains(player)){
             players.remove(player);
         }
@@ -19,7 +19,7 @@ public class BoundaryRegister {
         }
     }
 
-    public static boolean isRegistered(Player player){
+    public boolean isRegistered(Player player){
         return players.contains(player);
     }
 

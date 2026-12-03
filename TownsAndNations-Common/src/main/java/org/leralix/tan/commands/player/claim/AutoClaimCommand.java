@@ -16,7 +16,10 @@ public class AutoClaimCommand extends PlayerSubCommand {
 
     private final PlayerDataStorage playerDataStorage;
 
-    public AutoClaimCommand(PlayerDataStorage playerDataStorage) {
+    private final PlayerAutoClaimStorage playerAutoClaimStorage;
+
+    public AutoClaimCommand(PlayerDataStorage playerDataStorage, PlayerAutoClaimStorage playerAutoClaimStorage) {
+        this.playerAutoClaimStorage = playerAutoClaimStorage;
         this.playerDataStorage = playerDataStorage;
     }
 
@@ -66,19 +69,19 @@ public class AutoClaimCommand extends PlayerSubCommand {
 
         switch (message) {
             case "town" -> {
-                PlayerAutoClaimStorage.addPlayer(player, ClaimType.TOWN);
+                playerAutoClaimStorage.addPlayer(player, ClaimType.TOWN);
                 TanChatUtils.message(tanPlayer, Lang.AUTO_CLAIM_ON_FOR.get(ClaimType.TOWN.getTypeCommand()));
             }
             case "region" -> {
-                PlayerAutoClaimStorage.addPlayer(player, ClaimType.REGION);
+                playerAutoClaimStorage.addPlayer(player, ClaimType.REGION);
                 TanChatUtils.message(tanPlayer, Lang.AUTO_CLAIM_ON_FOR.get(ClaimType.REGION.getTypeCommand()));
             }
             case "nation" -> {
-                PlayerAutoClaimStorage.addPlayer(player, ClaimType.NATION);
+                playerAutoClaimStorage.addPlayer(player, ClaimType.NATION);
                 TanChatUtils.message(tanPlayer, Lang.AUTO_CLAIM_ON_FOR.get(ClaimType.NATION.getTypeCommand()));
             }
             case "stop" -> {
-                PlayerAutoClaimStorage.removePlayer(player);
+                playerAutoClaimStorage.removePlayer(player);
                 TanChatUtils.message(tanPlayer, Lang.AUTO_CLAIM_OFF);
             }
             default -> TanChatUtils.message(tanPlayer, Lang.CORRECT_SYNTAX_INFO.get(getSyntax()));

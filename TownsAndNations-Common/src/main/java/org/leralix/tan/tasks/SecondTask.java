@@ -18,7 +18,13 @@ public class SecondTask {
     private final PlayerDataStorage playerDataStorage;
     private final MinimapManager minimapManager;
 
-    public SecondTask(PlayerDataStorage playerDataStorage, MinimapManager minimapManager){
+    private final CaptureManager captureManager;
+
+    private final BoundaryRegister boundaryRegister;
+
+    public SecondTask(PlayerDataStorage playerDataStorage, MinimapManager minimapManager, CaptureManager captureManager, BoundaryRegister boundaryRegister){
+        this.boundaryRegister = boundaryRegister;
+        this.captureManager = captureManager;
         this.playerDataStorage = playerDataStorage;
         this.minimapManager = minimapManager;
     }
@@ -28,10 +34,10 @@ public class SecondTask {
             @Override
             public void run() {
 
-                CaptureManager.getInstance().updateCapture();
+                captureManager.updateCapture();
 
                 for (Player player : Bukkit.getOnlinePlayers()){
-                    if(BoundaryRegister.isRegistered(player)){
+                    if(boundaryRegister.isRegistered(player)){
                         ShowBoundaries.display(player, playerDataStorage.get(player));
                     }
                 }

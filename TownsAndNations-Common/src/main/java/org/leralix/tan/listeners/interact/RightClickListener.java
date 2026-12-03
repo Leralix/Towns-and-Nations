@@ -22,7 +22,7 @@ public class RightClickListener implements Listener {
         this.playerDataStorage = playerDataStorage;
     }
 
-    private static final HashMap<Player, RightClickListenerEvent> events = new HashMap<>();
+    private final HashMap<Player, RightClickListenerEvent> events = new HashMap<>();
 
 
     @EventHandler
@@ -49,11 +49,11 @@ public class RightClickListener implements Listener {
         }
     }
 
-    public static void removePlayer(Player player){
+    public void removePlayer(Player player){
         events.remove(player);
     }
 
-    public static void register(Player player, LangType langType, RightClickListenerEvent rightClickListenerEvent){
+    public void register(Player player, LangType langType, RightClickListenerEvent rightClickListenerEvent){
         player.closeInventory();
         TanChatUtils.message(player, Lang.WRITE_CANCEL_TO_CANCEL.get(Lang.CANCEL_WORD.translate(langType)), SoundEnum.MINOR_GOOD);
         events.put(player, rightClickListenerEvent);

@@ -1,12 +1,12 @@
 package org.leralix.tan.data.territory.cosmetic;
 
+import org.leralix.tan.TownsAndNations;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.leralix.tan.data.player.ITanPlayer;
-import org.leralix.tan.storage.stored.json.PremiumStorage;
 
 import java.util.UUID;
 
@@ -34,7 +34,7 @@ public class PlayerHeadIcon implements ICustomIcon {
 
         OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(playerUUID);
 
-        if(skullMeta == null || !PremiumStorage.getInstance().isPremium(offlinePlayer.getName())) {
+        if(skullMeta == null || !TownsAndNations.getPlugin().getPremiumStorage().isPremium(offlinePlayer.getName())) {
             return icon;
         }
 

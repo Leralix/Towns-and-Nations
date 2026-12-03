@@ -34,7 +34,6 @@ import org.leralix.tan.utils.Range;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.economy.EconomyUtil;
 import org.leralix.tan.utils.graphic.PrefixUtil;
-import org.leralix.tan.utils.graphic.TeamUtils;
 import org.leralix.tan.utils.territory.ChunkUtil;
 import org.leralix.tan.utils.text.TanChatUtils;
 import org.tan.api.interfaces.buildings.TanLandmark;
@@ -120,7 +119,7 @@ public class TownData extends TerritoryData implements Town {
         }
 
         EventManager.getInstance().callEvent(new PlayerJoinTownAcceptedInternalEvent(tanNewPlayer, this));
-        TeamUtils.updateAllScoreboardColor();
+        TownsAndNations.getPlugin().getTeamUtils().updateAllScoreboardColor();
         PrefixUtil.updatePrefix(tanNewPlayer.getPlayer());
     }
 
@@ -134,7 +133,7 @@ public class TownData extends TerritoryData implements Town {
         townPlayerListId.remove(tanPlayer.getID());
         tanPlayer.leaveTown();
         Player player = tanPlayer.getPlayer();
-        TeamUtils.setIndividualScoreBoard(player);
+        TownsAndNations.getPlugin().getTeamUtils().setIndividualScoreBoard(player);
         PrefixUtil.updatePrefix(player);
     }
 
@@ -527,7 +526,7 @@ public class TownData extends TerritoryData implements Town {
             removePlayer(playerData);
         }
 
-        TeamUtils.updateAllScoreboardColor();
+        TownsAndNations.getPlugin().getTeamUtils().updateAllScoreboardColor();
         TownsAndNations.getPlugin().getTownStorage().deleteTown(this);
 
 

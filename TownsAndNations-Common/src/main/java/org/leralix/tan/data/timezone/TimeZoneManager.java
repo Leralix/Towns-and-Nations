@@ -13,18 +13,10 @@ import java.util.Locale;
 
 public class TimeZoneManager {
 
-    private static TimeZoneManager instance;
     private TimeZoneEnum timeZoneEnum;
 
-    private TimeZoneManager() {
+    public TimeZoneManager() {
         this.timeZoneEnum = getServerTimeZone();
-    }
-
-    public static TimeZoneManager getInstance() {
-        if (instance == null) {
-            instance = new TimeZoneManager();
-        }
-        return instance;
     }
 
     private TimeZoneEnum getServerTimeZone() {
