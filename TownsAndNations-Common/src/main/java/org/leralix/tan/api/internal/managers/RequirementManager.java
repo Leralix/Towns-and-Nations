@@ -60,24 +60,29 @@ public class RequirementManager implements TanRequirementManager {
         }
         TanLevelUpContext context = new TanLevelUpContext(territory, currentLevel, currentLevel + 1, viewer);
         for (Registration registration : levelUpProviders) {
-            if (!registration.plugin().isEnabled()) {
-                continue;
-            }
-            try {
-                Collection<TanRequirement> requirements = registration.provider().getRequirements(context);
-                if (requirements == null) {
-                    continue;
-                }
-                for (TanRequirement requirement : requirements) {
-                    if (requirement != null) {
-                        result.add(new ExternalRequirement(registration.plugin(), requirement));
-                    }
-                }
-            } catch (RuntimeException e) {
-                TownsAndNations.getPlugin().getLogger().log(Level.WARNING,
-                        "Level up requirement provider from " + registration.plugin().getName() + " failed", e);
+            if (registration.plugin().isEnabled()) {
+                collect(registration, context, result);
             }
         }
         return result;
+    }
+
+    private static void collect(Registration registration, TanLevelUpContext context, List<IndividualRequirement> result) {
+        Collection<TanRequirement> requirements;
+        try {
+            requirements = registration.provider().getRequirements(context);
+        } catch (RuntimeException e) {
+            TownsAndNations.getPlugin().getLogger().log(Level.WARNING,
+                    "Level up requirement provider from " + registration.plugin().getName() + " failed", e);
+            return;
+        }
+        if (requirements == null) {
+            return;
+        }
+        for (TanRequirement requirement : requirements) {
+            if (requirement != null) {
+                result.add(new ExternalRequirement(registration.plugin(), requirement));
+            }
+        }
     }
 }
