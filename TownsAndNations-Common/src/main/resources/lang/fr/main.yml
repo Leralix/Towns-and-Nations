@@ -697,6 +697,8 @@ language:
   REQUIREMENT_RESOURCES_POSITIVE: "§a- Ressources : {0} {1}"
   REQUIREMENT_UPGRADE_NEGATIVE: "§c- {0} : Non débloqué"
   REQUIREMENT_UPGRADE_POSITIVE: "§a- {0} : Débloqué"
+  REQUIREMENT_EXTERNAL_NEGATIVE: "§c- {0}"
+  REQUIREMENT_EXTERNAL_POSITIVE: "§a- {0}"
   GUI_TOWN_LEVEL_UP_UNI_REQ_NOT_MET: "§cVous ne remplissez pas les prérequis pour cette amélioration"
   UPGRADE_DESCRIPTION: "§7§o{0}"
   #Upgrade rewards

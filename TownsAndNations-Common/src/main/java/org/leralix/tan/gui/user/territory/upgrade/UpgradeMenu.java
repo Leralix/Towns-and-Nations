@@ -12,6 +12,8 @@ import org.leralix.tan.data.upgrade.Upgrade;
 import org.leralix.tan.data.upgrade.rewards.IndividualStat;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
+import org.leralix.tan.api.internal.managers.RequirementManager;
+import org.leralix.tan.gui.service.requirements.IndividualRequirement;
 import org.leralix.tan.gui.service.requirements.MoneyRequirement;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
@@ -173,7 +175,7 @@ public class  UpgradeMenu extends BasicGui {
                         Lang.GUI_TOWN_LEVEL_UP_DESC2.get(Integer.toString(currentLevel + 1), Integer.toString(nextLevelPrice))
                 )
                 .setClickToAcceptMessage(Lang.GUI_GENERIC_CLICK_TO_PROCEED)
-                .setRequirements(new MoneyRequirement(territoryData, nextLevelPrice))
+                .setRequirements(getLevelUpRequirements(currentLevel, nextLevelPrice))
                 .setAction( action -> {
                     if(action.isLeftClick()){
                         territoryData.getNewLevel().levelUpMain();
@@ -182,6 +184,13 @@ public class  UpgradeMenu extends BasicGui {
                     }
                 })
                 .asGuiItem(player, langType);
+    }
+
+    private List<IndividualRequirement> getLevelUpRequirements(int currentLevel, int nextLevelPrice) {
+        List<IndividualRequirement> requirements = new ArrayList<>();
+        requirements.add(new MoneyRequirement(territoryData, nextLevelPrice));
+        requirements.addAll(RequirementManager.getInstance().getLevelUpRequirements(territoryData, currentLevel, player));
+        return requirements;
     }
 
     private @NotNull GuiItem getRightButton() {

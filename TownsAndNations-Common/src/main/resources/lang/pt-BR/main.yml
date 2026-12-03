@@ -594,6 +594,8 @@ language:
   REQUIREMENT_RESOURCES_POSITIVE: "§a- Recursos: {0} {1}"
   REQUIREMENT_UPGRADE_NEGATIVE: "§c- {0} : Não desbloqueado"
   REQUIREMENT_UPGRADE_POSITIVE: "§a- {0} : Desbloqueado"
+  REQUIREMENT_EXTERNAL_NEGATIVE: "§c- {0}"
+  REQUIREMENT_EXTERNAL_POSITIVE: "§a- {0}"
   GUI_TOWN_LEVEL_UP_UNI_REQ_NOT_MET: "§cVocê não atende aos pré-requisitos"
   #Upgrade rewards
   UPGRADE_CURRENT_LEVEL: "§fNível atual: §e{0}/{1}"

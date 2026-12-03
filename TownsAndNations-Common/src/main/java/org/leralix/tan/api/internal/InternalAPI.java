@@ -16,6 +16,7 @@ public class InternalAPI extends TanAPI {
     private final EventManager eventManager;
     private final FortManager fortManager;
     private final WarManager warManager;
+    private final RequirementManager requirementManager;
 
     private final PluginVersion pluginVersion;
 
@@ -30,6 +31,7 @@ public class InternalAPI extends TanAPI {
         eventManager = EventManager.getInstance();
         fortManager = new FortManager(plugin.getFortStorage());
         warManager = new WarManager(plugin.getWarStorage());
+        requirementManager = RequirementManager.getInstance();
     }
 
 
@@ -66,6 +68,11 @@ public class InternalAPI extends TanAPI {
     @Override
     public TanWarManager getWarManager() {
         return warManager;
+    }
+
+    @Override
+    public TanRequirementManager getRequirementManager() {
+        return requirementManager;
     }
 
     @Override
