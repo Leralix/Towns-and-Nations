@@ -79,6 +79,11 @@ public abstract class TanAPI {
     public abstract TanWarManager getWarManager();
 
     /**
+     * @return the requirement manager, used to add requirements from other plugins
+     */
+    public abstract TanRequirementManager getRequirementManager();
+
+    /**
      * @return Get the version of Towns and Nations linked to this API
      */
     public abstract PluginVersion getPluginVersion();
