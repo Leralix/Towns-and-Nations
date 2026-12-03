@@ -192,7 +192,7 @@ upgrades:
       MOB_BAN: 1
     benefits:
       PLAYER_CAP: -2
-      CHUNK_CAP: +15
+      CHUNK_CAP_PER_PLAYER: +5
 
   NOVICE_EXTRACTION_TOOLS:
     col: 1

@@ -4,7 +4,7 @@ import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.TerritoryData;
-import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
+import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.data.upgrade.rewards.numeric.ChunkUpkeepCost;
 import org.leralix.tan.gui.cosmetic.IconKey;
 import org.leralix.tan.gui.cosmetic.IconManager;
@@ -38,9 +38,9 @@ public class ChunkUpkeepLine extends ProfitLine {
     @Override
     public List<FilledLang> getLine() {
         int numberClaimedChunk = territoryData.getNumberOfClaimedChunk();
-        int maxAmount = territoryData.getNewLevel().getStat(ChunkCap.class).getMaxAmount();
-        if (Constants.getChunkCapExceededStrategy() == ChunkCapExtendedStrategy.INCREASE_UPKEEP && numberClaimedChunk > maxAmount) {
-            double ratio = (double) numberClaimedChunk / maxAmount;
+        ChunkLimit chunkLimit = territoryData.getChunkLimit();
+        if (Constants.getChunkCapExceededStrategy() == ChunkCapExtendedStrategy.INCREASE_UPKEEP && chunkLimit.isExceeded(numberClaimedChunk)) {
+            double ratio = chunkLimit.getOverextensionRatio(numberClaimedChunk);
             double upkeep = getMoney() * ratio;
             return Collections.singletonList(Lang.TERRITORY_UPKEEP_LINE_OVEREXTENSION.get(StringUtil.getColoredMoney(upkeep), Double.toString(NumberUtil.roundWithDigits(ratio * 100))));
         } else {

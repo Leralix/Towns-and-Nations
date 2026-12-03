@@ -146,6 +146,7 @@ public class NewUpgradeStorage {
                     case "PROPERTY_CAP" -> rewards.add(new PropertyCap((int) value, isUnlimited));
                     case "PLAYER_CAP" -> rewards.add(new TownPlayerCap((int) value, isUnlimited));
                     case "CHUNK_CAP" -> rewards.add(new ChunkCap((int) value, isUnlimited));
+                    case "CHUNK_CAP_PER_PLAYER" -> rewards.add(new ChunkCapPerPlayer((int) value, false));
                     case "CHUNK_COST" -> rewards.add(new ChunkCost((int) value, isUnlimited));
                     case "CHUNK_UPKEEP_COST" -> rewards.add(new ChunkUpkeepCost(value));
                     case "LANDMARKS_CAP" -> rewards.add(new LandmarkCap((int) value, isUnlimited));

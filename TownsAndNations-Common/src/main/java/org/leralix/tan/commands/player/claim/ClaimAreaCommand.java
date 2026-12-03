@@ -7,7 +7,7 @@ import org.leralix.tan.data.chunk.IClaimedChunk;
 import org.leralix.tan.data.chunk.WildernessChunk;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
-import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
+import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
 import org.leralix.tan.storage.stored.ClaimStorage;
@@ -85,11 +85,11 @@ public class ClaimAreaCommand extends PlayerSubCommand {
             return;
         }
 
-        ChunkCap chunkCap = territory.getNewLevel().getStat(ChunkCap.class);
+        ChunkLimit chunkLimit = territory.getChunkLimit();
 
         int maxIteration = Constants.getClaimAreaChunkLimit();
-        if(!chunkCap.isUnlimited()){
-            maxIteration = Math.min(chunkCap.getMaxAmount(), maxIteration);
+        if(!chunkLimit.unlimited()){
+            maxIteration = Math.min(chunkLimit.maxAmount(), maxIteration);
         }
 
         Optional<WildernessPolygon> optPolygon = ChunkUtil.getPolygon(wildernessChunk, territory, maxIteration);
@@ -101,7 +101,7 @@ public class ClaimAreaCommand extends PlayerSubCommand {
 
         WildernessPolygon polygon = optPolygon.get();
 
-        if(!chunkCap.canDoAction(polygon.size())){
+        if(!chunkLimit.canDoAction(polygon.size())){
             TanChatUtils.message(tanPlayer,
                     Lang.TERRITORY_NOT_ENOUGH_MONEY.get(
                             territory.getColoredName(),

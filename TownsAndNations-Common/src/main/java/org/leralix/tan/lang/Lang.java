@@ -403,6 +403,7 @@ public enum Lang implements Placeholder {
     UPGRADE_LINE_UNLOCKED,
     PLAYER_CAP,
     CHUNK_CAP,
+    CHUNK_CAP_PER_PLAYER,
     PROPERTY_CAP,
     LANDMARK_CAP,
     CHUNK_COST,

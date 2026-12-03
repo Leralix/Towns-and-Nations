@@ -17,7 +17,7 @@ import org.leralix.tan.data.territory.permission.ChunkPermission;
 import org.leralix.tan.data.territory.permission.ChunkPermissionType;
 import org.leralix.tan.data.territory.permission.GeneralChunkSetting;
 import org.leralix.tan.data.territory.relation.TownRelation;
-import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
+import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
 import org.leralix.tan.lang.PlaceholderLang;
@@ -201,12 +201,12 @@ public abstract class TerritoryChunkData extends ChunkData implements TerritoryC
 
             TownsAndNations.getPlugin().getClaimStorage().unclaimChunkAndUpdate(this);
 
-            ChunkCap chunkCap = ownerTerritory.getNewLevel().getStat(ChunkCap.class);
-            if (chunkCap.isUnlimited()) {
+            ChunkLimit chunkLimit = ownerTerritory.getChunkLimit();
+            if (chunkLimit.unlimited()) {
                 TanChatUtils.message(player, Lang.CHUNK_UNCLAIMED_SUCCESS_UNLIMITED.get(ownerTerritory.getColoredName()).translate(langType));
             } else {
                 String currentChunks = Integer.toString(ownerTerritory.getNumberOfClaimedChunk());
-                String maxChunks = Integer.toString(chunkCap.getMaxAmount());
+                String maxChunks = Integer.toString(chunkLimit.maxAmount());
                 TanChatUtils.message(player, Lang.CHUNK_UNCLAIMED_SUCCESS_LIMITED.get(ownerTerritory.getColoredName(), currentChunks, maxChunks).translate(langType));
             }
         } else {

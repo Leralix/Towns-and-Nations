@@ -3,7 +3,6 @@ package org.leralix.tan.api.external.papi.entries;
 import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.NotNull;
 import org.leralix.tan.data.player.ITanPlayer;
-import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.storage.stored.NationStorage;
 import org.leralix.tan.storage.stored.PlayerDataStorage;
@@ -37,12 +36,12 @@ public class PlayerTownRemainingQuantity extends PapiEntry {
 
         if (tanPlayer.hasTown()) {
             var town = tanPlayer.getTown();
-            var level = town.getNewLevel().getStat(ChunkCap.class);
+            var chunkLimit = town.getChunkLimit();
 
-            if (level.isUnlimited()) {
+            if (chunkLimit.unlimited()) {
                 return "∞";
             } else {
-                return Integer.toString(level.getMaxAmount() - town.getNumberOfClaimedChunk());
+                return Integer.toString(chunkLimit.maxAmount() - town.getNumberOfClaimedChunk());
             }
         }
         return Lang.NO_TOWN.translate(tanPlayer);

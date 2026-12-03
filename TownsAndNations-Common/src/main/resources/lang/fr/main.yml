@@ -714,6 +714,7 @@ language:
   UPGRADE_LINE_UNLOCKED: "§f- {0} : §a 🔓Déverrouillé"
   PLAYER_CAP: "Joueurs max"
   CHUNK_CAP: "Quantité de chunks"
+  CHUNK_CAP_PER_PLAYER: "Chunks par joueur"
   PROPERTY_CAP: "Propriétés max"
   LANDMARK_CAP: "Point d'intérêt max"
   CHUNK_COST: "Nombre maximum de chunks"

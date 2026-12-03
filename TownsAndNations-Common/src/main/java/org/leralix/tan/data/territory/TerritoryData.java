@@ -40,7 +40,7 @@ import org.leralix.tan.data.territory.teleportation.TeleportationData;
 import org.leralix.tan.data.territory.wargoals.Tribute;
 import org.leralix.tan.data.upgrade.TerritoryStats;
 import org.leralix.tan.data.upgrade.rewards.StatsType;
-import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
+import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCost;
 import org.leralix.tan.data.upgrade.rewards.numeric.ChunkUpkeepCost;
 import org.leralix.tan.events.EventManager;
@@ -529,14 +529,14 @@ public abstract class TerritoryData implements TanTerritory, Territory {
     public boolean claimChunkSucess(Player player, Chunk chunk, boolean ignoreAdjacent) {
         abstractClaimChunk(chunk, ignoreAdjacent);
 
-        ChunkCap chunkCap = getNewLevel().getStat(ChunkCap.class);
+        ChunkLimit chunkLimit = getChunkLimit();
 
         FilledLang message;
-        if (chunkCap.isUnlimited()) {
+        if (chunkLimit.unlimited()) {
             message = Lang.CHUNK_CLAIMED_SUCCESS_UNLIMITED.get(getColoredName());
         } else {
             String currentAmountOfChunks = Integer.toString(getNumberOfClaimedChunk());
-            String maxAmountOfChunks = Integer.toString(chunkCap.getMaxAmount());
+            String maxAmountOfChunks = Integer.toString(chunkLimit.maxAmount());
             message = Lang.CHUNK_CLAIMED_SUCCESS_LIMITED.get(getColoredName(), currentAmountOfChunks, maxAmountOfChunks);
         }
 
@@ -794,12 +794,10 @@ public abstract class TerritoryData implements TanTerritory, Territory {
 
         int numberClaimedChunk = getNumberOfClaimedChunk();
         
-        ChunkCap territoryChunkStat = getNewLevel().getStat(ChunkCap.class);
+        ChunkLimit chunkLimit = getChunkLimit();
 
-        int maxAmount = territoryChunkStat.getMaxAmount();
-        boolean isUnlimited = territoryChunkStat.isUnlimited();
-        if (isUnlimited == false && numberClaimedChunk > maxAmount) {
-            int chunkToDelete = numberClaimedChunk - maxAmount;
+        if (chunkLimit.isExceeded(numberClaimedChunk)) {
+            int chunkToDelete = numberClaimedChunk - chunkLimit.maxAmount();
             switch (Constants.getChunkCapExceededStrategy()){
                 case DELETE_INSTANT -> deletePortionOfChunk(chunkToDelete, 0);
                 case DELETE_EACH_DAY -> deletePortionOfChunk(Math.min(Constants.getMinimumNumberOfChunksUnclaimed(), chunkToDelete), Constants.getPercentageOfChunksUnclaimed());
@@ -842,9 +840,8 @@ public abstract class TerritoryData implements TanTerritory, Territory {
         int numberClaimedChunk = getNumberOfClaimedChunk();
         double totalUpkeep = numberClaimedChunk * upkeepCost;
 
-        int maxAmount = getNewLevel().getStat(ChunkCap.class).getMaxAmount();
-        if (Constants.getChunkCapExceededStrategy() == ChunkCapExtendedStrategy.INCREASE_UPKEEP && numberClaimedChunk > maxAmount) {
-            totalUpkeep *= (double) numberClaimedChunk / maxAmount;
+        if (Constants.getChunkCapExceededStrategy() == ChunkCapExtendedStrategy.INCREASE_UPKEEP) {
+            totalUpkeep *= getChunkLimit().getOverextensionRatio(numberClaimedChunk);
         }
 
         if (totalUpkeep > getBalance()) {

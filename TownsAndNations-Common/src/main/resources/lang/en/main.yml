@@ -716,6 +716,7 @@ language:
   UPGRADE_LINE_UNLOCKED: "§f- {0} : §a🔓Unlocked"
   PLAYER_CAP: "Max player"
   CHUNK_CAP: "Max chunk"
+  CHUNK_CAP_PER_PLAYER: "Max chunk per player"
   PROPERTY_CAP: "Max property"
   LANDMARK_CAP: "Max landmarks"
   CHUNK_COST: "Max landmarks"

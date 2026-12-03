@@ -26,7 +26,10 @@ import org.leralix.tan.data.territory.relation.Relation;
 import org.leralix.tan.data.territory.relation.RelationData;
 import org.leralix.tan.data.territory.relation.TownRelation;
 import org.leralix.tan.data.territory.teleportation.TeleportationData;
+import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.data.upgrade.TerritoryStats;
+import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
+import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCapPerPlayer;
 import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.LangType;
@@ -339,6 +342,22 @@ public interface Territory extends TanTerritory, Relation, Nameable {
     void applyToAllOnlinePlayer(Consumer<Player> action);
 
     TerritoryStats getNewLevel();
+
+    /**
+     * Compute the effective chunk limit of the territory:
+     * fixed chunk cap + (chunk cap per player × number of players in the territory).
+     * Always use this method instead of reading {@link ChunkCap} directly.
+     * @return the effective chunk limit
+     */
+    default ChunkLimit getChunkLimit() {
+        TerritoryStats stats = getNewLevel();
+        ChunkCap fixedCap = stats.getStat(ChunkCap.class);
+        if (fixedCap.isUnlimited()) {
+            return ChunkLimit.ofUnlimited();
+        }
+        int perPlayer = stats.getStat(ChunkCapPerPlayer.class).getMaxAmount();
+        return ChunkLimit.of(fixedCap.getMaxAmount() + perPlayer * getPlayerIDList().size());
+    }
 
     int getNumberOfOccupiedChunk();
 

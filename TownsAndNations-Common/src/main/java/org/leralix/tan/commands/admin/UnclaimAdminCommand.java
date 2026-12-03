@@ -9,7 +9,7 @@ import org.leralix.tan.data.chunk.IClaimedChunk;
 import org.leralix.tan.data.chunk.TerritoryChunk;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
-import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
+import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.storage.stored.PlayerDataStorage;
 import org.leralix.tan.utils.text.TanChatUtils;
@@ -63,13 +63,13 @@ public class UnclaimAdminCommand extends PlayerSubCommand {
             TownsAndNations.getPlugin().getClaimStorage().unclaimChunkAndUpdate(territoryChunk);
 
             Territory owner = territoryChunk.getOwnerInternal();
-            ChunkCap chunkCap = owner.getNewLevel().getStat(ChunkCap.class);
-            if(chunkCap.isUnlimited()){
+            ChunkLimit chunkLimit = owner.getChunkLimit();
+            if(chunkLimit.unlimited()){
                 TanChatUtils.message(tanPlayer, Lang.CHUNK_UNCLAIMED_SUCCESS_UNLIMITED.get(owner.getColoredName()));
             }
             else {
                 String currentChunks = Integer.toString(owner.getNumberOfClaimedChunk());
-                String maxChunks = Integer.toString(chunkCap.getMaxAmount());
+                String maxChunks = Integer.toString(chunkLimit.maxAmount());
                 TanChatUtils.message(tanPlayer, Lang.CHUNK_UNCLAIMED_SUCCESS_LIMITED.get(owner.getColoredName(), currentChunks, maxChunks));
             }
         }

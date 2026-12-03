@@ -6,7 +6,6 @@ import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.rank.RolePermission;
 import org.leralix.tan.data.upgrade.TerritoryStats;
 import org.leralix.tan.data.upgrade.rewards.list.BiomeStat;
-import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCap;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.storage.ClaimBlacklistStorage;
 import org.leralix.tan.storage.stored.ClaimStorage;
@@ -38,7 +37,7 @@ public class ChunkClaimValidator {
             return ClaimChunkValidationResult.failure(Lang.CHUNK_BIOME_NOT_ALLOWED.get());
         }
 
-        if (!territoryStats.getStat(ChunkCap.class).canDoAction(nbOfClaimedChunks)) {
+        if (!territory.getChunkLimit().canDoAction(nbOfClaimedChunks)) {
             return ClaimChunkValidationResult.failure(Lang.MAX_CHUNK_LIMIT_REACHED.get());
         }
 
