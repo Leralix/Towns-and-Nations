@@ -84,7 +84,6 @@ public abstract class CreatePropertyEvent extends RightClickListenerEvent {
                 TanChatUtils.message(tanPlayer, Lang.PLAYER_NOT_ENOUGH_MONEY_EXTENDED.get(Double.toString(cost - EconomyUtil.getBalance(player))));
                 return ListenerState.SUCCESS;
             }
-            EconomyUtil.removeFromBalance(player, cost);
 
             position2 = vector3D;
             TanChatUtils.message(tanPlayer, Lang.PLAYER_SECOND_POINT_SET.get(vector3D.toString()));
