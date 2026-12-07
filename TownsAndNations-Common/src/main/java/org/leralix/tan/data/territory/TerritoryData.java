@@ -1,7 +1,6 @@
 package org.leralix.tan.data.territory;
 
 
-import org.leralix.tan.gui.cosmetic.IconManager;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -39,14 +38,15 @@ import org.leralix.tan.data.territory.relation.RelationData;
 import org.leralix.tan.data.territory.relation.TownRelation;
 import org.leralix.tan.data.territory.teleportation.TeleportationData;
 import org.leralix.tan.data.territory.wargoals.Tribute;
+import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.data.upgrade.TerritoryStats;
 import org.leralix.tan.data.upgrade.rewards.StatsType;
-import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCost;
 import org.leralix.tan.data.upgrade.rewards.numeric.ChunkUpkeepCost;
 import org.leralix.tan.events.events.DiplomacyProposalInternalEvent;
 import org.leralix.tan.events.events.TerritoryVassalAcceptedInternalEvent;
 import org.leralix.tan.events.events.TerritoryVassalProposalInternalEvent;
+import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
@@ -812,6 +812,10 @@ public abstract class TerritoryData implements TanTerritory, Territory {
 
             removeFromBalance(toPay);
             tribute.pay(toPay);
+            Territory masterTerriory = TerritoryUtil.getTerritory(tribute.getMasterID());
+            if(masterTerriory != null){
+                masterTerriory.addToBalance(toPay);
+            }
         }
     }
 
