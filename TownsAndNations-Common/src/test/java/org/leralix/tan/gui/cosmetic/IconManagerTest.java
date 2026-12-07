@@ -18,7 +18,7 @@ class IconManagerTest extends BasicTest {
     @BeforeEach
     protected void setUp(){
         super.setUp();
-        iconManager = IconManager.getInstance();
+        iconManager = townsAndNations.getIconManager();
     }
 
 

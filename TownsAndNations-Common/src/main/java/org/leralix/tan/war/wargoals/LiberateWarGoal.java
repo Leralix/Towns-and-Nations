@@ -1,5 +1,6 @@
 package org.leralix.tan.war.wargoals;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import org.bukkit.Material;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.gui.cosmetic.type.IconBuilder;
@@ -22,13 +23,13 @@ public class LiberateWarGoal extends WarGoal implements TanLiberateWargoal {
     }
 
     @Override
-    public IconBuilder getIcon(LangType langType) {
+    public IconBuilder getIcon(IconManager iconManager, LangType langType) {
 
         List<FilledLang> description = new ArrayList<>();
         description.add(Lang.LIBERATE_SUBJECT_WAR_GOAL_DESC.get());
         description.add(Lang.LIBERATE_SUBJECT_WAR_GOAL_DESC1.get(getTerritoryToLiberate().getName()));
 
-        return buildIcon(Material.LANTERN, description, langType);
+        return buildIcon(iconManager, Material.LANTERN, description, langType);
     }
 
     @Override

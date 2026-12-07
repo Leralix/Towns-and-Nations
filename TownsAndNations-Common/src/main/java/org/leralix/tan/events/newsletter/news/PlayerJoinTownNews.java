@@ -63,7 +63,7 @@ public class PlayerJoinTownNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         OfflinePlayer playerJoiningTown = Bukkit.getOfflinePlayer(UUID.fromString(playerID));
 
         Town townData = TownsAndNations.getPlugin().getTownStorage().get(townID);
@@ -71,7 +71,7 @@ public class PlayerJoinTownNews extends Newsletter {
             return null;
 
 
-        return IconManager.getInstance().get(IconKey.NEWSLETTER_PLAYER_JOIN_TOWN_ICON)
+        return iconManager.get(IconKey.NEWSLETTER_PLAYER_JOIN_TOWN_ICON)
                 .setName(Lang.PLAYER_JOINED_TOWN_NEWSLETTER_TITLE.translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),
@@ -91,8 +91,8 @@ public class PlayerJoinTownNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

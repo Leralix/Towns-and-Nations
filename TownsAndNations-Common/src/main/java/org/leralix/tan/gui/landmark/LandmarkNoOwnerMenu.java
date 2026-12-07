@@ -15,7 +15,6 @@ import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.common.ConfirmMenu;
 import org.leralix.tan.gui.common.PlayerGUI;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.service.requirements.RankPermissionRequirement;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
@@ -48,13 +47,13 @@ public class LandmarkNoOwnerMenu extends BasicGui {
         gui.setItem(3, 1, createBackArrow(player, Player::closeInventory, langType));
 
 
-        GuiItem panelGui = IconManager.getInstance().get(Material.GRAY_STAINED_GLASS_PANE).asGuiItem(player, langType);
+        GuiItem panelGui = iconManager.get(Material.GRAY_STAINED_GLASS_PANE).asGuiItem(player, langType);
         gui.getFiller().fillBottom(panelGui);
         gui.open(player);
     }
 
     private @NotNull GuiItem getLandmarkIcon(Landmark landmark) {
-        return landmark.getIcon(langType).asGuiItem(player, langType);
+        return landmark.getIcon(iconManager, langType).asGuiItem(player, langType);
     }
 
     private @NotNull GuiItem getClaimButton() {

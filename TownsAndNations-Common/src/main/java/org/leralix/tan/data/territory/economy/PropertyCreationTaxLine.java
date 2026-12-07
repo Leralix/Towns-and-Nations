@@ -39,10 +39,10 @@ public class PropertyCreationTaxLine extends ProfitLine {
     }
 
     @Override
-    public void addItems(Gui gui, Player player, ITanPlayer tanPlayer, LangType lang) {
+    public void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer tanPlayer, LangType lang) {
 
         gui.setItem(4, 2,
-                IconManager.getInstance().get(IconKey.CREATE_TAX_ICON)
+                iconManager.get(IconKey.CREATE_TAX_ICON)
                         .setName(Lang.GUI_TREASURY_CREATE_PROPERTY_TAX.translate(lang))
                         .setDescription(
                                 Lang.GUI_TREASURY_CREATE_PROPERTY_TAX_DESC1.get(Double.toString(territoryData.getTaxOnCreatingProperty()))

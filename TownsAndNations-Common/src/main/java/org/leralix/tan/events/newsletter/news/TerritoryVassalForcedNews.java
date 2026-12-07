@@ -41,13 +41,13 @@ public class TerritoryVassalForcedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         Territory proposingTerritory = TerritoryUtil.getTerritory(proposingTerritoryID);
         Territory forcedTerritory = TerritoryUtil.getTerritory(forcedTerritoryID);
         if (proposingTerritory == null || forcedTerritory == null)
             return null;
 
-        return IconManager.getInstance().get(Material.GOLDEN_HELMET)
+        return iconManager.get(Material.GOLDEN_HELMET)
                 .setName(Lang.FORCED_VASSALAGE_TITLE.translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),
@@ -65,8 +65,8 @@ public class TerritoryVassalForcedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

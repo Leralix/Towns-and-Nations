@@ -1,5 +1,6 @@
 package org.leralix.tan.war.wargoals;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import org.bukkit.Material;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.events.EventManager;
@@ -26,13 +27,13 @@ public class SubjugateWarGoal extends WarGoal implements TanSubjugateWargoal {
     }
 
     @Override
-    public IconBuilder getIcon(LangType langType) {
+    public IconBuilder getIcon(IconManager iconManager, LangType langType) {
 
         List<FilledLang> description = new ArrayList<>();
         description.add(Lang.SUBJUGATE_WAR_GOAL_DESC.get());
         description.add(Lang.SUBJUGATE_WAR_GOAL_DESC1.get());
 
-        return buildIcon(Material.IRON_CHAIN, description, langType);
+        return buildIcon(iconManager, Material.IRON_CHAIN, description, langType);
     }
 
     @Override

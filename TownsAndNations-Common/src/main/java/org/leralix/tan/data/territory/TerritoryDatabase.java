@@ -1,5 +1,6 @@
 package org.leralix.tan.data.territory;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Chunk;
@@ -262,13 +263,13 @@ public abstract class TerritoryDatabase<T extends TerritoryData> implements Terr
     }
 
     @Override
-    public IconBuilder getIconWithInformations(LangType langType) {
-        return data.getIconWithInformations(langType);
+    public IconBuilder getIconWithInformations(IconManager iconManager, LangType langType) {
+        return data.getIconWithInformations(iconManager, langType);
     }
 
     @Override
-    public IconBuilder getIconWithInformationAndRelation(Territory territoryData, LangType langType) {
-        return data.getIconWithInformationAndRelation(territoryData, langType);
+    public IconBuilder getIconWithInformationAndRelation(IconManager iconManager, Territory territoryData, LangType langType) {
+        return data.getIconWithInformationAndRelation(iconManager, territoryData, langType);
     }
 
     @Override

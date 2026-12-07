@@ -33,7 +33,7 @@ public abstract class ProfitLine implements Comparable<ProfitLine> {
 
     public abstract List<FilledLang> getLine();
 
-    public abstract void addItems(Gui gui, Player player, ITanPlayer playerData, LangType langType);
+    public abstract void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType langType);
 
     @Override
     public int compareTo(ProfitLine otherLine) {
@@ -42,8 +42,8 @@ public abstract class ProfitLine implements Comparable<ProfitLine> {
 
     public abstract boolean isRecurrent();
 
-    protected void addDecreaseItem(Gui gui, Player player, ITanPlayer playerData, LangType lang, double taxRate) {
-        gui.setItem(2, 2, IconManager.getInstance().get(IconKey.TAX_DECREASE_ICON)
+    protected void addDecreaseItem(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType lang, double taxRate) {
+        gui.setItem(2, 2, iconManager.get(IconKey.TAX_DECREASE_ICON)
                 .setName(Lang.GUI_TREASURY_LOWER_TAX.translate(lang))
                 .setDescription(
                         Lang.GUI_DECREASE_1_DESC.get(),
@@ -67,8 +67,8 @@ public abstract class ProfitLine implements Comparable<ProfitLine> {
         );
     }
 
-    protected void addInfoItem(Gui gui, Player player, LangType lang, ITanPlayer playerData, double taxRate) {
-        gui.setItem(2, 3, IconManager.getInstance().get(IconKey.TAX_INFO_ICON)
+    protected void addInfoItem(IconManager iconManager, Gui gui, Player player, LangType lang, ITanPlayer playerData, double taxRate) {
+        gui.setItem(2, 3, iconManager.get(IconKey.TAX_INFO_ICON)
                 .setName(Lang.GUI_TREASURY_FLAT_TAX.translate(lang))
                 .setDescription(
                         Lang.GUI_TREASURY_FLAT_TAX_DESC1.get(Double.toString(taxRate)),
@@ -92,8 +92,8 @@ public abstract class ProfitLine implements Comparable<ProfitLine> {
         );
     }
 
-    protected void addIncreaseItem(Gui gui, Player player, ITanPlayer playerData, LangType lang) {
-        gui.setItem(2, 4, IconManager.getInstance().get(IconKey.TAX_INCREASE_ICON)
+    protected void addIncreaseItem(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType lang) {
+        gui.setItem(2, 4, iconManager.get(IconKey.TAX_INCREASE_ICON)
                 .setName(Lang.GUI_TREASURY_INCREASE_TAX.translate(lang))
                 .setDescription(
                         Lang.GUI_INCREASE_1_DESC.get(),

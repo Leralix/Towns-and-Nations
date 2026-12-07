@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Town;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.lang.Lang;
 
 public class TownMenu extends TerritoryMenu {
@@ -32,7 +31,7 @@ public class TownMenu extends TerritoryMenu {
     }
 
     private GuiItem getLandmarksButton() {
-        return IconManager.getInstance().get(IconKey.TOWN_LANDMARKS_ICON)
+        return iconManager.get(IconKey.TOWN_LANDMARKS_ICON)
                 .setName(Lang.ADMIN_GUI_LANDMARK_ICON.translate(tanPlayer.getLang()))
                 .setDescription(Lang.ADMIN_GUI_LANDMARK_DESC1.get())
                 .setAction(event -> new PlayerOwnedLandmarksMenu(player, townData))

@@ -24,14 +24,14 @@ public abstract class WarGoal implements TanWargoal {
         this.type = this.getClass().getSimpleName();
     }
 
-    public abstract IconBuilder getIcon(LangType langType);
+    public abstract IconBuilder getIcon(IconManager iconManager, LangType langType);
 
     public abstract String getDisplayName(LangType langType);
 
     public abstract void applyWarGoal(Territory winner, Territory loser);
 
-    protected IconBuilder buildIcon(Material material, List<FilledLang> description, LangType langType){
-        return IconManager.getInstance().get(material)
+    protected IconBuilder buildIcon(IconManager iconManager, Material material, List<FilledLang> description, LangType langType){
+        return iconManager.get(material)
                 .setName(getDisplayName(langType))
                 .setDescription(description)
                 .setClickToAcceptMessage(Lang.GUI_GENERIC_RIGHT_CLICK_TO_DELETE);

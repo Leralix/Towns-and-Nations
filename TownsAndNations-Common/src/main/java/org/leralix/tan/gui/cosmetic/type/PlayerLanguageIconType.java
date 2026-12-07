@@ -8,10 +8,17 @@ import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.lang.LangType;
 
 public class PlayerLanguageIconType extends IconType {
+
+    private final IconManager iconManager;
+
+    public PlayerLanguageIconType(IconManager iconManager) {
+        this.iconManager = iconManager;
+    }
+
     @Override
     protected ItemStack getItemStack(Player player) {
         ITanPlayer tanPlayer = TownsAndNations.getPlugin().getPlayerDataStorage().get(player);
         LangType playerLang = tanPlayer.getLang();
-        return IconManager.getInstance().get(playerLang.getIconKey()).asGuiItem(player, playerLang).getItemStack();
+        return iconManager.get(playerLang.getIconKey()).asGuiItem(player, playerLang).getItemStack();
     }
 }

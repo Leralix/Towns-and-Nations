@@ -1,6 +1,7 @@
 package org.leralix.tan.war.wargoals;
 
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import org.bukkit.Material;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.territory.Territory;
@@ -25,13 +26,13 @@ public class TributeWarGoal extends WarGoal implements TanCaptureChunkWargoal {
     }
 
     @Override
-    public IconBuilder getIcon(LangType langType) {
+    public IconBuilder getIcon(IconManager iconManager, LangType langType) {
 
         List<FilledLang> description = new ArrayList<>();
         description.add(Lang.TRIBUTE_WAR_GOAL_DESC.get(Integer.toString(Constants.getTributeDuration())));
         description.add(Lang.TRIBUTE_WAR_GOAL_DESC1.get(Integer.toString(dailyAmount), Integer.toString(Constants.getTributeDuration())));
 
-        return buildIcon(Material.GOLD_INGOT, description, langType);
+        return buildIcon(iconManager, Material.GOLD_INGOT, description, langType);
     }
 
     @Override

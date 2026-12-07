@@ -33,7 +33,7 @@ public class AdminSetPlayerTown extends IteratorGUI {
 
 
         for (Town townData : TownsAndNations.getPlugin().getTownStorage().getAll().values()) {
-            IconBuilder townIcon = townData.getIconWithInformations(targetPlayer.getLang());
+            IconBuilder townIcon = townData.getIconWithInformations(iconManager, targetPlayer.getLang());
             townIcon.setClickToAcceptMessage(Lang.ADMIN_GUI_LEFT_CLICK_TO_MANAGE_TOWN);
             townIcon.setAction(action -> {
                 townData.addPlayer(targetPlayer);

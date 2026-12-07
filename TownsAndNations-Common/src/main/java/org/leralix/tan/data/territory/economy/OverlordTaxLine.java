@@ -1,5 +1,6 @@
 package org.leralix.tan.data.territory.economy;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.player.ITanPlayer;
@@ -32,7 +33,7 @@ public class OverlordTaxLine extends ProfitLine {
     }
 
     @Override
-    public void addItems(Gui gui, Player player, ITanPlayer playerData, LangType langType) {
+    public void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType langType) {
         // Overlord tax cannot be edited.
     }
 

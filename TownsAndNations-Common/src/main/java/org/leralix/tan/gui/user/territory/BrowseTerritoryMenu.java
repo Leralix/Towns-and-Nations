@@ -60,7 +60,7 @@ public class BrowseTerritoryMenu extends IteratorGUI {
         for(Territory specificTerritory : territoryList){
 
             townGuiItems.add(specificTerritory
-                    .getIconWithInformationAndRelation(territoryData, tanPlayer.getLang())
+                    .getIconWithInformationAndRelation(iconManager, territoryData, tanPlayer.getLang())
                     .asGuiItem(player, langType)
             );
         }

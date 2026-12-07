@@ -34,7 +34,7 @@ public class LandmarkOwnedMenu extends BasicGui {
     @Override
     public void open() {
 
-        GuiItem landmarkIcon = landmark.getIcon(langType).asGuiItem(player, langType);
+        GuiItem landmarkIcon = landmark.getIcon(iconManager, langType).asGuiItem(player, langType);
         gui.setItem(1, 5, landmarkIcon);
 
         gui.setItem(2, 4, getCollectButton());

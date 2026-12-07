@@ -1,5 +1,6 @@
 package org.leralix.tan.data.territory;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Chunk;
@@ -123,9 +124,9 @@ public interface Territory extends TanTerritory, Relation, Nameable {
 
     boolean haveNoLeader();
 
-    IconBuilder getIconWithInformations(LangType langType);
+    IconBuilder getIconWithInformations(IconManager iconManager, LangType langType);
 
-    IconBuilder getIconWithInformationAndRelation(Territory territoryData, LangType langType);
+    IconBuilder getIconWithInformationAndRelation(IconManager iconManager, Territory territoryData, LangType langType);
 
     Collection<CurrentAttack> getCurrentAttacks();
 

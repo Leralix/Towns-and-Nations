@@ -55,7 +55,7 @@ public class DeclareWarMenu extends IteratorGUI {
     private GuiItem getDeclareWarButton(Territory iterateTerritory) {
         WarStorage warStorage = TownsAndNations.getPlugin().getWarStorage();
 
-        return iterateTerritory.getIconWithInformationAndRelation(territoryData, langType)
+        return iterateTerritory.getIconWithInformationAndRelation(iconManager, territoryData, langType)
                 .setClickToAcceptMessage(Lang.GUI_TOWN_ATTACK_TOWN_DESC1)
                 .setAction(action -> {
                     if (warStorage.isTerritoryAtWarWith(territoryData, iterateTerritory)) {

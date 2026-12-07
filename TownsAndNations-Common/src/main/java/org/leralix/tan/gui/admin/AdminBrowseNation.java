@@ -27,7 +27,7 @@ public class AdminBrowseNation extends IteratorGUI {
         ArrayList<GuiItem> guiItems = new ArrayList<>();
 
         for (Nation nationData : TownsAndNations.getPlugin().getNationStorage().getAll().values()) {
-            guiItems.add(nationData.getIconWithInformations(langType)
+            guiItems.add(nationData.getIconWithInformations(iconManager, langType)
                     .addDescription(Lang.ADMIN_GUI_REGION_DESC.get())
                     .setAction(action -> new AdminManageNation(player, nationData))
                     .asGuiItem(player, langType)

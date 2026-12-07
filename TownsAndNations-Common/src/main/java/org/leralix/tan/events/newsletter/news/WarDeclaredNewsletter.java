@@ -45,13 +45,13 @@ public class WarDeclaredNewsletter extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         Territory attackingTerritory = TerritoryUtil.getTerritory(attackingTerritoryID);
         Territory defendingTerritory = TerritoryUtil.getTerritory(defendingTerritoryID);
         if (attackingTerritory == null || defendingTerritory == null)
             return null;
 
-        return IconManager.getInstance().get(Material.IRON_SWORD)
+        return iconManager.get(Material.IRON_SWORD)
                 .setName(Lang.WAR_DECLARED_TITLE.translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),
@@ -69,8 +69,8 @@ public class WarDeclaredNewsletter extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

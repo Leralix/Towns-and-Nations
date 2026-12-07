@@ -71,7 +71,7 @@ public class PlayerJoinRequestNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
 
         Town townData = getTownData();
         if (townData == null) {
@@ -87,7 +87,7 @@ public class PlayerJoinRequestNews extends Newsletter {
 
         OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
 
-        return IconManager.getInstance().get(offlinePlayer)
+        return iconManager.get(offlinePlayer)
                 .setName(Lang.NEWSLETTER_PLAYER_APPLICATION.get(offlinePlayer.getName()).translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),
@@ -105,7 +105,7 @@ public class PlayerJoinRequestNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
 
         Town townData = getTownData();
         if (townData == null) {
@@ -121,7 +121,7 @@ public class PlayerJoinRequestNews extends Newsletter {
 
         OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
 
-        return IconManager.getInstance().get(offlinePlayer)
+        return iconManager.get(offlinePlayer)
                 .setName(Lang.NEWSLETTER_PLAYER_APPLICATION.get(offlinePlayer.getName()).translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_PLAYER_APPLICATION_DESC1.get(offlinePlayer.getName(), townData.getColoredName()),

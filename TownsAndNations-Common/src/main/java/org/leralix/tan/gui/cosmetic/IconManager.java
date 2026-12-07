@@ -8,7 +8,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.plugin.Plugin;
 import org.leralix.lib.utils.config.ConfigUtil;
-import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.gui.cosmetic.type.*;
 
 import java.io.File;
@@ -19,38 +18,35 @@ import java.util.logging.Level;
 
 public class IconManager {
 
-    private static IconManager instance;
+    private final Plugin plugin;
 
-    Map<IconKey, IconType> iconMap;
+    private final Map<IconKey, IconType> iconMap;
 
-    private IconManager() {
+    public IconManager(Plugin plugin) {
+        this.plugin = plugin;
         this.iconMap = new EnumMap<>(IconKey.class);
+        reload();
+    }
 
-        Plugin plugin = TownsAndNations.getPlugin();
-
+    /**
+     * (Re)load every icon from menu/icons.yml.
+     */
+    public void reload() {
         ConfigUtil.saveAndUpdateResource(plugin, "menu/icons.yml", Collections.emptyList());
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "menu/icons.yml"));
 
-
+        Map<IconKey, IconType> newIcons = new EnumMap<>(IconKey.class);
         for (String key : config.getKeys(false)) {
             try {
                 IconKey iconKey = IconKey.valueOf(key);
                 String value = config.getString(key);
-
-                IconType menuIcon = chooseIconBuilderType(value);
-
-                iconMap.put(iconKey, menuIcon);
+                newIcons.put(iconKey, chooseIconBuilderType(value));
             } catch (IllegalArgumentException e) {
                 plugin.getLogger().warning("Unkown key : " + key);
             }
         }
-    }
-
-    public static IconManager getInstance() {
-        if (instance == null) {
-            instance = new IconManager();
-        }
-        return instance;
+        iconMap.clear();
+        iconMap.putAll(newIcons);
     }
 
 
@@ -64,7 +60,7 @@ public class IconManager {
             String[] args = value.split(":");
 
             if (args.length <= 1) {
-                TownsAndNations.getPlugin().getLogger().log(Level.WARNING, "Invalid name for item : {0}", value);
+                plugin.getLogger().log(Level.WARNING, "Invalid name for item : {0}", value);
                 return new ItemIconBuilder(Material.BARRIER);
             }
 
@@ -73,7 +69,7 @@ public class IconManager {
             try {
                 iconMaterial = Material.valueOf(args[1]);
             } catch (IllegalArgumentException e) {
-                TownsAndNations.getPlugin().getLogger().log(Level.WARNING, "Invalid material in config : {0}", args[1]);
+                plugin.getLogger().log(Level.WARNING, "Invalid material in config : {0}", args[1]);
                 iconMaterial = Material.BARRIER;
             }
 
@@ -82,7 +78,7 @@ public class IconManager {
                 try{
                     customModelData = Integer.parseInt(args[2]);
                 } catch (NumberFormatException e) {
-                    TownsAndNations.getPlugin().getLogger().log(Level.WARNING, "Invalid custom model data for menu icon : {0}", args[2]);
+                    plugin.getLogger().log(Level.WARNING, "Invalid custom model data for menu icon : {0}", args[2]);
                     customModelData = 0;
                 }
                 return new CustomMaterialIcon(iconMaterial, customModelData);
@@ -94,7 +90,7 @@ public class IconManager {
         return switch (value) {
             case "PLAYER_HEAD" -> new PlayerHeadIconType();
             case "TOWN_HEAD" -> new TownIconType();
-            case "PLAYER_LANGUAGE_HEAD" -> new PlayerLanguageIconType();
+            case "PLAYER_LANGUAGE_HEAD" -> new PlayerLanguageIconType(this);
             case "NO_ICON" -> new NoIconType();
             default -> new UrlHeadIconType("");
         };

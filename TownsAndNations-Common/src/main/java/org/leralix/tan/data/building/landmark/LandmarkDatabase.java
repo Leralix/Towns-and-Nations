@@ -1,5 +1,6 @@
 package org.leralix.tan.data.building.landmark;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -121,8 +122,8 @@ public class LandmarkDatabase implements Landmark, DatabaseData<LandmarkData> {
     }
 
     @Override
-    public IconBuilder getIcon(LangType langType) {
-        return data.getIcon(langType);
+    public IconBuilder getIcon(IconManager iconManager, LangType langType) {
+        return data.getIcon(iconManager, langType);
     }
 
     @Override

@@ -43,7 +43,7 @@ public class RemoveRelationMenu extends IteratorGUI {
 
 
         for (Territory otherTerritory : territoryData.getRelations().getTerritoriesWithRelation(relation)) {
-            guiItems.add(otherTerritory.getIconWithInformationAndRelation(territoryData, tanPlayer.getLang())
+            guiItems.add(otherTerritory.getIconWithInformationAndRelation(iconManager, territoryData, tanPlayer.getLang())
                     .setAction(event -> {
                         event.setCancelled(true);
 

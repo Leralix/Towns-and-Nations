@@ -186,6 +186,8 @@ public class TownsAndNations extends JavaPlugin {
 
     private NewsletterStorage newsletterStorage;
 
+    private IconManager iconManager;
+
     private CaptureManager captureManager;
 
     private WorldGuardManager worldGuardManager;
@@ -250,7 +252,7 @@ public class TownsAndNations extends JavaPlugin {
         claimBlacklistStorage = new ClaimBlacklistStorage(mainConfig);
         timeZoneManager = new TimeZoneManager();
         premiumStorage = new PremiumStorage();
-        IconManager.getInstance();
+        iconManager = new IconManager(this);
         NumberUtil.init();
 
         getLogger().log(Level.INFO, "[TaN] -Loading Database");
@@ -289,7 +291,7 @@ public class TownsAndNations extends JavaPlugin {
         localChatStorage = new LocalChatStorage(playerDataStorage, mainConfig.getBoolean("sendPrivateMessagesToConsole", true));
 
         townStorage.checkValidWorlds();
-        newsletterStorage = new NewsletterStorage(databaseHandler.getDataSource(), playerDataStorage, timeZoneManager);
+        newsletterStorage = new NewsletterStorage(databaseHandler.getDataSource(), playerDataStorage, timeZoneManager, iconManager);
         newsletterStorage.clearOldNewsletters();
         EventManager.getInstance().registerEvents(new NewsletterEvents(newsletterStorage));
         truceStorage = new TruceStorage();
@@ -376,7 +378,7 @@ public class TownsAndNations extends JavaPlugin {
                 townInviteDataStorage,
                 teleportationRegister)
         );
-        getCommand("tanadmin").setExecutor(new AdminCommandManager(playerDataStorage, sudoPlayerStorage, claimBlacklistStorage));
+        getCommand("tanadmin").setExecutor(new AdminCommandManager(playerDataStorage, sudoPlayerStorage, claimBlacklistStorage, iconManager));
         getCommand("tandebug").setExecutor(new DebugCommandManager(saveStats, dailyTasks));
         getCommand("tanserver").setExecutor(new ServerCommandManager(playerDataStorage, townStorage, landmarkStorage));
 
@@ -636,6 +638,10 @@ public class TownsAndNations extends JavaPlugin {
 
     public TruceStorage getTruceStorage() {
         return truceStorage;
+    }
+
+    public IconManager getIconManager() {
+        return iconManager;
     }
 
     public NewsletterStorage getNewsletterStorage() {

@@ -21,7 +21,7 @@ public class DiplomacyProposal {
         this.relationProposal = relationProposal;
     }
 
-    public IconBuilder createGuiItem(OpenDiplomacyProposalsMenu menu, LangType langType) {
+    public IconBuilder createGuiItem(IconManager iconManager, OpenDiplomacyProposalsMenu menu, LangType langType) {
 
         Territory receivingTerritory = TerritoryUtil.getTerritory(receivingTerritoryID);
         Territory askingTerritory = TerritoryUtil.getTerritory(askingTerritoryID);
@@ -36,7 +36,7 @@ public class DiplomacyProposal {
         }
         TownRelation currentRelation = askingTerritory.getRelationWith(receivingTerritory);
 
-        return IconManager.getInstance().get(IconKey.DIPLOMACY_PROPOSAL_ICON)
+        return iconManager.get(IconKey.DIPLOMACY_PROPOSAL_ICON)
                 .setName(Lang.DIPLOMATIC_RELATION.get(askingTerritory.getColoredName()).translate(langType))
                 .setDescription(
                         Lang.DIPLOMATIC_RELATION_DESC1.get(relationProposal.getColoredName(langType)),

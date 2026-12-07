@@ -24,7 +24,10 @@ public class ReloadCommand extends SubCommand {
 
     private final ClaimBlacklistStorage claimBlacklistStorage;
 
-    public ReloadCommand(ClaimBlacklistStorage claimBlacklistStorage) {
+    private final IconManager iconManager;
+
+    public ReloadCommand(ClaimBlacklistStorage claimBlacklistStorage, IconManager iconManager) {
+        this.iconManager = iconManager;
         this.claimBlacklistStorage = claimBlacklistStorage;
     }
 
@@ -77,7 +80,7 @@ public class ReloadCommand extends SubCommand {
             Constants.init(mainConfig, upgradesConfig);
             NameFilter.reload(mainConfig);
             claimBlacklistStorage.reload(mainConfig);
-            IconManager.getInstance();
+            iconManager.reload();
             NumberUtil.init();
             FileUtil.setEnable(mainConfig.getBoolean("archiveHistory", false));
 

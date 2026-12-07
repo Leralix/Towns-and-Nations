@@ -167,7 +167,7 @@ public class LandmarkData implements Landmark, TanLandmark {
     }
 
     @Override
-    public IconBuilder getIcon(LangType langType) {
+    public IconBuilder getIcon(IconManager iconManager, LangType langType) {
 
         List<FilledLang> description = getBaseDescription();
         Territory owner = getOwner();
@@ -178,7 +178,7 @@ public class LandmarkData implements Landmark, TanLandmark {
         );
 
 
-        return IconManager.getInstance().get(Material.valueOf(materialName))
+        return iconManager.get(Material.valueOf(materialName))
                 .setName(Lang.SPECIFIC_LANDMARK_NAME.get(getName()).translate(langType))
                 .setDescription(description);
     }

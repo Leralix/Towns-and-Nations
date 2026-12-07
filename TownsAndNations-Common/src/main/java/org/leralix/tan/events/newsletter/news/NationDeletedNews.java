@@ -1,5 +1,6 @@
 package org.leralix.tan.events.newsletter.news;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -53,10 +54,10 @@ public class NationDeletedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         OfflinePlayer previousLeader = Bukkit.getOfflinePlayer(UUID.fromString(playerID));
 
-        return NewsletterGuiItemUtil.createMarkAsReadGuiItem(
+        return NewsletterGuiItemUtil.createMarkAsReadGuiItem(iconManager, 
                 player,
                 lang,
                 getDate(),
@@ -69,8 +70,8 @@ public class NationDeletedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

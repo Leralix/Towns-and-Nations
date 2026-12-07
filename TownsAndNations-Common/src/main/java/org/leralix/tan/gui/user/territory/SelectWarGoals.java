@@ -54,7 +54,7 @@ public class SelectWarGoals extends IteratorGUI {
 
         List<GuiItem> items = new ArrayList<>();
         for(WarGoal goal : war.getGoals(warRole)) {
-            items.add(goal.getIcon(langType)
+            items.add(goal.getIcon(iconManager, langType)
                     .setAction(event -> {
                         if(event.isRightClick()){
                             war.removeGoal(warRole, goal);

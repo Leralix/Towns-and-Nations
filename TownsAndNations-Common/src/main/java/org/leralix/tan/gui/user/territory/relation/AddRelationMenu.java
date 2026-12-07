@@ -70,7 +70,7 @@ public class AddRelationMenu extends IteratorGUI {
                 continue;
             }
 
-            guiItems.add(otherTerritory.getIconWithInformationAndRelation(territoryData, tanPlayer.getLang())
+            guiItems.add(otherTerritory.getIconWithInformationAndRelation(iconManager, territoryData, tanPlayer.getLang())
                     .setAction(action -> {
 
                         if(TownsAndNations.getPlugin().getWarStorage().isTerritoryAtWarWith(territoryData, otherTerritory)){

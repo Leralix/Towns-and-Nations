@@ -32,7 +32,7 @@ public class PlayerOwnedLandmarksMenu extends IteratorGUI {
     private List<GuiItem> getLandmarks() {
         ArrayList<GuiItem> res = new ArrayList<>();
         for (Landmark landmark : TownsAndNations.getPlugin().getLandmarkStorage().getLandmarkOf(townData)) {
-            GuiItem landmarkButton = landmark.getIcon(tanPlayer.getLang()).asGuiItem(player, langType);
+            GuiItem landmarkButton = landmark.getIcon(iconManager, tanPlayer.getLang()).asGuiItem(player, langType);
             res.add(landmarkButton);
         }
         return res;

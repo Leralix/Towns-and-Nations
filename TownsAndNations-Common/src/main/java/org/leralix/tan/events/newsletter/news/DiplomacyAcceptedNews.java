@@ -93,7 +93,7 @@ public class DiplomacyAcceptedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
 
         Territory proposingTerritory = TerritoryUtil.getTerritory(proposingTerritoryID);
         if (proposingTerritory == null)
@@ -103,7 +103,7 @@ public class DiplomacyAcceptedNews extends Newsletter {
             return null;
 
 
-        return IconManager.getInstance().get(IconKey.NEWSLETTER_DIPLOMACY_ACCEPTED_ICON)
+        return iconManager.get(IconKey.NEWSLETTER_DIPLOMACY_ACCEPTED_ICON)
                 .setName(Lang.DIPLOMACY_ACCEPT_NEWSLETTER_TITLE.translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),
@@ -122,8 +122,8 @@ public class DiplomacyAcceptedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

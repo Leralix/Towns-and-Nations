@@ -1,12 +1,11 @@
 package org.leralix.tan.gui.user.player;
 
-import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
+import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.events.newsletter.NewsletterScope;
 import org.leralix.tan.gui.IteratorGUI;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.lang.Lang;
 
 import java.util.List;
@@ -36,7 +35,7 @@ public class NewsletterMenu extends IteratorGUI {
     }
 
     private GuiItem getMarkAllAsReadButton() {
-        return IconManager.getInstance().get(IconKey.MARK_ALL_AS_READ_ICON)
+        return iconManager.get(IconKey.MARK_ALL_AS_READ_ICON)
                 .setName(Lang.MARK_ALL_AS_READ.translate(tanPlayer))
                 .setClickToAcceptMessage(Lang.GUI_GENERIC_CLICK_TO_PROCEED)
                 .setAction(event -> {

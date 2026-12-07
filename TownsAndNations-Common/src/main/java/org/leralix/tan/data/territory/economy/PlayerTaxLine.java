@@ -62,15 +62,15 @@ public class PlayerTaxLine extends ProfitLine {
     }
 
     @Override
-    public void addItems(Gui gui, Player player, ITanPlayer playerData, LangType lang) {
+    public void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType lang) {
 
-        gui.setItem(2, 2, getDecreaseButton(player, lang, playerData));
-        gui.setItem(2, 3, getInfoIcon(player, lang, playerData));
-        gui.setItem(2, 4, getIncreaseButton(player, lang, playerData));
+        gui.setItem(2, 2, getDecreaseButton(iconManager, player, lang, playerData));
+        gui.setItem(2, 3, getInfoIcon(iconManager, player, lang, playerData));
+        gui.setItem(2, 4, getIncreaseButton(iconManager, player, lang, playerData));
     }
 
-    private GuiItem getIncreaseButton(Player player, LangType lang, ITanPlayer tanPlayer) {
-        return IconManager.getInstance().get(IconKey.TAX_INCREASE_ICON)
+    private GuiItem getIncreaseButton(IconManager iconManager, Player player, LangType lang, ITanPlayer tanPlayer) {
+        return iconManager.get(IconKey.TAX_INCREASE_ICON)
                 .setName(Lang.GUI_TREASURY_INCREASE_TAX.translate(lang))
                 .setDescription(
                         Lang.GUI_INCREASE_1_DESC.get(),
@@ -93,8 +93,8 @@ public class PlayerTaxLine extends ProfitLine {
                 .asGuiItem(player, lang);
     }
 
-    private GuiItem getInfoIcon(Player player, LangType lang, ITanPlayer tanPlayer) {
-        return IconManager.getInstance().get(IconKey.TAX_INFO_ICON)
+    private GuiItem getInfoIcon(IconManager iconManager, Player player, LangType lang, ITanPlayer tanPlayer) {
+        return iconManager.get(IconKey.TAX_INFO_ICON)
                 .setName(Lang.GUI_TREASURY_FLAT_TAX.translate(lang))
                 .setDescription(
                         Lang.GUI_TREASURY_FLAT_TAX_DESC1.get(StringUtil.formatMoney(territoryData.getTax()))
@@ -119,8 +119,8 @@ public class PlayerTaxLine extends ProfitLine {
                 .asGuiItem(player, lang);
     }
 
-    private GuiItem getDecreaseButton(Player player, LangType lang, ITanPlayer tanPlayer) {
-        return IconManager.getInstance().get(IconKey.TAX_DECREASE_ICON)
+    private GuiItem getDecreaseButton(IconManager iconManager, Player player, LangType lang, ITanPlayer tanPlayer) {
+        return iconManager.get(IconKey.TAX_DECREASE_ICON)
                 .setName(Lang.GUI_TREASURY_LOWER_TAX.translate(lang))
                 .setDescription(
                         Lang.GUI_DECREASE_1_DESC.get(),

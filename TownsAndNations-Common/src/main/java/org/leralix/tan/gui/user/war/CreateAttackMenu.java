@@ -1,15 +1,14 @@
 package org.leralix.tan.gui.user.war;
 
-import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.leralix.lib.utils.SoundUtil;
+import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.AttackDeclaredInternalEvent;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.user.territory.AttackMenu;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
@@ -141,7 +140,7 @@ public class CreateAttackMenu extends BasicGui {
         availableTimeSlots.addAll(warTimeSlot.getPrintedTimeSlots());
         availableTimeSlots.addAll(warTimeSlot.getPrintedDaysOfTheWeek(langType));
 
-        return IconManager.getInstance().get(IconKey.WAR_START_TIME_ICON)
+        return iconManager.get(IconKey.WAR_START_TIME_ICON)
                 .setName(Lang.GUI_ATTACK_SET_TO_START_IN.get(DateUtil.getDateStringFromMinutes(attackData.getSelectedTime())).translate(tanPlayer))
                 .setDescription(availableTimeSlots)
                 .asGuiItem(player, langType);

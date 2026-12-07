@@ -47,9 +47,9 @@ public class    PropertyRentTaxLine extends ProfitLine {
     }
 
     @Override
-    public void addItems(Gui gui, Player player, ITanPlayer playerData, LangType lang) {
+    public void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType lang) {
 
-        gui.setItem(4, 3, IconManager.getInstance().get(IconKey.PROPERTY_RENT_TAX_ICON)
+        gui.setItem(4, 3, iconManager.get(IconKey.PROPERTY_RENT_TAX_ICON)
                 .setName(Lang.GUI_TREASURY_RENT_PROPERTY_TAX.translate(lang))
                 .setDescription(Lang.GUI_TREASURY_PROPERTY_RENT_TAX_DESC1.get(String.format("%.2f", territoryData.getTaxOnRentingProperty() * 100)))
                 .setClickToAcceptMessage(

@@ -49,8 +49,8 @@ public class ChunkUpkeepLine extends ProfitLine {
     }
 
     @Override
-    public void addItems(Gui gui, Player player, ITanPlayer playerData, LangType lang) {
-        gui.setItem(2, 7, IconManager.getInstance().get(IconKey.CHUNK_UPKEEP_ICON)
+    public void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType lang) {
+        gui.setItem(2, 7, iconManager.get(IconKey.CHUNK_UPKEEP_ICON)
                 .setName(Lang.GUI_TREASURY_CHUNK_SPENDING_HISTORY.translate(lang))
                 .setDescription(
                         Lang.GUI_TREASURY_CHUNK_SPENDING_HISTORY_DESC1.get(StringUtil.getColoredMoney(getMoney())),

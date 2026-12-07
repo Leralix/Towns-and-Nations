@@ -29,7 +29,7 @@ public class AdminBrowseTown extends IteratorGUI {
         for (Town townData : TownsAndNations.getPlugin().getTownStorage().getAll().values()) {
 
             guiItems.add(
-                    townData.getIconWithInformations(tanPlayer.getLang())
+                    townData.getIconWithInformations(iconManager, tanPlayer.getLang())
                             .setClickToAcceptMessage(Lang.ADMIN_GUI_LEFT_CLICK_TO_MANAGE_TOWN)
                             .setAction(action -> new AdminManageTown(player, townData))
                             .asGuiItem(player, langType)

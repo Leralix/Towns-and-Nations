@@ -1,5 +1,6 @@
 package org.leralix.tan.data.territory.economy;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.player.ITanPlayer;
@@ -35,11 +36,11 @@ public abstract class TaxProfitLine extends ProfitLine {
     }
 
     @Override
-    public final void addItems(Gui gui, Player player, ITanPlayer playerData, LangType lang) {
+    public final void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType lang) {
         double taxRate = territoryData.getTax();
-        addDecreaseItem(gui, player, playerData, lang, taxRate);
-        addInfoItem(gui, player, lang, playerData, taxRate);
-        addIncreaseItem(gui, player, playerData, lang);
+        addDecreaseItem(iconManager, gui, player, playerData, lang, taxRate);
+        addInfoItem(iconManager, gui, player, lang, playerData, taxRate);
+        addIncreaseItem(iconManager, gui, player, playerData, lang);
     }
 
     @Override

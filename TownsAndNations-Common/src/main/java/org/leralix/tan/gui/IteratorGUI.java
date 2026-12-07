@@ -6,7 +6,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 
@@ -33,7 +32,7 @@ public abstract class IteratorGUI extends BasicGui {
     }
 
     protected void iterator(List<GuiItem> itemList, Consumer<Player> onLeave, Material decorativeMaterial) {
-        createIterator(gui, itemList, page, player, tanPlayer, onLeave, p -> nextPage(), p -> previousPage(), decorativeMaterial);
+        createIterator(gui, itemList, page, player, tanPlayer, onLeave, _ -> nextPage(), _ -> previousPage(), decorativeMaterial);
     }
 
     protected void previousPage() {
@@ -46,7 +45,7 @@ public abstract class IteratorGUI extends BasicGui {
         open();
     }
 
-    public static void createIterator(
+    public void createIterator(
             Gui gui,
             List<GuiItem> guItems,
             int page,
@@ -60,7 +59,7 @@ public abstract class IteratorGUI extends BasicGui {
         createIterator(gui, guItems, page, player, tanPlayer, backArrowAction, nextPageAction, previousPageAction, getUnnamedItem(decorativeMaterial));
     }
 
-    public static void createIterator(
+    public void createIterator(
             Gui gui,
             List<GuiItem> guItems,
             int page,
@@ -100,9 +99,9 @@ public abstract class IteratorGUI extends BasicGui {
 
         gui.setItem(lastRow, 1, createBackArrow(player, backArrowAction, tanPlayer.getLang()));
 
-        gui.setItem(lastRow, 7, IconManager.getInstance().get(IconKey.PREVIOUS_PAGE_ICON)
+        gui.setItem(lastRow, 7, iconManager.get(IconKey.PREVIOUS_PAGE_ICON)
                 .setName(Lang.GUI_PREVIOUS_PAGE.translate(tanPlayer))
-                .setAction(action -> {
+                .setAction(_ -> {
                     if (page == 0) {
                         return;
                     }
@@ -111,9 +110,9 @@ public abstract class IteratorGUI extends BasicGui {
                 .asGuiItem(player, tanPlayer.getLang())
         );
 
-        gui.setItem(lastRow, 8, IconManager.getInstance().get(IconKey.NEXT_PAGE_ICON)
+        gui.setItem(lastRow, 8, iconManager.get(IconKey.NEXT_PAGE_ICON)
                 .setName(Lang.GUI_NEXT_PAGE.translate(tanPlayer))
-                .setAction(action -> {
+                .setAction(_ -> {
                     if (lastPage) {
                         return;
                     }

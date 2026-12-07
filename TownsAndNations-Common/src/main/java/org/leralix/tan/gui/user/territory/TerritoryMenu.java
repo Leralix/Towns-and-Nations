@@ -12,7 +12,6 @@ import org.leralix.tan.data.territory.cosmetic.CustomIcon;
 import org.leralix.tan.data.territory.rank.RolePermission;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.scope.BrowseScope;
 import org.leralix.tan.gui.service.requirements.RankPermissionRequirement;
 import org.leralix.tan.gui.user.MainMenu;
@@ -79,7 +78,7 @@ public abstract class TerritoryMenu extends BasicGui {
 
         boolean canTerritoryBeUpgraded = Constants.getTerritoryMaxLevel(territoryData) > 0;
 
-        return IconManager.getInstance().get(IconKey.TERRITORY_LEVEL_ICON)
+        return iconManager.get(IconKey.TERRITORY_LEVEL_ICON)
                 .setName(Lang.GUI_TERRITORY_UPGRADE_ICON.translate(tanPlayer.getLang()))
                 .setDescription( canTerritoryBeUpgraded ? Lang.GUI_TERRITORY_UPGRADE_ICON_DESC1.get() : Lang.GUI_TERRITORY_UPGRADE_LOCKED.get())
                 .setRequirements(new RankPermissionRequirement(territoryData, tanPlayer, RolePermission.UPGRADE_TOWN))

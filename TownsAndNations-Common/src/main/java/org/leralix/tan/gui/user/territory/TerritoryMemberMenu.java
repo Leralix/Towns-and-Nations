@@ -15,7 +15,6 @@ import org.leralix.tan.data.territory.rank.RolePermission;
 import org.leralix.tan.gui.IteratorGUI;
 import org.leralix.tan.gui.common.ConfirmMenu;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.gui.service.requirements.RankPermissionRequirement;
 import org.leralix.tan.lang.Lang;
@@ -128,7 +127,7 @@ public class TerritoryMemberMenu extends IteratorGUI {
     }
 
     private GuiItem getManageRankButton() {
-        return IconManager.getInstance().get(IconKey.MANAGE_RANKS_ICON)
+        return iconManager.get(IconKey.MANAGE_RANKS_ICON)
                 .setName(Lang.GUI_TOWN_MEMBERS_MANAGE_ROLES.translate(langType))
                 .setRequirements(new RankPermissionRequirement(territoryData, tanPlayer, RolePermission.MANAGE_RANKS))
                 .setAction(p -> new TerritoryRanksMenu(player, territoryData).open())
@@ -136,7 +135,7 @@ public class TerritoryMemberMenu extends IteratorGUI {
     }
 
     private GuiItem getManageApplicationsButton(Town townData) {
-        return IconManager.getInstance().get(IconKey.MANAGE_APPLICATIONS_ICON)
+        return iconManager.get(IconKey.MANAGE_APPLICATIONS_ICON)
                 .setName(Lang.GUI_TOWN_MEMBERS_MANAGE_APPLICATION.translate(langType))
                 .setRequirements(new RankPermissionRequirement(territoryData, tanPlayer, RolePermission.INVITE_PLAYER))
                 .setDescription(Lang.GUI_TOWN_MEMBERS_MANAGE_APPLICATION_DESC1.get(Integer.toString(townData.getPlayerJoinRequestSet().size())))

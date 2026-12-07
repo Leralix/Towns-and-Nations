@@ -35,7 +35,7 @@ public class AddVassalMenu extends IteratorGUI {
             if (territoryData.getVassalsID().contains(potentialVassal.getID()) || potentialVassal.containsVassalisationProposal(territoryData))
                 continue;
 
-            guiItems.add(potentialVassal.getIconWithInformationAndRelation(territoryData, tanPlayer.getLang())
+            guiItems.add(potentialVassal.getIconWithInformationAndRelation(iconManager, territoryData, tanPlayer.getLang())
                     .setClickToAcceptMessage((territoryData instanceof Nation) ? Lang.GUI_NATION_INVITE_REGION_DESC1 : Lang.GUI_REGION_INVITE_TOWN_DESC1)
                     .setAction(action -> {
                         potentialVassal.addVassalisationProposal(territoryData);

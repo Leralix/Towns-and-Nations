@@ -1,5 +1,6 @@
 package org.leralix.tan.data.territory.economy;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import dev.triumphteam.gui.guis.Gui;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.player.ITanPlayer;
@@ -41,9 +42,9 @@ public class Budget {
         return lore;
     }
 
-    public void createGui(Gui gui, Player player, ITanPlayer tanPlayer, LangType langType) {
+    public void createGui(IconManager iconManager, Gui gui, Player player, ITanPlayer tanPlayer, LangType langType) {
         for (ProfitLine profitLine : profitList) {
-            profitLine.addItems(gui, player, tanPlayer, langType);
+            profitLine.addItems(iconManager, gui, player, tanPlayer, langType);
         }
     }
 }

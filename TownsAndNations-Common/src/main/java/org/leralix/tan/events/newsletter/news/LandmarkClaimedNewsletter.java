@@ -45,7 +45,7 @@ public class LandmarkClaimedNewsletter extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType langType, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType langType, Consumer<Player> onClick) {
         Territory newOwner = TerritoryUtil.getTerritory(newOwnerID);
         Landmark landmark = TownsAndNations.getPlugin().getLandmarkStorage().get(landmarkID);
 
@@ -53,7 +53,7 @@ public class LandmarkClaimedNewsletter extends Newsletter {
             return null;
         }
 
-        return IconManager.getInstance().get(Material.CHEST)
+        return iconManager.get(Material.CHEST)
                 .setName(Lang.LANDMARK_CLAIMED_NEWSLETTER_TITLE.translate(langType))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),
@@ -70,8 +70,8 @@ public class LandmarkClaimedNewsletter extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

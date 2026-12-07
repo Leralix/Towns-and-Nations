@@ -36,7 +36,7 @@ public class TreasuryMenu extends BasicGui {
 
     @Override
     public void open() {
-        budget.createGui(gui, player, tanPlayer, langType);
+        budget.createGui(iconManager, gui, player, tanPlayer, langType);
 
         gui.setItem(1, 5, getBudgetIcon(langType));
         gui.getFiller().fillTop(getUnnamedItem(Material.YELLOW_STAINED_GLASS_PANE));

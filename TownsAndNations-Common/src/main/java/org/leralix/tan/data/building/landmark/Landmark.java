@@ -1,5 +1,6 @@
 package org.leralix.tan.data.building.landmark;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -54,7 +55,7 @@ public interface Landmark extends TanLandmark {
     @Nullable
     Territory getOwner();
 
-    IconBuilder getIcon(LangType langType);
+    IconBuilder getIcon(IconManager iconManager, LangType langType);
 
     List<FilledLang> getBaseDescription();
 

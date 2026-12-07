@@ -45,11 +45,11 @@ public class TownDeletedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         OfflinePlayer townDeleter = player.getServer().getOfflinePlayer(UUID.fromString(playerID));
 
 
-        return IconManager.getInstance().get(IconKey.TOWN_BASE_ICON)
+        return iconManager.get(IconKey.TOWN_BASE_ICON)
                 .setName(Lang.TOWN_DELETED_NEWSLETTER_TITLE.translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),
@@ -67,8 +67,8 @@ public class TownDeletedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

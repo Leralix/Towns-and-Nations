@@ -44,7 +44,7 @@ public class TerritoryChooseOverlordMenu extends IteratorGUI {
             if (proposalOverlord == null) continue;
 
             proposals.add(proposalOverlord
-                    .getIconWithInformations(langType)
+                    .getIconWithInformations(iconManager, langType)
                     .setClickToAcceptMessage(
                             Lang.GUI_GENERIC_LEFT_CLICK_TO_ACCEPT,
                             Lang.RIGHT_CLICK_TO_REFUSE

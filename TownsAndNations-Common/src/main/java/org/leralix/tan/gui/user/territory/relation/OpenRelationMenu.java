@@ -67,7 +67,7 @@ public class OpenRelationMenu extends IteratorGUI {
     private List<GuiItem> getTerritories() {
         ArrayList<GuiItem> guiItems = new ArrayList<>();
         for (Territory otherTerritory : territoryData.getRelations().getTerritoriesWithRelation(relation)) {
-            guiItems.add(otherTerritory.getIconWithInformationAndRelation(territoryData, langType).asGuiItem(player, langType));
+            guiItems.add(otherTerritory.getIconWithInformationAndRelation(iconManager, territoryData, langType).asGuiItem(player, langType));
         }
         return guiItems;
     }

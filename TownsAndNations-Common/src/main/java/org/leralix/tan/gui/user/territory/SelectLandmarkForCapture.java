@@ -45,7 +45,7 @@ public class SelectLandmarkForCapture extends IteratorGUI {
         List<GuiItem> items = new ArrayList<>();
 
         for(Landmark landmark : TownsAndNations.getPlugin().getLandmarkStorage().getLandmarkOf(enemyTownData)) {
-            GuiItem item = landmark.getIcon(langType)
+            GuiItem item = landmark.getIcon(iconManager, langType)
                     .setName(landmark.getName())
                     .setClickToAcceptMessage(Lang.GUI_GENERIC_CLICK_TO_SELECT)
                     .setAction(event -> {

@@ -75,13 +75,13 @@ public class DiplomacyProposalNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         Territory proposingTerritory = TerritoryUtil.getTerritory(proposingTerritoryID);
         Territory receivingTerritory = TerritoryUtil.getTerritory(receivingTerritoryID);
         if (proposingTerritory == null || receivingTerritory == null)
             return null;
 
-        return createBasicNewsletter(
+        return createBasicNewsletter(iconManager, 
                 Material.PAPER,
                 Lang.NEWSLETTER_DIPLOMACY_PROPOSAL.get(proposingTerritory.getColoredName()),
                 Lang.NEWSLETTER_DIPLOMACY_PROPOSAL_DESC1.get(receivingTerritory.getColoredName(), wantedRelation.getColoredName(lang)),
@@ -92,13 +92,13 @@ public class DiplomacyProposalNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
         Territory proposingTerritory = TerritoryUtil.getTerritory(proposingTerritoryID);
         Territory receivingTerritory = TerritoryUtil.getTerritory(receivingTerritoryID);
         if (proposingTerritory == null || receivingTerritory == null)
             return null;
 
-        return IconManager.getInstance().get(Material.PAPER)
+        return iconManager.get(Material.PAPER)
                 .setName(Lang.NEWSLETTER_DIPLOMACY_PROPOSAL.get( proposingTerritory.getColoredName()).translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DIPLOMACY_PROPOSAL_DESC1.get(receivingTerritory.getColoredName(), wantedRelation.getColoredName(lang)),

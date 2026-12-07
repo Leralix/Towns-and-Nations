@@ -1,5 +1,6 @@
 package org.leralix.tan.events.newsletter;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -25,7 +26,10 @@ public class NewsletterStorage {
 
     private final PlayerDataStorage playerDataStorage;
 
-    public NewsletterStorage(DataSource dataSource, PlayerDataStorage playerDataStorage, TimeZoneManager timeZoneManager) {
+    private final IconManager iconManager;
+
+    public NewsletterStorage(DataSource dataSource, PlayerDataStorage playerDataStorage, TimeZoneManager timeZoneManager, IconManager iconManager) {
+        this.iconManager = iconManager;
         this.newsletterDAO = new NewsletterDAO(dataSource, timeZoneManager);
         this.playerDataStorage = playerDataStorage;
     }
@@ -73,14 +77,14 @@ public class NewsletterStorage {
 
             if (eventScope == EventScope.CONCERNED && newsletter.shouldShowToPlayer(playerData)) {
                 if (scope == NewsletterScope.SHOW_ALL) {
-                    guis.add(newsletter.createConcernedGuiItem(player, playerData, langType, onClick));
+                    guis.add(newsletter.createConcernedGuiItem(iconManager, player, playerData, langType, onClick));
                 } else if (scope == NewsletterScope.SHOW_ONLY_UNREAD && !newsletter.isRead(player)) {
-                    guis.add(newsletter.createGuiItem(player, langType, onClick));
+                    guis.add(newsletter.createGuiItem(iconManager, player, langType, onClick));
                 }
             } else if (eventScope == EventScope.ALL
                     && (scope == NewsletterScope.SHOW_ALL
                     || (scope == NewsletterScope.SHOW_ONLY_UNREAD && !newsletter.isRead(player)))) {
-                guis.add(newsletter.createGuiItem(player, langType, onClick));
+                guis.add(newsletter.createGuiItem(iconManager, player, langType, onClick));
             }
 
         }

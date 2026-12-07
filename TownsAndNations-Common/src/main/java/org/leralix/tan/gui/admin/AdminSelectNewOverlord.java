@@ -35,7 +35,7 @@ public class AdminSelectNewOverlord extends IteratorGUI {
 
         for(Territory potentialOverlord : TerritoryUtil.getAllPotentialOverlords(territory)){
 
-            IconBuilder potentialOverlordIcon = potentialOverlord.getIconWithInformations(tanPlayer.getLang());
+            IconBuilder potentialOverlordIcon = potentialOverlord.getIconWithInformations(iconManager, tanPlayer.getLang());
             potentialOverlordIcon.addDescription(Lang.GUI_GENERIC_CLICK_TO_SELECT.get());
 
             potentialOverlordIcon.setAction(action -> {

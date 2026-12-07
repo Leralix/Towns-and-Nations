@@ -1,5 +1,6 @@
 package org.leralix.tan.war.wargoals;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import org.bukkit.Material;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.building.landmark.Landmark;
@@ -35,13 +36,13 @@ public class CaptureLandmarkWarGoal extends WarGoal implements TanCaptureLandmar
     }
 
     @Override
-    public IconBuilder getIcon(LangType langType) {
+    public IconBuilder getIcon(IconManager iconManager, LangType langType) {
 
         List<FilledLang> description = new ArrayList<>();
         description.add(Lang.CAPTURE_LANDMARK_WAR_GOAL_DESC.get());
         description.add(Lang.GUI_CAPTURE_LANDMARK_CURRENT_DESC.get(getLandmarkToCapture().getName()));
 
-        return buildIcon(Material.DIAMOND, description, langType);
+        return buildIcon(iconManager, Material.DIAMOND, description, langType);
     }
 
     @Override

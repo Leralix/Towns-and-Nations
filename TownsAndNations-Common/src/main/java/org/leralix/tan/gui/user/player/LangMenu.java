@@ -6,7 +6,6 @@ import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.entity.Player;
 import org.leralix.tan.gui.IteratorGUI;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
 import org.leralix.tan.utils.text.TanChatUtils;
@@ -53,7 +52,7 @@ public class LangMenu extends IteratorGUI {
 
 
     private GuiItem getPlayerGUI() {
-        return IconManager.getInstance().get(IconKey.HELP_TRANSLATION_ICON)
+        return iconManager.get(IconKey.HELP_TRANSLATION_ICON)
                 .setName(Lang.HELP_US_TRANSLATE.translate(tanPlayer))
                 .setAction(event -> {
                     TextComponent textComponent = new TextComponent(Lang.CLICK_HERE_TO_OPEN_BROWSER.translate(tanPlayer));

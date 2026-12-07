@@ -152,9 +152,9 @@ public class TownData extends TerritoryData implements Town {
     }
 
     @Override
-    public IconBuilder getIconWithInformations(LangType langType) {
+    public IconBuilder getIconWithInformations(IconManager iconManager, LangType langType) {
 
-        return IconManager.getInstance().get(getIcon())
+        return iconManager.get(getIcon())
                 .setName(ChatColor.GREEN + getName())
                 .setDescription(
                         Lang.GUI_TOWN_INFO_DESC0.get(getDescription()),

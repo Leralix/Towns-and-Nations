@@ -130,10 +130,10 @@ public class NationData extends TerritoryData implements Nation, TanNation {
     }
 
     @Override
-    public IconBuilder getIconWithInformations(LangType langType) {
+    public IconBuilder getIconWithInformations(IconManager iconManager, LangType langType) {
         Territory capital = getCapital();
         String capitalName = capital == null ? Lang.NO_REGION.translate(langType) : capital.getName();
-        return IconManager.getInstance().get(getIcon())
+        return iconManager.get(getIcon())
                 .setName(ChatColor.GOLD + getName())
                 .setDescription(
                         Lang.GUI_NATION_INFO_DESC0.get(getDescription()),

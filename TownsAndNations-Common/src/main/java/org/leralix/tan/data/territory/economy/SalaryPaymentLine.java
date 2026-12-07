@@ -42,9 +42,9 @@ public class SalaryPaymentLine extends ProfitLine {
     }
 
     @Override
-    public void addItems(Gui gui, Player player, ITanPlayer playerData, LangType lang) {
+    public void addItems(IconManager iconManager, Gui gui, Player player, ITanPlayer playerData, LangType lang) {
 
-        gui.setItem(2, 6, IconManager.getInstance().get(IconKey.SALARY_INFO_ICON)
+        gui.setItem(2, 6, iconManager.get(IconKey.SALARY_INFO_ICON)
                 .setName(Lang.GUI_TREASURY_SALARY_HISTORY.translate(lang))
                 .setDescription(
                         Lang.GUI_TREASURY_SALARY_HISTORY_DESC1.get(StringUtil.getColoredMoney(getMoney()))

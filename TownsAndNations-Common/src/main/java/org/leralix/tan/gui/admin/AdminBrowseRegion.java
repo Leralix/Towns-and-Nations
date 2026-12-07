@@ -29,7 +29,7 @@ public class AdminBrowseRegion extends IteratorGUI {
 
         for (Region regionData : TownsAndNations.getPlugin().getRegionStorage().getAll().values()) {
 
-            guiItems.add(regionData.getIconWithInformations(langType)
+            guiItems.add(regionData.getIconWithInformations(iconManager, langType)
                     .addDescription(Lang.ADMIN_GUI_REGION_DESC.get())
                     .setAction(action -> new AdminManageRegion(player, regionData))
                     .asGuiItem(player, langType)

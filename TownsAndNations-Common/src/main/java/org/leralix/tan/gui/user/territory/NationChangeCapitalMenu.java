@@ -40,7 +40,7 @@ public class NationChangeCapitalMenu extends IteratorGUI {
             }
 
             guiItems.add(
-                    regionData.getIconWithInformations(tanPlayer.getLang())
+                    regionData.getIconWithInformations(iconManager, tanPlayer.getLang())
                             .setAction(action -> {
                                 action.setCancelled(true);
 

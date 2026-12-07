@@ -15,7 +15,6 @@ import org.leralix.tan.data.territory.rank.RolePermission;
 import org.leralix.tan.data.territory.teleportation.TeleportationData;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.service.requirements.RankPermissionRequirement;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
@@ -50,7 +49,7 @@ public abstract class SettingsMenus extends BasicGui {
         lore.add(Lang.GUI_TOWN_INFO_CHANGE_ICON.get());
         lore.add(Lang.RIGHT_CLICK_TO_SELECT_MEMBER_HEAD.get());
 
-        return IconManager.getInstance().get(IconKey.TERRITORY_ICON)
+        return iconManager.get(IconKey.TERRITORY_ICON)
                 .setName(Lang.GUI_TOWN_NAME.get(territoryData.getName()).translate(langType))
                 .setDescription(lore)
                 .asGuiItem(player, langType);

@@ -41,7 +41,7 @@ public abstract class BasicGui {
         this.player = player;
         this.tanPlayer = TownsAndNations.getPlugin().getPlayerDataStorage().get(player);
         this.langType = tanPlayer.getLang();
-        this.iconManager = IconManager.getInstance();
+        this.iconManager = TownsAndNations.getPlugin().getIconManager();
 
         this.gui = Gui.gui()
                 .title(Component.text(title.translate(langType)))
@@ -62,19 +62,18 @@ public abstract class BasicGui {
 
     public abstract void open();
 
-    public static GuiItem createBackArrow(Player player, Consumer<Player> openMenuAction, LangType langType) {
+    public GuiItem createBackArrow(Player player, Consumer<Player> openMenuAction, LangType langType) {
 
-        return IconManager.getInstance().get(Material.ARROW)
+        return iconManager.get(Material.ARROW)
                 .setName(Lang.GUI_BACK_ARROW.translate(langType))
                 .setAction(event -> {
                     event.setCancelled(true);
                     openMenuAction.accept(player);
                 })
                 .asGuiItem(player, langType);
-
     }
 
-    public static GuiItem getUnnamedItem(Material material) {
+    public GuiItem getUnnamedItem(Material material) {
         ItemStack item = new ItemStack(material);
         ItemMeta itemMeta = item.getItemMeta();
         itemMeta.setHideTooltip(true);
@@ -82,7 +81,7 @@ public abstract class BasicGui {
         return ItemBuilder.from(item).asGuiItem(event -> event.setCancelled(true));
     }
 
-    public static <E extends Enum<E> & DisplayableEnum> GuiItem getNextScopeButton(
+    public <E extends Enum<E> & DisplayableEnum> GuiItem getNextScopeButton(
             IconManager iconManager,
             BasicGui basicGui,
             E currentValue,
@@ -120,13 +119,13 @@ public abstract class BasicGui {
                 .asGuiItem(player, langType);
     }
 
-    private static <E extends Enum<E>> E getNextEnumValue(E current) {
+    private <E extends Enum<E>> E getNextEnumValue(E current) {
         E[] values = current.getDeclaringClass().getEnumConstants();
         int nextIndex = (current.ordinal() + 1) % values.length;
         return values[nextIndex];
     }
 
-    private static <E extends Enum<E>> E getPreviousEnumValue(E current) {
+    private <E extends Enum<E>> E getPreviousEnumValue(E current) {
         E[] values = current.getDeclaringClass().getEnumConstants();
         int prevIndex = (current.ordinal() - 1 + values.length) % values.length;
         return values[prevIndex];

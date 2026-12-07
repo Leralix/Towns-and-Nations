@@ -39,7 +39,7 @@ public class ApplyToTownMenu extends IteratorGUI {
 
             var recruitingPolicy = specificTownData.getRecruitingPolicy();
             towns.add(specificTownData
-                    .getIconWithInformations(tanPlayer.getLang())
+                    .getIconWithInformations(iconManager, tanPlayer.getLang())
                     .addDescription(
                             Lang.GUI_TOWN_RECRUITING_POLICY.get(
                                     switch (recruitingPolicy) {

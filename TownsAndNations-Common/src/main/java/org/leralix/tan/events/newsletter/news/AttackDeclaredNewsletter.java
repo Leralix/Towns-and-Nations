@@ -1,5 +1,6 @@
 package org.leralix.tan.events.newsletter.news;
 
+import org.leralix.tan.gui.cosmetic.IconManager;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -44,13 +45,13 @@ public class AttackDeclaredNewsletter extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         Territory attackingTerritory = TerritoryUtil.getTerritory(attackingTerritoryID);
         Territory defendingTerritory = TerritoryUtil.getTerritory(defendingTerritoryID);
         if(attackingTerritory == null || defendingTerritory == null)
             return null;
 
-        return createBasicNewsletter(
+        return createBasicNewsletter(iconManager, 
                 Material.IRON_SWORD,
                 Lang.ATTACK_DECLARED_TITLE.get(),
                 Lang.ATTACK_DECLARED.get(attackingTerritory.getColoredName(), defendingTerritory.getColoredName()),
@@ -61,8 +62,8 @@ public class AttackDeclaredNewsletter extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override

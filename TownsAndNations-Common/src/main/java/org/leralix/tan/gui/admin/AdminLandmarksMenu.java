@@ -58,7 +58,7 @@ public class AdminLandmarksMenu extends IteratorGUI {
 
         for (Landmark landmark : TownsAndNations.getPlugin().getLandmarkStorage().getAll().values()) {
 
-            guiItems.add(landmark.getIcon(langType)
+            guiItems.add(landmark.getIcon(iconManager, langType)
                     .setClickToAcceptMessage(
                             Lang.CLICK_TO_OPEN_LANDMARK_MENU,
                             Lang.GUI_GENERIC_SHIFT_CLICK_TO_TELEPORT

@@ -5,7 +5,6 @@ import org.bukkit.entity.Player;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
-import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.user.MainMenu;
 import org.leralix.tan.gui.user.player.ApplyToTownMenu;
 import org.leralix.tan.lang.Lang;
@@ -39,7 +38,7 @@ public class NoTownMenu extends BasicGui {
 
         int townPrice = Constants.getTownCost();
 
-        return IconManager.getInstance().get(IconKey.CREATE_TOWN_ICON)
+        return iconManager.get(IconKey.CREATE_TOWN_ICON)
                 .setName(Lang.GUI_NO_TOWN_CREATE_NEW_TOWN.translate(tanPlayer))
                 .setDescription(Lang.GUI_NO_TOWN_CREATE_NEW_TOWN_DESC1.get(Integer.toString(townPrice)))
                 .setClickToAcceptMessage(Lang.GUI_GENERIC_CLICK_TO_PROCEED)
@@ -69,7 +68,7 @@ public class NoTownMenu extends BasicGui {
 
     private GuiItem getBrowseTownsButton() {
 
-        return IconManager.getInstance().get(IconKey.BROWSE_TOWN_ICON)
+        return iconManager.get(IconKey.BROWSE_TOWN_ICON)
                 .setName(Lang.GUI_NO_TOWN_JOIN_A_TOWN.translate(tanPlayer))
                 .setDescription(
                         Lang.GUI_NO_TOWN_JOIN_A_TOWN_DESC1.get(Integer.toString(TownsAndNations.getPlugin().getTownStorage().getNumber()))

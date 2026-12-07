@@ -34,9 +34,9 @@ public abstract class Newsletter {
         return id;
     }
 
-    public abstract GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick);
+    public abstract GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick);
 
-    public abstract GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick);
+    public abstract GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick);
 
     public abstract boolean shouldShowToPlayer(ITanPlayer player);
 
@@ -80,6 +80,7 @@ public abstract class Newsletter {
     }
 
     protected GuiItem createBasicNewsletter(
+            IconManager iconManager,
             Material material,
             FilledLang title,
             FilledLang fillDescription,
@@ -87,7 +88,7 @@ public abstract class Newsletter {
             Consumer<Player> onClick,
             Player player
     ) {
-        return IconManager.getInstance().get(material)
+        return iconManager.get(material)
                 .setName(title.translate(lang))
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(getDate())),

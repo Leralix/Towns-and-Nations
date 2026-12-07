@@ -55,7 +55,8 @@ class CommandPermissionConsistencyTest extends BasicTest {
         assertPermissionsExist(permissionsSection, "tan.admin.commands", new AdminCommandManager(
                 playerDataStorage,
                 new SudoPlayerStorage(),
-                new ClaimBlacklistStorage(new YamlConfiguration()))
+                new ClaimBlacklistStorage(new YamlConfiguration()),
+                townsAndNations.getIconManager())
         );
         assertPermissionsExist(permissionsSection, "tan.admin.commands", new DebugCommandManager(new SaveStats(townsAndNations), null));
         //assertPermissionsExist(permissionsSection, "tan.server.commands", new ServerCommandManager(playerDataStorage, townStorage, landmarkStorage)); // Server commands are not all register

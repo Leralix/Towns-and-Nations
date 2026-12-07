@@ -94,8 +94,8 @@ public class RegionData extends TerritoryData implements Region {
 
 
     @Override
-    public IconBuilder getIconWithInformations(LangType langType) {
-        return IconManager.getInstance().get(getIcon())
+    public IconBuilder getIconWithInformations(IconManager iconManager, LangType langType) {
+        return iconManager.get(getIcon())
                 .setName(ChatColor.AQUA + getName())
                 .setDescription(
                         Lang.GUI_REGION_INFO_DESC0.get(getDescription()),

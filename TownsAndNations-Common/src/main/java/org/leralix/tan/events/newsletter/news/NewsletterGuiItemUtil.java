@@ -18,6 +18,7 @@ public final class NewsletterGuiItemUtil {
     }
 
     public static GuiItem createMarkAsReadGuiItem(
+            IconManager iconManager,
             Player player,
             LangType lang,
             long date,
@@ -27,7 +28,7 @@ public final class NewsletterGuiItemUtil {
             Consumer<Player> markAsRead,
             Consumer<Player> onClick
     ) {
-        return IconManager.getInstance().get(iconKey)
+        return iconManager.get(iconKey)
                 .setName(title)
                 .setDescription(
                         Lang.NEWSLETTER_DATE.get(DateUtil.getRelativeTimeDescription(date)),

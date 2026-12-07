@@ -37,7 +37,7 @@ public class TerritoryVassalAcceptedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createGuiItem(Player player, LangType lang, Consumer<Player> onClick) {
+    public GuiItem createGuiItem(IconManager iconManager, Player player, LangType lang, Consumer<Player> onClick) {
         Territory region = TerritoryUtil.getTerritory(regionID);
         if (region == null)
             return null;
@@ -45,7 +45,7 @@ public class TerritoryVassalAcceptedNews extends Newsletter {
         if (town == null)
             return null;
 
-       return IconManager.getInstance().get(IconKey.TOWN_BASE_ICON)
+       return iconManager.get(IconKey.TOWN_BASE_ICON)
                 .setName(Lang.TOWN_JOIN_REGION_ACCEPTED_NEWSLETTER_TITLE.translate(lang))
                 .setDescription(
                         Lang.TOWN_JOIN_REGION_ACCEPTED_NEWSLETTER.get(town.getCustomColoredName().toLegacyText(), region.getCustomColoredName().toLegacyText()),
@@ -62,8 +62,8 @@ public class TerritoryVassalAcceptedNews extends Newsletter {
     }
 
     @Override
-    public GuiItem createConcernedGuiItem(Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
-        return createGuiItem(player, lang, onClick);
+    public GuiItem createConcernedGuiItem(IconManager iconManager, Player player, ITanPlayer playerData, LangType lang, Consumer<Player> onClick) {
+        return createGuiItem(iconManager, player, lang, onClick);
     }
 
     @Override
