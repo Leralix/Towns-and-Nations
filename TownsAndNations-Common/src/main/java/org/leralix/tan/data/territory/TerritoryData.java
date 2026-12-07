@@ -44,7 +44,6 @@ import org.leralix.tan.data.upgrade.rewards.StatsType;
 import org.leralix.tan.data.upgrade.ChunkLimit;
 import org.leralix.tan.data.upgrade.rewards.numeric.ChunkCost;
 import org.leralix.tan.data.upgrade.rewards.numeric.ChunkUpkeepCost;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.DiplomacyProposalInternalEvent;
 import org.leralix.tan.events.events.TerritoryVassalAcceptedInternalEvent;
 import org.leralix.tan.events.events.TerritoryVassalProposalInternalEvent;
@@ -281,7 +280,7 @@ public abstract class TerritoryData implements TanTerritory, Territory {
         // If another proposal was already present, remove it before adding the new one
         removeDiplomaticProposal(proposingTerritory);
 
-        EventManager.getInstance().callEvent(new DiplomacyProposalInternalEvent(this, proposingTerritory, wantedRelation));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new DiplomacyProposalInternalEvent(this, proposingTerritory, wantedRelation));
         diplomacyProposals.put(proposingTerritory.getID(), new DiplomacyProposal(proposingTerritory.getID(), getID(), wantedRelation));
     }
 
@@ -440,7 +439,7 @@ public abstract class TerritoryData implements TanTerritory, Territory {
 
     @Override
     public void addVassal(Territory vassal) {
-        EventManager.getInstance().callEvent(new TerritoryVassalAcceptedInternalEvent(vassal, this));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new TerritoryVassalAcceptedInternalEvent(vassal, this));
 
         RankData regionDefaultRank = getDefaultRank();
         for (ITanPlayer player : vassal.getITanPlayerList()) {
@@ -675,7 +674,7 @@ public abstract class TerritoryData implements TanTerritory, Territory {
         } else {
             broadcastMessageWithSound(Lang.REGION_DIPLOMATIC_INVITATION_RECEIVED_1.get(proposal.getColoredName(), this.getColoredName()), SoundEnum.MINOR_GOOD);
         }
-        EventManager.getInstance().callEvent(new TerritoryVassalProposalInternalEvent(proposal, this));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new TerritoryVassalProposalInternalEvent(proposal, this));
     }
 
 

@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Town;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.TownCreatedInternalEvent;
 import org.leralix.tan.gui.common.PlayerGUI;
 import org.leralix.tan.lang.Lang;
@@ -82,7 +81,7 @@ public class CreateTown extends ChatListenerEvent {
         Town newTown = townStorage.newTown(message, playerData);
         EconomyUtil.removeFromBalance(player, cost);
 
-        EventManager.getInstance().callEvent(new TownCreatedInternalEvent(newTown, playerData));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new TownCreatedInternalEvent(newTown, playerData));
         FileUtil.addLineToHistory(Lang.TOWN_CREATED_NEWSLETTER.get(player.getName(), newTown.getName()));
 
         Bukkit.getScheduler().runTask(TownsAndNations.getPlugin(), () -> TownsAndNations.getPlugin().getTeamUtils().setIndividualScoreBoard(player));

@@ -5,7 +5,6 @@ import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Region;
 import org.leralix.tan.data.territory.Town;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.RegionCreatedInternalEvent;
 import org.leralix.tan.gui.common.PlayerGUI;
 import org.leralix.tan.lang.Lang;
@@ -63,7 +62,7 @@ public class CreateRegion extends ChatListenerEvent {
         capital.removeFromBalance(cost);
         Region newRegion = TownsAndNations.getPlugin().getRegionStorage().newRegion(regionName, capital);
 
-        EventManager.getInstance().callEvent(new RegionCreatedInternalEvent(newRegion, playerData));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new RegionCreatedInternalEvent(newRegion, playerData));
 
         openGui(p -> PlayerGUI.dispatchPlayerRegion(player, playerData), player);
     }

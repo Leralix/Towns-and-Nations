@@ -1,9 +1,9 @@
 package org.leralix.tan.war.wargoals;
 
+import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.gui.cosmetic.IconManager;
 import org.bukkit.Material;
 import org.leralix.tan.data.territory.Territory;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.TerritoryVassalForcedInternalEvent;
 import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.lang.FilledLang;
@@ -51,7 +51,7 @@ public class SubjugateWarGoal extends WarGoal implements TanSubjugateWargoal {
         }
         territoryToSubjugate.setOverlord(winner);
 
-        EventManager.getInstance().callEvent(new TerritoryVassalForcedInternalEvent(
+        TownsAndNations.getPlugin().getEventManager().callEvent(new TerritoryVassalForcedInternalEvent(
                 territoryToSubjugate,
                 winner
         ));

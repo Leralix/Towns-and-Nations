@@ -5,7 +5,6 @@ import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.territory.relation.TownRelation;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.WarEndInternalEvent;
 import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.gui.cosmetic.type.ItemIconBuilder;
@@ -122,7 +121,7 @@ public class WarData implements War{
             goal.applyWarGoal(winner, looser);
         }
 
-        EventManager.getInstance().callEvent(new WarEndInternalEvent(winner, looser, goals));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new WarEndInternalEvent(winner, looser, goals));
 
         endWar();
     }

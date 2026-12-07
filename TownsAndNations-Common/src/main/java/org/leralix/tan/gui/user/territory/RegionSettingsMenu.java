@@ -9,7 +9,6 @@ import org.leralix.lib.utils.SoundUtil;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.territory.Region;
 import org.leralix.tan.data.territory.Territory;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.RegionDeletednternalEvent;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.common.ConfirmMenu;
@@ -116,7 +115,7 @@ public class RegionSettingsMenu extends SettingsMenus {
                             () -> {
                                 FileUtil.addLineToHistory(Lang.REGION_DELETED_NEWSLETTER.get(player.getName(), regionData.getName()));
 
-                                EventManager.getInstance().callEvent(new RegionDeletednternalEvent(regionData, tanPlayer));
+                                TownsAndNations.getPlugin().getEventManager().callEvent(new RegionDeletednternalEvent(regionData, tanPlayer));
                                 regionData.delete();
                                 SoundUtil.playSound(player, GOOD);
                                 new MainMenu(player);

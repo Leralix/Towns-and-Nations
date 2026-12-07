@@ -18,7 +18,6 @@ import org.leralix.tan.data.territory.permission.ChunkPermissionType;
 import org.leralix.tan.data.territory.permission.RecruitingPolicy;
 import org.leralix.tan.data.territory.rank.RankData;
 import org.leralix.tan.data.upgrade.rewards.numeric.TownPlayerCap;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.PlayerJoinTownAcceptedInternalEvent;
 import org.leralix.tan.events.events.PlayerJoinTownRequestInternalEvent;
 import org.leralix.tan.gui.common.PlayerGUI;
@@ -118,7 +117,7 @@ public class TownData extends TerritoryData implements Town {
             permissionManager.get(chunkPermissionType).getAuthorizedPlayers().remove(tanNewPlayer.getID());
         }
 
-        EventManager.getInstance().callEvent(new PlayerJoinTownAcceptedInternalEvent(tanNewPlayer, this));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new PlayerJoinTownAcceptedInternalEvent(tanNewPlayer, this));
         TownsAndNations.getPlugin().getTeamUtils().updateAllScoreboardColor();
         PrefixUtil.updatePrefix(tanNewPlayer.getPlayer());
     }
@@ -250,7 +249,7 @@ public class TownData extends TerritoryData implements Town {
     @Override
     public void addPlayerJoinRequest(Player player) {
         ITanPlayer tanPlayer = TownsAndNations.getPlugin().getPlayerDataStorage().get(player);
-        EventManager.getInstance().callEvent(new PlayerJoinTownRequestInternalEvent(tanPlayer, this));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new PlayerJoinTownRequestInternalEvent(tanPlayer, this));
         this.PlayerJoinRequestSet.add(player.getUniqueId());
     }
 

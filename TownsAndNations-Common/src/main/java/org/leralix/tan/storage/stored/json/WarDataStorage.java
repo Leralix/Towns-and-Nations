@@ -23,7 +23,9 @@ import java.util.List;
 
 public class WarDataStorage extends JsonStorage<War> implements WarStorage {
 
-    public WarDataStorage(){
+    private final EventManager eventManager;
+
+    public WarDataStorage(EventManager eventManager){
         super("TAN - Wars.json",
                 new TypeToken<HashMap<String, WarData>>() {}.getType(),
                 new GsonBuilder()
@@ -32,6 +34,7 @@ public class WarDataStorage extends JsonStorage<War> implements WarStorage {
                         .setPrettyPrinting().
                         create()
         );
+        this.eventManager = eventManager;
     }
 
     @Override
@@ -55,7 +58,7 @@ public class WarDataStorage extends JsonStorage<War> implements WarStorage {
             newWar.createPlannedAttack(WarRole.MAIN_ATTACKER, 0, -1);
         }
 
-        EventManager.getInstance().callEvent(new WarStartInternalEvent(attackingTerritory, defendingTerritory));
+        eventManager.callEvent(new WarStartInternalEvent(attackingTerritory, defendingTerritory));
         return newWar;
     }
 

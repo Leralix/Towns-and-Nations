@@ -9,7 +9,6 @@ import org.leralix.tan.data.territory.Region;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.territory.Town;
 import org.leralix.tan.data.territory.relation.TownRelation;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.DiplomacyProposalAcceptedInternalEvent;
 import org.leralix.tan.gui.scope.BrowseScope;
 import org.leralix.tan.utils.text.StringUtil;
@@ -85,7 +84,7 @@ public class TerritoryUtil {
         proposingTerritory.setRelation(newRelation, acceptingTerritory.getID());
         acceptingTerritory.setRelation(newRelation, proposingTerritory.getID());
 
-        EventManager.getInstance().callEvent(new DiplomacyProposalAcceptedInternalEvent(proposingTerritory, acceptingTerritory, oldRelation, newRelation));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new DiplomacyProposalAcceptedInternalEvent(proposingTerritory, acceptingTerritory, oldRelation, newRelation));
         TownsAndNations.getPlugin().getTeamUtils().updateAllScoreboardColor();
     }
 

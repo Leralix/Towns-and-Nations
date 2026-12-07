@@ -4,7 +4,6 @@ import org.bukkit.entity.Player;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Town;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.TownCreatedInternalEvent;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.listeners.chat.ChatListenerEvent;
@@ -47,7 +46,7 @@ public class CreateEmptyTown extends ChatListenerEvent {
 
         Town newTown = townStorage.newTown(safeTownName);
 
-        EventManager.getInstance().callEvent(new TownCreatedInternalEvent(newTown, playerData));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new TownCreatedInternalEvent(newTown, playerData));
         FileUtil.addLineToHistory(Lang.TOWN_CREATED_NEWSLETTER.get(player.getName(), newTown.getName()));
 
         openGui(guiCallback, player);

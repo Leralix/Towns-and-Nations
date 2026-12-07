@@ -1,6 +1,5 @@
 package org.leralix.tan.events;
 
-import org.leralix.tan.TownsAndNations;
 import org.tan.api.events.TanEvent;
 import org.tan.api.events.TanListener;
 import org.tan.api.getters.TanEventManager;
@@ -11,22 +10,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class EventManager implements TanEventManager {
 
     private final Map<Class<?>, List<RegisteredListener>> listeners;
 
-    static EventManager instance;
+    private final Logger logger;
 
-    private EventManager(){
+    public EventManager(Logger logger){
         this.listeners = new HashMap<>();
-    }
-
-    public static EventManager getInstance() {
-        if (instance == null) {
-            instance = new EventManager();
-        }
-        return instance;
+        this.logger = logger;
     }
 
     public void registerEvents(TanListener listenerInstance) {
@@ -52,22 +47,27 @@ public class EventManager implements TanEventManager {
             List<RegisteredListener> list = listeners.get(iface);
             if (list != null) {
                 for (RegisteredListener reg : list) {
-                    reg.invoke(event);
+                    invoke(reg, event);
                 }
             }
         }
     }
 
+    private void invoke(RegisteredListener registered, Object event) {
+        try {
+            registered.method().invoke(registered.instance(), event);
+        } catch (InvocationTargetException e) {
+            logger.log(Level.WARNING, "Event handler " + registered.describe() + " threw an exception", e.getCause());
+        } catch (IllegalAccessException e) {
+            logger.log(Level.WARNING, "Failed to invoke event handler " + registered.describe(), e);
+        }
+    }
+
     private record RegisteredListener(Object instance, Method method) {
 
-        public void invoke(Object event) {
-                try {
-                    method.invoke(instance, event);
-                } catch (IllegalAccessException | InvocationTargetException e) {
-                    TownsAndNations.getPlugin().getLogger().warning("Failed to invoke event handler: " + e.getMessage());
-                }
-            }
+        String describe() {
+            return instance.getClass().getName() + "#" + method.getName();
         }
-
+    }
 
 }

@@ -11,7 +11,6 @@ import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.territory.Town;
 import org.leralix.tan.data.territory.permission.RecruitingPolicy;
 import org.leralix.tan.data.territory.rank.RolePermission;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.TownDeletedInternalEvent;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.common.ConfirmMenu;
@@ -156,7 +155,7 @@ public class TownSettingsMenu extends SettingsMenus {
                             Lang.GUI_CONFIRM_PLAYER_DELETE_TOWN.get(townData.getName()),
                             () -> {
                                 FileUtil.addLineToHistory(Lang.TOWN_DELETED_NEWSLETTER.get(player.getName(), townData.getName()));
-                                EventManager.getInstance().callEvent(new TownDeletedInternalEvent(townData, tanPlayer));
+                                TownsAndNations.getPlugin().getEventManager().callEvent(new TownDeletedInternalEvent(townData, tanPlayer));
                                 townData.delete();
                                 player.closeInventory();
                                 SoundUtil.playSound(player, GOOD);

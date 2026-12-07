@@ -9,7 +9,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.AttackEndedInternalEvent;
 import org.leralix.tan.utils.gameplay.CommandExecutor;
 import org.leralix.tan.war.PlannedAttack;
@@ -120,7 +119,7 @@ public abstract class CurrentAttack {
         AttackResultCompleted result = attackResultCounter.buildResult();
         attackData.end(result);
 
-        EventManager.getInstance().callEvent(
+        TownsAndNations.getPlugin().getEventManager().callEvent(
                 new AttackEndedInternalEvent(
                         getAttackData().getWar().getMainAttacker(),
                         getAttackData().getWar().getMainDefender(),

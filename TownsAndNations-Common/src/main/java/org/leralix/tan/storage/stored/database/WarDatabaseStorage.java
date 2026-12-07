@@ -21,8 +21,11 @@ import java.util.Map;
 public class WarDatabaseStorage extends DatabaseStorage<WarDatabase, WarData> implements WarStorage {
 
 
-    public WarDatabaseStorage(RedisConfig redisConfig) {
+    private final EventManager eventManager;
+
+    public WarDatabaseStorage(RedisConfig redisConfig, EventManager eventManager) {
         super(new WarDbManager(redisConfig));
+        this.eventManager = eventManager;
     }
 
     private int getNextID() {
@@ -65,7 +68,7 @@ public class WarDatabaseStorage extends DatabaseStorage<WarDatabase, WarData> im
         }
 
 
-        EventManager.getInstance().callEvent(new WarStartInternalEvent(attackingTerritory, defendingTerritory));
+        eventManager.callEvent(new WarStartInternalEvent(attackingTerritory, defendingTerritory));
         return newWar;
     }
 

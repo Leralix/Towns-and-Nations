@@ -188,6 +188,8 @@ public class TownsAndNations extends JavaPlugin {
 
     private IconManager iconManager;
 
+    private EventManager eventManager;
+
     private CaptureManager captureManager;
 
     private WorldGuardManager worldGuardManager;
@@ -253,6 +255,7 @@ public class TownsAndNations extends JavaPlugin {
         timeZoneManager = new TimeZoneManager();
         premiumStorage = new PremiumStorage();
         iconManager = new IconManager(this);
+        eventManager = new EventManager(getLogger());
         NumberUtil.init();
 
         getLogger().log(Level.INFO, "[TaN] -Loading Database");
@@ -267,7 +270,7 @@ public class TownsAndNations extends JavaPlugin {
             regionStorage = new RegionDatabaseStorage(config);
             nationStorage = new NationDatabaseStorage(config);
             landmarkStorage = new LandmarkDatabaseStorage(config);
-            warStorage = new WarDatabaseStorage(config);
+            warStorage = new WarDatabaseStorage(config, eventManager);
             fortStorage = new FortDatabaseStorage(config);
             claimStorage = new ClaimChunkDatabaseStorage(config);
         } else {
@@ -276,7 +279,7 @@ public class TownsAndNations extends JavaPlugin {
             regionStorage = new RegionDataStorage();
             nationStorage = new NationDataStorage();
             landmarkStorage = new LandmarkDataStorage();
-            warStorage = new WarDataStorage();
+            warStorage = new WarDataStorage(eventManager);
             fortStorage = new FortDataStorage();
             claimStorage = new NewClaimedChunkStorage();
         }
@@ -293,7 +296,7 @@ public class TownsAndNations extends JavaPlugin {
         townStorage.checkValidWorlds();
         newsletterStorage = new NewsletterStorage(databaseHandler.getDataSource(), playerDataStorage, timeZoneManager, iconManager);
         newsletterStorage.clearOldNewsletters();
-        EventManager.getInstance().registerEvents(new NewsletterEvents(newsletterStorage));
+        eventManager.registerEvents(new NewsletterEvents(newsletterStorage));
         truceStorage = new TruceStorage();
         FileUtil.setEnable(mainConfig.getBoolean("archiveHistory", false));
         EconomyUtil.init(playerDataStorage);
@@ -638,6 +641,10 @@ public class TownsAndNations extends JavaPlugin {
 
     public TruceStorage getTruceStorage() {
         return truceStorage;
+    }
+
+    public EventManager getEventManager() {
+        return eventManager;
     }
 
     public IconManager getIconManager() {

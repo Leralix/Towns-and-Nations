@@ -28,7 +28,7 @@ public class InternalAPI extends TanAPI {
         territoryManager = new TerritoryManager(plugin.getTownStorage(), plugin.getRegionStorage(), plugin.getNationStorage());
         claimManager = new ClaimManager(plugin.getClaimStorage(), plugin.getPlayerDataStorage(), plugin.getChunkClaimValidator());
         landmarkManager = new LandmarkManager(plugin.getLandmarkStorage());
-        eventManager = EventManager.getInstance();
+        eventManager = plugin.getEventManager();
         fortManager = new FortManager(plugin.getFortStorage());
         warManager = new WarManager(plugin.getWarStorage());
         requirementManager = RequirementManager.getInstance();

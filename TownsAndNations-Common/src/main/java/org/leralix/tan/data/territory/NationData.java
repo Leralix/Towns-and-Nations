@@ -9,7 +9,6 @@ import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.economy.Budget;
 import org.leralix.tan.data.territory.economy.SubjectTaxLine;
 import org.leralix.tan.data.territory.rank.RankData;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.TerritoryIndependanceInternalEvent;
 import org.leralix.tan.gui.common.PlayerGUI;
 import org.leralix.tan.gui.cosmetic.IconManager;
@@ -169,7 +168,7 @@ public class NationData extends TerritoryData implements Nation, TanNation {
 
     @Override
     public void removeVassal(Territory vassal) {
-        EventManager.getInstance().callEvent(new TerritoryIndependanceInternalEvent(this, vassal));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new TerritoryIndependanceInternalEvent(this, vassal));
         regionsInNation.remove(vassal.getID());
 
         if (vassal instanceof Region regionData) {

@@ -9,7 +9,6 @@ import org.leralix.lib.utils.SoundUtil;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.territory.Nation;
 import org.leralix.tan.data.territory.Territory;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.NationDeletedInternalEvent;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.common.ConfirmMenu;
@@ -105,7 +104,7 @@ public class NationSettingsMenu extends SettingsMenus {
                             Lang.GUI_CONFIRM_DELETE_NATION.get(nationData.getName()),
                             () -> {
                                 FileUtil.addLineToHistory(Lang.NATION_DELETED_NEWSLETTER.get(player.getName(), nationData.getName()));
-                                EventManager.getInstance().callEvent(new NationDeletedInternalEvent(nationData, tanPlayer));
+                                TownsAndNations.getPlugin().getEventManager().callEvent(new NationDeletedInternalEvent(nationData, tanPlayer));
                                 nationData.delete();
                                 player.closeInventory();
                                 SoundUtil.playSound(player, GOOD);

@@ -15,7 +15,6 @@ import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.territory.Town;
 import org.leralix.tan.data.upgrade.TerritoryStats;
 import org.leralix.tan.data.upgrade.rewards.percentage.LandmarkBonus;
-import org.leralix.tan.events.EventManager;
 import org.leralix.tan.events.events.LandmarkClaimedInternalEvent;
 import org.leralix.tan.events.events.LandmarkUnclaimedInternalEvent;
 import org.leralix.tan.gui.cosmetic.IconManager;
@@ -73,7 +72,7 @@ public class LandmarkData implements Landmark, TanLandmark {
 
     @Override
     public void setOwner(Town newOwner) {
-        EventManager.getInstance().callEvent(new LandmarkClaimedInternalEvent(this, newOwner));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new LandmarkClaimedInternalEvent(this, newOwner));
         this.ownerID = newOwner.getID();
     }
 
@@ -86,7 +85,7 @@ public class LandmarkData implements Landmark, TanLandmark {
 
     @Override
     public void removeOwnership() {
-        EventManager.getInstance().callEvent(new LandmarkUnclaimedInternalEvent(this, getOwner()));
+        TownsAndNations.getPlugin().getEventManager().callEvent(new LandmarkUnclaimedInternalEvent(this, getOwner()));
         this.ownerID = null;
     }
 
