@@ -17,7 +17,6 @@ import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
-import org.leralix.tan.storage.database.transactions.TransactionManager;
 import org.leralix.tan.storage.database.transactions.instance.TerritoryTaxTransaction;
 import org.leralix.tan.utils.gameplay.TerritoryUtil;
 import org.leralix.tan.utils.text.StringUtil;
@@ -165,12 +164,12 @@ public class RegionData extends TerritoryData implements Region {
             if (currentBalance < tax) {
                 addToBalance(currentBalance);
                 town.removeFromBalance(currentBalance);
-                TransactionManager.getInstance().register(new TerritoryTaxTransaction(town.getID(), this.getID(), currentBalance, false));
+                TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryTaxTransaction(town.getID(), this.getID(), currentBalance, false));
             }
             else {
                 town.removeFromBalance(tax);
                 addToBalance(tax);
-                TransactionManager.getInstance().register(new TerritoryTaxTransaction(town.getID(), this.getID(), tax, true));
+                TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryTaxTransaction(town.getID(), this.getID(), tax, true));
             }
         }
     }

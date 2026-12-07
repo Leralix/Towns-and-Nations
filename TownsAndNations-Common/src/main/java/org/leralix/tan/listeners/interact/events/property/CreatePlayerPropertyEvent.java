@@ -1,10 +1,10 @@
 package org.leralix.tan.listeners.interact.events.property;
 
+import org.leralix.tan.TownsAndNations;
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.building.property.PropertyData;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Town;
-import org.leralix.tan.storage.database.transactions.TransactionManager;
 import org.leralix.tan.storage.database.transactions.instance.CreatingPropertyTransaction;
 
 public class CreatePlayerPropertyEvent extends CreatePropertyEvent {
@@ -20,7 +20,7 @@ public class CreatePlayerPropertyEvent extends CreatePropertyEvent {
 
         PropertyData property = townData.registerNewProperty(position1, position2, tanPlayer);
 
-        TransactionManager.getInstance().register(
+        TownsAndNations.getPlugin().getTransactionManager().register(
                 new CreatingPropertyTransaction(
                         townData.getID(),
                         property.getPropertyID(),

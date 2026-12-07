@@ -1,7 +1,6 @@
 package org.leralix.tan.storage.database.transactions;
 
 import org.jetbrains.annotations.NotNull;
-import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.storage.database.transactions.instance.*;
 
 import javax.sql.DataSource;
@@ -12,20 +11,13 @@ import java.util.logging.Logger;
 public class TransactionManager {
 
     private final DataSource dataSource;
-    private static TransactionManager instance;
+
     private final Logger pluginLogger;
 
-    private TransactionManager(DataSource dataSource) {
+    public TransactionManager(DataSource dataSource, Logger pluginLogger) {
         this.dataSource = dataSource;
-        this.pluginLogger = TownsAndNations.getPlugin().getLogger();
+        this.pluginLogger = pluginLogger;
         registerDatabases();
-    }
-
-    public static TransactionManager getInstance() {
-        if (instance == null) {
-            instance = new TransactionManager(TownsAndNations.getPlugin().getDatabaseHandler().getDataSource());
-        }
-        return instance;
     }
 
     private void registerDatabases() {

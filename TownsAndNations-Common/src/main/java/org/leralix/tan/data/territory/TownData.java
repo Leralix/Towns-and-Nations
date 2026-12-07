@@ -27,7 +27,6 @@ import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
 import org.leralix.tan.storage.PermissionManager;
-import org.leralix.tan.storage.database.transactions.TransactionManager;
 import org.leralix.tan.storage.database.transactions.instance.PlayerTaxTransaction;
 import org.leralix.tan.utils.Range;
 import org.leralix.tan.utils.constants.Constants;
@@ -296,11 +295,11 @@ public class TownData extends TerritoryData implements Town {
             if (playerBalance < tax) {
                 EconomyUtil.removeFromBalance(offlinePlayer, playerBalance);
                 addToBalance(playerBalance);
-                TransactionManager.getInstance().register(new PlayerTaxTransaction(this, tanPlayer.getID().toString(), playerBalance, false));
+                TownsAndNations.getPlugin().getTransactionManager().register(new PlayerTaxTransaction(this, tanPlayer.getID().toString(), playerBalance, false));
             } else {
                 EconomyUtil.removeFromBalance(offlinePlayer, tax);
                 addToBalance(tax);
-                TransactionManager.getInstance().register(new PlayerTaxTransaction(this, tanPlayer.getID().toString(), tax, true));
+                TownsAndNations.getPlugin().getTransactionManager().register(new PlayerTaxTransaction(this, tanPlayer.getID().toString(), tax, true));
             }
         }
     }

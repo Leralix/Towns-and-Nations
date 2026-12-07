@@ -21,7 +21,10 @@ public class PayCommand extends PlayerSubCommand {
 
     private final PlayerDataStorage playerDataStorage;
 
-    public PayCommand(double maxPayDistance, PlayerDataStorage playerDataStorage) {
+    private final TransactionManager transactionManager;
+
+    public PayCommand(double maxPayDistance, PlayerDataStorage playerDataStorage, TransactionManager transactionManager) {
+        this.transactionManager = transactionManager;
         this.maxPayDistance = maxPayDistance;
         this.playerDataStorage = playerDataStorage;
     }
@@ -103,7 +106,7 @@ public class PayCommand extends PlayerSubCommand {
         EconomyUtil.removeFromBalance(player, amount);
         EconomyUtil.addFromBalance(receiver, amount);
 
-        TransactionManager.getInstance().register(
+        transactionManager.register(
                 new PaymentTransaction(
                         player.getUniqueId().toString(),
                         receiver.getUniqueId().toString(),

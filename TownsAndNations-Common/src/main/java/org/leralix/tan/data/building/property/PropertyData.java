@@ -39,7 +39,6 @@ import org.leralix.tan.lang.LangType;
 import org.leralix.tan.lang.Placeholder;
 import org.leralix.tan.listeners.interact.events.property.CreatePropertyEvent;
 import org.leralix.tan.storage.PermissionManager;
-import org.leralix.tan.storage.database.transactions.TransactionManager;
 import org.leralix.tan.storage.database.transactions.instance.RentingPropertyTransaction;
 import org.leralix.tan.storage.database.transactions.instance.SellingPropertyTransaction;
 import org.leralix.tan.utils.constants.Constants;
@@ -242,7 +241,7 @@ public class PropertyData extends Building implements TanProperty {
         getOwner().addToBalance(baseRent);
         territory.addToBalance(taxRent);
 
-        TransactionManager.getInstance().register(
+        TownsAndNations.getPlugin().getTransactionManager().register(
                 new RentingPropertyTransaction(
                         territory.getID(),
                         getPropertyID(),
@@ -475,7 +474,7 @@ public class PropertyData extends Building implements TanProperty {
         getOwner().addToBalance(getPrice());
         town.addToBalance(townCut);
 
-        TransactionManager.getInstance().register(
+        TownsAndNations.getPlugin().getTransactionManager().register(
                 new SellingPropertyTransaction(
                         getTown().getID(),
                         getPropertyID(),

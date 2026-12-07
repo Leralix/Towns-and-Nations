@@ -1,11 +1,5 @@
 package org.leralix.tan.commands;
 
-import org.leralix.tan.storage.ClaimBlacklistStorage;
-import org.leralix.tan.storage.SudoPlayerStorage;
-import org.leralix.tan.storage.TeleportationRegister;
-import org.leralix.tan.storage.invitation.TownInviteDataStorage;
-import org.leralix.tan.storage.PlayerAutoClaimStorage;
-import org.leralix.tan.war.cosmetic.BoundaryRegister;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
@@ -15,10 +9,11 @@ import org.leralix.tan.BasicTest;
 import org.leralix.tan.commands.admin.AdminCommandManager;
 import org.leralix.tan.commands.debug.DebugCommandManager;
 import org.leralix.tan.commands.player.PlayerCommandManager;
-import org.leralix.tan.storage.LocalChatStorage;
-import org.leralix.tan.storage.MinimapManager;
+import org.leralix.tan.storage.*;
+import org.leralix.tan.storage.invitation.TownInviteDataStorage;
 import org.leralix.tan.storage.stored.json.PlayerJsonStorage;
 import org.leralix.tan.tasks.SaveStats;
+import org.leralix.tan.war.cosmetic.BoundaryRegister;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -50,7 +45,8 @@ class CommandPermissionConsistencyTest extends BasicTest {
                 new BoundaryRegister(),
                 new PlayerAutoClaimStorage(),
                 new TownInviteDataStorage(),
-                new TeleportationRegister(townsAndNations, claimStorage))
+                new TeleportationRegister(townsAndNations, claimStorage),
+                townsAndNations.getTransactionManager())
         );
         assertPermissionsExist(permissionsSection, "tan.admin.commands", new AdminCommandManager(
                 playerDataStorage,

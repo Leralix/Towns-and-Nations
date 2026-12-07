@@ -26,7 +26,10 @@ public class DailyTasks {
 
     private final NewsletterStorage newsletterStorage;
 
-    public DailyTasks(PlayerDataStorage playerDataStorage, int hourTime, int minuteTime, NewsletterStorage newsletterStorage) {
+    private final TransactionManager transactionManager;
+
+    public DailyTasks(PlayerDataStorage playerDataStorage, int hourTime, int minuteTime, NewsletterStorage newsletterStorage, TransactionManager transactionManager) {
+        this.transactionManager = transactionManager;
         this.newsletterStorage = newsletterStorage;
         this.playerDataStorage = playerDataStorage;
         this.hourTime = hourTime;
@@ -80,7 +83,7 @@ public class DailyTasks {
     }
 
 
-    public static void clearOldTransaction() {
-        TransactionManager.getInstance().deleteOldTransactions(Constants.getNbDaysBeforeClearningTransactions());
+    private void clearOldTransaction() {
+        transactionManager.deleteOldTransactions(Constants.getNbDaysBeforeClearningTransactions());
     }
 }

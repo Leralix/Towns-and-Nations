@@ -1,6 +1,7 @@
 package org.leralix.tan;
 
 
+import org.leralix.tan.storage.database.transactions.TransactionManager;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.bukkit.Bukkit;
@@ -190,6 +191,8 @@ public class TownsAndNations extends JavaPlugin {
 
     private EventManager eventManager;
 
+    private TransactionManager transactionManager;
+
     private CaptureManager captureManager;
 
     private WorldGuardManager worldGuardManager;
@@ -294,6 +297,7 @@ public class TownsAndNations extends JavaPlugin {
         localChatStorage = new LocalChatStorage(playerDataStorage, mainConfig.getBoolean("sendPrivateMessagesToConsole", true));
 
         townStorage.checkValidWorlds();
+        transactionManager = new TransactionManager(databaseHandler.getDataSource(), getLogger());
         newsletterStorage = new NewsletterStorage(databaseHandler.getDataSource(), playerDataStorage, timeZoneManager, iconManager);
         newsletterStorage.clearOldNewsletters();
         eventManager.registerEvents(new NewsletterEvents(newsletterStorage));
@@ -359,7 +363,7 @@ public class TownsAndNations extends JavaPlugin {
         getLogger().log(Level.INFO, "[TaN] -Registering Tasks");
         saveStats.startSchedule();
 
-        DailyTasks dailyTasks = new DailyTasks(playerDataStorage, Constants.getDailyTaskHour(), Constants.getDailyTaskMinute(), newsletterStorage);
+        DailyTasks dailyTasks = new DailyTasks(playerDataStorage, Constants.getDailyTaskHour(), Constants.getDailyTaskMinute(), newsletterStorage, transactionManager);
         dailyTasks.scheduleMidnightTask();
         SecondTask secondTask = new SecondTask(playerDataStorage, minimapManager, captureManager, boundaryRegister);
         secondTask.startScheduler();
@@ -379,7 +383,8 @@ public class TownsAndNations extends JavaPlugin {
                 boundaryRegister,
                 playerAutoClaimStorage,
                 townInviteDataStorage,
-                teleportationRegister)
+                teleportationRegister,
+                transactionManager)
         );
         getCommand("tanadmin").setExecutor(new AdminCommandManager(playerDataStorage, sudoPlayerStorage, claimBlacklistStorage, iconManager));
         getCommand("tandebug").setExecutor(new DebugCommandManager(saveStats, dailyTasks));
@@ -641,6 +646,10 @@ public class TownsAndNations extends JavaPlugin {
 
     public TruceStorage getTruceStorage() {
         return truceStorage;
+    }
+
+    public TransactionManager getTransactionManager() {
+        return transactionManager;
     }
 
     public EventManager getEventManager() {

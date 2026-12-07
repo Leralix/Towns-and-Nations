@@ -1,5 +1,6 @@
 package org.leralix.tan.gui.user.territory.history;
 
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -7,7 +8,6 @@ import org.leralix.tan.gui.IteratorGUI;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.storage.database.transactions.AbstractTransaction;
 import org.leralix.tan.storage.database.transactions.EntityScope;
-import org.leralix.tan.storage.database.transactions.TransactionManager;
 import org.leralix.tan.storage.database.transactions.TransactionType;
 
 import java.util.ArrayList;
@@ -63,7 +63,7 @@ public abstract class AbstractTransactionHistory extends IteratorGUI {
     }
 
     protected List<AbstractTransaction> fetchTransactions() {
-        var transactions = TransactionManager.getInstance().getTransactionOf(getID(), transactionType);
+        var transactions = TownsAndNations.getPlugin().getTransactionManager().getTransactionOf(getID(), transactionType);
         // Sort by date ascending
         transactions.sort(Comparator.comparing(AbstractTransaction::getDate).reversed());
         return transactions;

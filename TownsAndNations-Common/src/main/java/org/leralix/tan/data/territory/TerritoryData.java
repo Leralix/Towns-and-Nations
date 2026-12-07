@@ -51,7 +51,6 @@ import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
-import org.leralix.tan.storage.database.transactions.TransactionManager;
 import org.leralix.tan.storage.database.transactions.instance.DonationTransaction;
 import org.leralix.tan.storage.database.transactions.instance.SalaryTransaction;
 import org.leralix.tan.storage.database.transactions.instance.TerritoryChunkUpkeepTransaction;
@@ -634,7 +633,7 @@ public abstract class TerritoryData implements TanTerritory, Territory {
         EconomyUtil.removeFromBalance(player, amount);
         addToBalance(amount);
 
-        TransactionManager.getInstance().register(new DonationTransaction(this, player, amount));
+        TownsAndNations.getPlugin().getTransactionManager().register(new DonationTransaction(this, player, amount));
         TanChatUtils.message(player, Lang.PLAYER_SEND_MONEY_SUCCESS.get(Double.toString(amount), this.getColoredName()).translate(langType), SoundEnum.MINOR_GOOD);
     }
 
@@ -829,7 +828,7 @@ public abstract class TerritoryData implements TanTerritory, Territory {
             for (UUID playerId : playerIdList) {
                 ITanPlayer tanPlayer = TownsAndNations.getPlugin().getPlayerDataStorage().get(playerId);
                 EconomyUtil.addFromBalance(tanPlayer, rankSalary);
-                TransactionManager.getInstance().register(new SalaryTransaction(getID(), playerId.toString(), costOfSalary));
+                TownsAndNations.getPlugin().getTransactionManager().register(new SalaryTransaction(getID(), playerId.toString(), costOfSalary));
             }
         }
     }
@@ -846,10 +845,10 @@ public abstract class TerritoryData implements TanTerritory, Territory {
 
         if (totalUpkeep > getBalance()) {
             deletePortionOfChunk(Constants.getMinimumNumberOfChunksUnclaimed(), Constants.getPercentageOfChunksUnclaimed());
-            TransactionManager.getInstance().register(new TerritoryChunkUpkeepTransaction(getID(), upkeepCost, numberClaimedChunk, false));
+            TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryChunkUpkeepTransaction(getID(), upkeepCost, numberClaimedChunk, false));
         } else {
             removeFromBalance(totalUpkeep);
-            TransactionManager.getInstance().register(new TerritoryChunkUpkeepTransaction(getID(), upkeepCost, numberClaimedChunk, true));
+            TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryChunkUpkeepTransaction(getID(), upkeepCost, numberClaimedChunk, true));
         }
     }
 
