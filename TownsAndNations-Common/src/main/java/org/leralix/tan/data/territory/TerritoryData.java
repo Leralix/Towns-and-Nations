@@ -832,7 +832,7 @@ public abstract class TerritoryData implements TanTerritory, Territory {
             for (UUID playerId : playerIdList) {
                 ITanPlayer tanPlayer = TownsAndNations.getPlugin().getPlayerDataStorage().get(playerId);
                 EconomyUtil.addFromBalance(tanPlayer, rankSalary);
-                TownsAndNations.getPlugin().getTransactionManager().register(new SalaryTransaction(getID(), playerId.toString(), costOfSalary));
+                TownsAndNations.getPlugin().getTransactionManager().register(new SalaryTransaction(getID(), playerId.toString(), rankSalary));
             }
         }
     }
