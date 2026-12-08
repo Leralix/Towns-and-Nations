@@ -1,4 +1,4 @@
-package org.leralix.tan.storage.impl;
+package org.leralix.tan.storage.stored.database;
 
 import org.jetbrains.annotations.NotNull;
 import org.leralix.lib.position.Vector3D;
@@ -9,7 +9,6 @@ import org.leralix.tan.data.building.fort.FortDbManager;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.storage.stored.FortStorage;
-import org.leralix.tan.storage.stored.database.DatabaseStorage;
 import org.leralix.tan.utils.constants.database.RedisConfig;
 
 import java.util.ArrayList;
