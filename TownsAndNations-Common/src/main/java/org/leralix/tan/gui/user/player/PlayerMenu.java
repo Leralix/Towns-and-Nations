@@ -1,8 +1,8 @@
 package org.leralix.tan.gui.user.player;
 
-import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
+import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.timezone.TimeZoneManager;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
@@ -76,9 +76,9 @@ public class PlayerMenu extends BasicGui {
                 .setName(Lang.GUI_TIMEZONE_BUTTON.translate(tanPlayer))
                 .setDescription(
                         Lang.GUI_TIMEZONE_BUTTON_SERVER_ZONE.get(
-                                timeZoneManager.getTimezoneEnum().getName(tanPlayer.getLang())),
+                                timeZoneManager.getTimezoneEnum().getName()),
                         Lang.GUI_TIMEZONE_BUTTON_PLAYER_ZONE.get(
-                                tanPlayer.getTimeZone().getName(tanPlayer.getLang()))
+                                tanPlayer.getTimeZone().getName())
                 )
                 .setAction(p -> new PlayerSelectTimezoneMenu(player))
                 .asGuiItem(player, langType);

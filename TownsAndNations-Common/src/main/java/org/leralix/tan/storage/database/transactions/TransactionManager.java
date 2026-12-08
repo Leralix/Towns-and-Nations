@@ -23,7 +23,68 @@ import java.util.logging.Logger;
  */
 public class TransactionManager {
 
-    static final String TABLE = "tan_transaction";
+    // Every SQL query is a constant: nothing is ever concatenated, values are bound with "?" parameters.
+
+    private static final String CREATE_TABLE_SQLITE = """
+            CREATE TABLE IF NOT EXISTS tan_transaction (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at BIGINT NOT NULL,
+                type VARCHAR(32) NOT NULL,
+                amount DOUBLE PRECISION NOT NULL,
+                fee DOUBLE PRECISION NOT NULL DEFAULT 0,
+                from_id VARCHAR(36) NULL,
+                to_id VARCHAR(36) NULL,
+                fee_to_id VARCHAR(36) NULL,
+                success SMALLINT NOT NULL DEFAULT 1,
+                details TEXT NULL
+            )""";
+
+    /** MySQL has no "CREATE INDEX IF NOT EXISTS": indexes are declared with the table. */
+    private static final String CREATE_TABLE_MYSQL = """
+            CREATE TABLE IF NOT EXISTS tan_transaction (
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                created_at BIGINT NOT NULL,
+                type VARCHAR(32) NOT NULL,
+                amount DOUBLE PRECISION NOT NULL,
+                fee DOUBLE PRECISION NOT NULL DEFAULT 0,
+                from_id VARCHAR(36) NULL,
+                to_id VARCHAR(36) NULL,
+                fee_to_id VARCHAR(36) NULL,
+                success SMALLINT NOT NULL DEFAULT 1,
+                details TEXT NULL,
+                INDEX idx_tan_transaction_from (from_id, created_at),
+                INDEX idx_tan_transaction_to (to_id, created_at),
+                INDEX idx_tan_transaction_fee_to (fee_to_id, created_at),
+                INDEX idx_tan_transaction_date (created_at)
+            )""";
+
+    /** SQLite indexes, created separately from the table. */
+    private static final List<String> CREATE_INDEXES = List.of(
+            "CREATE INDEX IF NOT EXISTS idx_tan_transaction_from ON tan_transaction (from_id, created_at)",
+            "CREATE INDEX IF NOT EXISTS idx_tan_transaction_to ON tan_transaction (to_id, created_at)",
+            "CREATE INDEX IF NOT EXISTS idx_tan_transaction_fee_to ON tan_transaction (fee_to_id, created_at)",
+            "CREATE INDEX IF NOT EXISTS idx_tan_transaction_date ON tan_transaction (created_at)"
+    );
+
+    private static final String INSERT = """
+            INSERT INTO tan_transaction (created_at, type, amount, fee, from_id, to_id, fee_to_id, success, details)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""";
+
+    private static final String SELECT_OF_ENTITY = """
+            SELECT id, created_at, type, amount, fee, from_id, to_id, fee_to_id, success, details
+            FROM tan_transaction
+            WHERE (from_id = ? OR to_id = ? OR fee_to_id = ?)
+            ORDER BY created_at DESC, id DESC
+            LIMIT ?""";
+
+    private static final String SELECT_OF_ENTITY_AND_TYPE = """
+            SELECT id, created_at, type, amount, fee, from_id, to_id, fee_to_id, success, details
+            FROM tan_transaction
+            WHERE (from_id = ? OR to_id = ? OR fee_to_id = ?) AND type = ?
+            ORDER BY created_at DESC, id DESC
+            LIMIT ?""";
+
+    private static final String DELETE_OLDER_THAN = "DELETE FROM tan_transaction WHERE created_at < ?";
 
     private static final Type DETAILS_TYPE = new TypeToken<Map<TransactionDetails, String>>() {}.getType();
 
@@ -61,49 +122,16 @@ public class TransactionManager {
 
     private void createSchema(Connection conn) throws SQLException {
         String dbName = conn.getMetaData().getDatabaseProductName().toLowerCase(Locale.ROOT);
-        boolean isMySql = dbName.contains("mysql") || dbName.contains("mariadb");
-
-        String idColumn;
-        if (dbName.contains("sqlite")) {
-            idColumn = "INTEGER PRIMARY KEY AUTOINCREMENT";
-        } else if (isMySql) {
-            idColumn = "BIGINT AUTO_INCREMENT PRIMARY KEY";
-        } else {
-            idColumn = "BIGSERIAL PRIMARY KEY";
-        }
-
-        String columns = """
-                id %s,
-                created_at BIGINT NOT NULL,
-                type VARCHAR(32) NOT NULL,
-                amount DOUBLE PRECISION NOT NULL,
-                fee DOUBLE PRECISION NOT NULL DEFAULT 0,
-                from_id VARCHAR(36) NULL,
-                to_id VARCHAR(36) NULL,
-                fee_to_id VARCHAR(36) NULL,
-                success SMALLINT NOT NULL DEFAULT 1,
-                details TEXT NULL""".formatted(idColumn);
-
-        String[][] indexes = {
-                {"idx_tan_transaction_from", "from_id, created_at"},
-                {"idx_tan_transaction_to", "to_id, created_at"},
-                {"idx_tan_transaction_fee_to", "fee_to_id, created_at"},
-                {"idx_tan_transaction_date", "created_at"}
-        };
 
         try (Statement statement = conn.createStatement()) {
-            if (isMySql) {
-                // MySQL has no "CREATE INDEX IF NOT EXISTS": declare indexes with the table.
-                StringBuilder sql = new StringBuilder("CREATE TABLE IF NOT EXISTS " + TABLE + " (" + columns);
-                for (String[] index : indexes) {
-                    sql.append(",\n INDEX ").append(index[0]).append(" (").append(index[1]).append(")");
-                }
-                statement.executeUpdate(sql.append(")").toString());
-            } else {
-                statement.executeUpdate("CREATE TABLE IF NOT EXISTS " + TABLE + " (" + columns + ")");
-                for (String[] index : indexes) {
-                    statement.executeUpdate("CREATE INDEX IF NOT EXISTS " + index[0] + " ON " + TABLE + " (" + index[1] + ")");
-                }
+            // Only SQLite and MySQL are supported (see SQLiteHandler and MySqlHandler)
+            if (dbName.contains("mysql")) {
+                statement.executeUpdate(CREATE_TABLE_MYSQL);
+                return;
+            }
+            statement.executeUpdate(CREATE_TABLE_SQLITE);
+            for (String createIndex : CREATE_INDEXES) {
+                statement.executeUpdate(createIndex);
             }
         }
     }
@@ -145,13 +173,9 @@ public class TransactionManager {
     }
 
     void insert(Connection conn, List<TransactionRecord> transactions) throws SQLException {
-        String sql = "INSERT INTO " + TABLE
-                + " (created_at, type, amount, fee, from_id, to_id, fee_to_id, success, details)"
-                + " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
         boolean previousAutoCommit = conn.getAutoCommit();
         conn.setAutoCommit(false);
-        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (PreparedStatement ps = conn.prepareStatement(INSERT)) {
             for (TransactionRecord transaction : transactions) {
                 ps.setLong(1, transaction.timestamp());
                 ps.setString(2, transaction.type().name());
@@ -186,16 +210,10 @@ public class TransactionManager {
         flushPending();
 
         boolean filterType = type != TransactionType.ALL;
-        String sql = "SELECT id, created_at, type, amount, fee, from_id, to_id, fee_to_id, success, details"
-                + " FROM " + TABLE
-                + " WHERE (from_id = ? OR to_id = ? OR fee_to_id = ?)"
-                + (filterType ? " AND type = ?" : "")
-                + " ORDER BY created_at DESC, id DESC"
-                + " LIMIT ?";
 
         List<TransactionRecord> result = new ArrayList<>();
         try (Connection conn = dataSource.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+             PreparedStatement ps = conn.prepareStatement(filterType ? SELECT_OF_ENTITY_AND_TYPE : SELECT_OF_ENTITY)) {
             int index = 1;
             ps.setString(index++, entityID);
             ps.setString(index++, entityID);
@@ -263,7 +281,7 @@ public class TransactionManager {
         long threshold = System.currentTimeMillis() - days * 24L * 60L * 60L * 1000L;
         Runnable task = () -> {
             try (Connection conn = dataSource.getConnection();
-                 PreparedStatement ps = conn.prepareStatement("DELETE FROM " + TABLE + " WHERE created_at < ?")) {
+                 PreparedStatement ps = conn.prepareStatement(DELETE_OLDER_THAN)) {
                 ps.setLong(1, threshold);
                 int deleted = ps.executeUpdate();
                 if (deleted > 0) {

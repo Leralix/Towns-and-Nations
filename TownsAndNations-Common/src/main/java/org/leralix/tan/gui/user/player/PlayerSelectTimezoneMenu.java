@@ -13,7 +13,7 @@ import java.util.List;
 public class PlayerSelectTimezoneMenu extends IteratorGUI {
 
 
-    public PlayerSelectTimezoneMenu(Player player){
+    public PlayerSelectTimezoneMenu(Player player) {
         super(player, Lang.HEADER_SELECT_TIMEZONE, 4);
         open();
     }
@@ -28,13 +28,12 @@ public class PlayerSelectTimezoneMenu extends IteratorGUI {
     private List<GuiItem> getTimezones() {
         List<GuiItem> timezones = new ArrayList<>();
 
-        for(TimeZoneEnum timeZoneEnum : TimeZoneEnum.values()){
+        for (TimeZoneEnum timeZoneEnum : TimeZoneEnum.values()) {
             timezones.add(
                     iconManager.get(IconKey.TIMEZONE_BUTTON)
-                            .setName(timeZoneEnum.getName(tanPlayer.getLang()))
+                            .setName(timeZoneEnum.getName().translate(tanPlayer))
                             .setClickToAcceptMessage(Lang.GUI_GENERIC_CLICK_TO_MODIFY)
-                            .setAction(
-                                    action -> {
+                            .setAction(action -> {
                                         tanPlayer.setTimeZone(timeZoneEnum);
                                         new PlayerMenu(player);
                                     }

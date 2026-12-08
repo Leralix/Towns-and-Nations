@@ -4,6 +4,7 @@ import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.territory.rank.RolePermission;
+import org.leralix.tan.lang.Lang;
 import org.leralix.tan.utils.gameplay.TerritoryUtil;
 import org.tan.api.interfaces.TanPlayer;
 
@@ -19,12 +20,18 @@ public class TerritoryOwned extends AbstractOwner {
     @Override
     public String getName() {
         Territory territoryData = TerritoryUtil.getTerritory(territoryID);
+        if(territoryData == null){
+            return Lang.TERRITORY_NOT_FOUND.getDefault();
+        }
         return territoryData.getName();
     }
 
     @Override
     public String getColoredName() {
         Territory territoryData = TerritoryUtil.getTerritory(territoryID);
+        if(territoryData == null){
+            return Lang.TERRITORY_NOT_FOUND.getDefault();
+        }
         return territoryData.getColoredName();
     }
 

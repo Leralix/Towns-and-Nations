@@ -90,6 +90,8 @@ public class LandmarkClaimedNewsletter extends Newsletter {
     public void broadcast(Player player, ITanPlayer tanPlayer) {
         Territory newOwner = TerritoryUtil.getTerritory(newOwnerID);
         Landmark landmark = TownsAndNations.getPlugin().getLandmarkStorage().get(landmarkID);
-        TanChatUtils.message(tanPlayer, Lang.LANDMARK_CLAIMED_NEWSLETTER.get(newOwner.getColoredName(), landmark.getName()));
+        if(newOwner != null){
+            TanChatUtils.message(tanPlayer, Lang.LANDMARK_CLAIMED_NEWSLETTER.get(newOwner.getColoredName(), landmark.getName()));
+        }
     }
 }

@@ -2,7 +2,6 @@ package org.leralix.tan.data.timezone;
 
 
 import org.leralix.tan.lang.Lang;
-import org.leralix.tan.lang.LangType;
 
 import java.time.ZoneOffset;
 
@@ -52,7 +51,7 @@ public enum TimeZoneEnum {
         throw new IllegalArgumentException("Invalid UTC offset: " + offset);
     }
 
-    public String getName(LangType langType){
-        return name.translate(langType);
+    public Lang getName(){
+        return name;
     }
 }
