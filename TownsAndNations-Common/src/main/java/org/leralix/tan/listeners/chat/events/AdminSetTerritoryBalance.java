@@ -1,5 +1,8 @@
 package org.leralix.tan.listeners.chat.events;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.TownsAndNations;
 import org.bukkit.entity.Player;
 import org.leralix.lib.data.SoundEnum;
 import org.leralix.lib.utils.SoundUtil;
@@ -30,7 +33,10 @@ public class AdminSetTerritoryBalance extends ChatListenerEvent {
             return false;
         }
 
-        territoryData.addToBalance(amount);
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.ADMIN_ADJUSTMENT, amount)
+                .to(treasury.account(territoryData))
+                .execute();
 
         SoundUtil.playSound(player, SoundEnum.MINOR_GOOD);
         openGui(onComplete, player);

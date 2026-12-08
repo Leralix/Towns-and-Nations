@@ -1,7 +1,6 @@
 package org.leralix.tan.gui.scope;
 
 import org.leralix.tan.lang.Lang;
-import org.leralix.tan.lang.LangType;
 
 public enum BrowseScope implements DisplayableEnum {
 
@@ -17,7 +16,7 @@ public enum BrowseScope implements DisplayableEnum {
     }
 
     @Override
-    public String getDisplayName(LangType langType) {
-        return name.translate(langType);
+    public Lang getDisplayName() {
+        return name;
     }
 }

@@ -1,5 +1,8 @@
 package org.leralix.tan.listeners.chat.events;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.TownsAndNations;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.leralix.lib.data.SoundEnum;
@@ -68,7 +71,10 @@ public class ChangeTerritoryName extends ChatListenerEvent {
                 newName
         ), SoundEnum.GOOD);
 
-        territoryToRename.removeFromBalance(cost);
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.CHANGE_TERRITORY_NAME, cost)
+                .from(treasury.account(territoryToRename))
+                .execute();
         FileUtil.addLineToHistory(Lang.HISTORY_TOWN_NAME_CHANGED.get(player.getName(), territoryToRename.getName(), newName));
         territoryToRename.setName(newName);
         openGui(guiCallback, player);

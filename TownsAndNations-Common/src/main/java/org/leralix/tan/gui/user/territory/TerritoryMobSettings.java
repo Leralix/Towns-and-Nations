@@ -1,5 +1,8 @@
 package org.leralix.tan.gui.user.territory;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -74,7 +77,10 @@ public class TerritoryMobSettings extends IteratorGUI {
                                 TanChatUtils.message(tanPlayer, Lang.TERRITORY_NOT_ENOUGH_MONEY.get(territoryData.getColoredName(), Double.toString(cost - territoryData.getBalance())));
                                 return;
                             }
-                            territoryData.removeFromBalance(cost);
+                            TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+                            treasury.transfer(TransactionType.MOB_SPAWN, cost)
+                                    .from(treasury.account(territoryData))
+                                    .execute();
                             SoundUtil.playSound(player, GOOD);
                             upgradeStatus.setUnlocked(true);
                         }

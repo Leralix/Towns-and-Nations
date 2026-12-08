@@ -1,5 +1,6 @@
 package org.leralix.tan.gui.user.territory.upgrade;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import dev.triumphteam.gui.components.util.GuiFiller;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.Material;
@@ -188,7 +189,7 @@ public class  UpgradeMenu extends BasicGui {
 
     private List<IndividualRequirement> getLevelUpRequirements(int currentLevel, int nextLevelPrice) {
         List<IndividualRequirement> requirements = new ArrayList<>();
-        requirements.add(new MoneyRequirement(territoryData, nextLevelPrice));
+        requirements.add(new MoneyRequirement(territoryData, nextLevelPrice, TransactionType.TERRITORY_LEVEL_UP));
         requirements.addAll(RequirementManager.getInstance().getLevelUpRequirements(territoryData, currentLevel, player));
         return requirements;
     }

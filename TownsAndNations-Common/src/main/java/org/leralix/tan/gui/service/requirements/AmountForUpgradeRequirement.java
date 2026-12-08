@@ -1,11 +1,13 @@
 package org.leralix.tan.gui.service.requirements;
 
+import org.leralix.tan.storage.database.transactions.TransactionDetails;
+import org.leralix.tan.storage.database.transactions.TransactionType;
+import org.leralix.tan.economy.TreasuryService;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.upgrade.Upgrade;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.Placeholder;
-import org.leralix.tan.storage.database.transactions.instance.UpgradeTransaction;
 import org.leralix.tan.utils.text.NumberUtil;
 
 import java.util.List;
@@ -47,7 +49,11 @@ public class AmountForUpgradeRequirement extends IndividualRequirementWithCost {
     @Override
     public void actionDone() {
         double cost = getCost();
-        TownsAndNations.getPlugin().getTransactionManager().register(new UpgradeTransaction(territoryData.getID(), upgrade.getID(), territoryData.getNewLevel().getLevel(upgrade), cost));
-        territoryData.removeFromBalance(cost);
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.UPGRADE, cost)
+                .from(treasury.account(territoryData))
+                .detail(TransactionDetails.UPGRADE_ID, upgrade.getID())
+                .detail(TransactionDetails.NEW_LEVEL, territoryData.getNewLevel().getLevel(upgrade))
+                .execute();
     }
 }

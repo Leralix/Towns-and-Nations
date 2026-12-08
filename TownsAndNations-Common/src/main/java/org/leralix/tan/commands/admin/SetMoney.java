@@ -1,5 +1,6 @@
 package org.leralix.tan.commands.admin;
 
+import org.leralix.tan.economy.TreasuryService;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.leralix.lib.commands.SubCommand;
@@ -17,8 +18,11 @@ public class SetMoney extends SubCommand {
 
     private final PlayerDataStorage playerDataStorage;
 
-    public SetMoney(PlayerDataStorage playerDataStorage) {
+    private final TreasuryService treasuryService;
+
+    public SetMoney(PlayerDataStorage playerDataStorage, TreasuryService treasuryService) {
         this.playerDataStorage = playerDataStorage;
+        this.treasuryService = treasuryService;
     }
 
     @Override
@@ -69,7 +73,9 @@ public class SetMoney extends SubCommand {
             return;
         }
 
+        double oldBalance = EconomyUtil.getBalance(target);
         EconomyUtil.setBalance(target, amount);
+        treasuryService.recordAdminAdjustment(treasuryService.account(target), amount - oldBalance);
 
         TanChatUtils.message(commandSender, Lang.SET_MONEY_COMMAND_SUCCESS.get(Double.toString(amount), target.getNameStored()));
         FileUtil.addLineToHistory(Lang.HISTORY_ADMIN_SET_MONEY.get(commandSender.getName(), Double.toString(amount), target.getNameStored()));

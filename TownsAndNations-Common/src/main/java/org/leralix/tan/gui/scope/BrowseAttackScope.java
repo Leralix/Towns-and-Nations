@@ -1,7 +1,6 @@
 package org.leralix.tan.gui.scope;
 
 import org.leralix.tan.lang.Lang;
-import org.leralix.tan.lang.LangType;
 import org.leralix.tan.war.PlannedAttack;
 
 public enum BrowseAttackScope implements DisplayableEnum {
@@ -23,7 +22,7 @@ public enum BrowseAttackScope implements DisplayableEnum {
     }
 
     @Override
-    public String getDisplayName(LangType langType) {
-        return name.translate(langType);
+    public Lang getDisplayName() {
+        return name;
     }
 }

@@ -1,5 +1,8 @@
 package org.leralix.tan.data.territory;
 
+import org.leralix.tan.economy.Transfer;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
@@ -27,7 +30,6 @@ import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
 import org.leralix.tan.storage.PermissionManager;
-import org.leralix.tan.storage.database.transactions.instance.PlayerTaxTransaction;
 import org.leralix.tan.utils.Range;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.economy.EconomyUtil;
@@ -292,22 +294,21 @@ public class TownData extends TerritoryData implements Town {
             double playerBalance = EconomyUtil.getBalance(offlinePlayer);
 
             //If player does not have enough money, take what they can give
+            TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+            Transfer payment = treasury.transfer(TransactionType.TAXES, Math.min(playerBalance, tax))
+                    .from(treasury.account(tanPlayer))
+                    .to(treasury.account(this));
             if (playerBalance < tax) {
-                EconomyUtil.removeFromBalance(offlinePlayer, playerBalance);
-                addToBalance(playerBalance);
-                TownsAndNations.getPlugin().getTransactionManager().register(new PlayerTaxTransaction(this, tanPlayer.getID().toString(), playerBalance, false));
-            } else {
-                EconomyUtil.removeFromBalance(offlinePlayer, tax);
-                addToBalance(tax);
-                TownsAndNations.getPlugin().getTransactionManager().register(new PlayerTaxTransaction(this, tanPlayer.getID().toString(), tax, true));
+                payment.failed();
             }
+            payment.execute();
         }
     }
 
     @Override
     public void abstractClaimChunk(Chunk chunk, boolean ignoreAdjacent) {
 
-        removeFromBalance(getClaimCost());
+        payClaimCost();
         TownsAndNations.getPlugin().getClaimStorage().unclaimChunk(TownsAndNations.getPlugin().getClaimStorage().get(chunk));
         ChunkData chunkClaimed = TownsAndNations.getPlugin().getClaimStorage().claimTownChunk(chunk, getID());
 

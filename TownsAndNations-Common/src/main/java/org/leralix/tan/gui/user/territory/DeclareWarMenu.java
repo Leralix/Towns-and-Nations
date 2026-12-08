@@ -1,5 +1,6 @@
 package org.leralix.tan.gui.user.territory;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.leralix.lib.data.SoundEnum;
@@ -83,7 +84,7 @@ public class DeclareWarMenu extends IteratorGUI {
 
                     List< IndividualRequirement> requirements = new ArrayList<>();
                     if(Constants.getWarDeclareCost() > 0){
-                        requirements.add(new MoneyRequirement(territoryData, Constants.getWarDeclareCost()));
+                        requirements.add(new MoneyRequirement(territoryData, Constants.getWarDeclareCost(), TransactionType.WAR_DECLARATION));
                     }
 
                     new ConfirmMenu(

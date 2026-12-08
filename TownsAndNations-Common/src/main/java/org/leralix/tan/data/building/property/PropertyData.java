@@ -30,6 +30,7 @@ import org.leralix.tan.data.territory.cosmetic.CustomIcon;
 import org.leralix.tan.data.territory.cosmetic.ICustomIcon;
 import org.leralix.tan.data.territory.permission.ChunkPermissionType;
 import org.leralix.tan.data.territory.permission.PermissionGiven;
+import org.leralix.tan.economy.TreasuryService;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconManager;
 import org.leralix.tan.gui.user.property.PlayerPropertyManager;
@@ -39,8 +40,8 @@ import org.leralix.tan.lang.LangType;
 import org.leralix.tan.lang.Placeholder;
 import org.leralix.tan.listeners.interact.events.property.CreatePropertyEvent;
 import org.leralix.tan.storage.PermissionManager;
-import org.leralix.tan.storage.database.transactions.instance.RentingPropertyTransaction;
-import org.leralix.tan.storage.database.transactions.instance.SellingPropertyTransaction;
+import org.leralix.tan.storage.database.transactions.TransactionDetails;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.economy.EconomyUtil;
 import org.leralix.tan.utils.gameplay.TANCustomNBT;
@@ -237,20 +238,14 @@ public class PropertyData extends Building implements TanProperty {
             return;
         }
 
-        EconomyUtil.removeFromBalance(renter, rent);
-        getOwner().addToBalance(baseRent);
-        territory.addToBalance(taxRent);
-
-        TownsAndNations.getPlugin().getTransactionManager().register(
-                new RentingPropertyTransaction(
-                        territory.getID(),
-                        getPropertyID(),
-                        owner.getID(),
-                        renter.getUniqueId().toString(),
-                        baseRent,
-                        territory.getTaxOnRentingProperty()
-                )
-        );
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.RENTING_PROPERTY, rent)
+                .from(treasury.account(renter))
+                .to(treasury.account(getOwner()))
+                .fee(treasury.account(territory), taxRent)
+                .detail(TransactionDetails.PROPERTY_ID, getPropertyID())
+                .detail(TransactionDetails.TAX, territory.getTaxOnRentingProperty())
+                .execute();
     }
 
     @Override
@@ -444,8 +439,6 @@ public class PropertyData extends Building implements TanProperty {
     }
 
     public void buyProperty(Player buyer, ITanPlayer buyerData) {
-        LangType langType = buyerData.getLang();
-
         double playerBalance = EconomyUtil.getBalance(buyer);
         double cost = getPriceWithTax();
         if (playerBalance < cost) {
@@ -470,20 +463,14 @@ public class PropertyData extends Building implements TanProperty {
         Town town = getTown();
         double townCut = getPriceWithTax() - getPrice();
 
-        EconomyUtil.removeFromBalance(buyer, getPriceWithTax());
-        getOwner().addToBalance(getPrice());
-        town.addToBalance(townCut);
-
-        TownsAndNations.getPlugin().getTransactionManager().register(
-                new SellingPropertyTransaction(
-                        getTown().getID(),
-                        getPropertyID(),
-                        getOwner().getID(),
-                        buyer.getUniqueId().toString(),
-                        getPriceWithTax(),
-                        getTown().getTaxOnBuyingProperty()
-                )
-        );
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.SELLING_PROPERTY, getPriceWithTax())
+                .from(treasury.account(buyer))
+                .to(treasury.account(getOwner()))
+                .fee(treasury.account(town), townCut)
+                .detail(TransactionDetails.PROPERTY_ID, getPropertyID())
+                .detail(TransactionDetails.TAX, town.getTaxOnBuyingProperty())
+                .execute();
 
         ITanPlayer newOwnerData = TownsAndNations.getPlugin().getPlayerDataStorage().get(buyer.getUniqueId().toString());
         newOwnerData.addProperty(this);

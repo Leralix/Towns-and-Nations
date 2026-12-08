@@ -1,5 +1,7 @@
 package org.leralix.tan.listeners.chat.events;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
+import org.leralix.tan.economy.TreasuryService;
 import org.bukkit.entity.Player;
 import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.player.ITanPlayer;
@@ -65,7 +67,10 @@ public class CreateNation extends ChatListenerEvent {
     }
 
     private void createNation(Player player, ITanPlayer playerData, String nationName, Region capital) {
-        capital.removeFromBalance(cost);
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.TERRITORY_CREATION, cost)
+                .from(treasury.account(capital))
+                .execute();
         Nation nation = TownsAndNations.getPlugin().getNationStorage().newNation(nationName, capital);
 
         TownsAndNations.getPlugin().getEventManager().callEvent(new NationCreatedInternalEvent(nation, playerData));

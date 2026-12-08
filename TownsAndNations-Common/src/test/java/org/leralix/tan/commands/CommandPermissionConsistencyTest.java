@@ -46,13 +46,14 @@ class CommandPermissionConsistencyTest extends BasicTest {
                 new PlayerAutoClaimStorage(),
                 new TownInviteDataStorage(),
                 new TeleportationRegister(townsAndNations, claimStorage),
-                townsAndNations.getTransactionManager())
+                townsAndNations.getTreasuryService())
         );
         assertPermissionsExist(permissionsSection, "tan.admin.commands", new AdminCommandManager(
                 playerDataStorage,
                 new SudoPlayerStorage(),
                 new ClaimBlacklistStorage(new YamlConfiguration()),
-                townsAndNations.getIconManager())
+                townsAndNations.getIconManager(),
+                townsAndNations.getTreasuryService())
         );
         assertPermissionsExist(permissionsSection, "tan.admin.commands", new DebugCommandManager(new SaveStats(townsAndNations), null));
         //assertPermissionsExist(permissionsSection, "tan.server.commands", new ServerCommandManager(playerDataStorage, townStorage, landmarkStorage)); // Server commands are not all register

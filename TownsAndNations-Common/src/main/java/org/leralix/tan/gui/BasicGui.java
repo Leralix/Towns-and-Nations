@@ -92,7 +92,7 @@ public abstract class BasicGui {
         List<FilledLang> description = new ArrayList<>();
 
         for (E enumConstant : currentValue.getDeclaringClass().getEnumConstants()) {
-            String name = enumConstant.getDisplayName(langType);
+            Lang name = enumConstant.getDisplayName();
             if (enumConstant == currentValue) {
                 description.add(Lang.BROWSE_ITERATOR_SELECTED_OPTION.get(name));
             } else {
@@ -101,7 +101,7 @@ public abstract class BasicGui {
         }
 
         return iconManager.get(IconKey.CHANGE_SCOPE_ICON)
-                .setName(Lang.BROWSE_SELECT.get(currentValue.getDisplayName(langType)).translate(langType))
+                .setName(Lang.BROWSE_SELECT.get(currentValue.getDisplayName()).translate(langType))
                 .setDescription(description)
                 .setClickToAcceptMessage(
                         Lang.GUI_GENERIC_RIGHT_CLICK_TO_BACK,

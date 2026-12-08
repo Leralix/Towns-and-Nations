@@ -1,5 +1,8 @@
 package org.leralix.tan.gui.service.requirements;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.Placeholder;
@@ -9,10 +12,15 @@ public class MoneyRequirement extends IndividualRequirementWithCost {
 
     private final Territory territoryData;
     private final double amount;
+    private final TransactionType transactionType;
 
-    public MoneyRequirement(Territory territoryData, double amount) {
+    /**
+     * @param transactionType Reason of the payment, shown in the transaction history
+     */
+    public MoneyRequirement(Territory territoryData, double amount, TransactionType transactionType) {
         this.territoryData = territoryData;
         this.amount = amount;
+        this.transactionType = transactionType;
     }
 
    @Override
@@ -40,6 +48,9 @@ public class MoneyRequirement extends IndividualRequirementWithCost {
     @Override
     public void actionDone() {
         double cost = getCost();
-        territoryData.removeFromBalance(cost);
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(transactionType, cost)
+                .from(treasury.account(territoryData))
+                .execute();
     }
 }

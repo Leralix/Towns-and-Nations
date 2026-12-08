@@ -1,6 +1,7 @@
 package org.leralix.tan;
 
 
+import org.leralix.tan.economy.TreasuryService;
 import org.leralix.tan.storage.database.transactions.TransactionManager;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -193,6 +194,8 @@ public class TownsAndNations extends JavaPlugin {
 
     private TransactionManager transactionManager;
 
+    private TreasuryService treasuryService;
+
     private CaptureManager captureManager;
 
     private WorldGuardManager worldGuardManager;
@@ -298,6 +301,7 @@ public class TownsAndNations extends JavaPlugin {
 
         townStorage.checkValidWorlds();
         transactionManager = new TransactionManager(databaseHandler.getDataSource(), getLogger());
+        treasuryService = new TreasuryService(transactionManager, playerDataStorage);
         newsletterStorage = new NewsletterStorage(databaseHandler.getDataSource(), playerDataStorage, timeZoneManager, iconManager);
         newsletterStorage.clearOldNewsletters();
         eventManager.registerEvents(new NewsletterEvents(newsletterStorage));
@@ -384,9 +388,9 @@ public class TownsAndNations extends JavaPlugin {
                 playerAutoClaimStorage,
                 townInviteDataStorage,
                 teleportationRegister,
-                transactionManager)
+                treasuryService)
         );
-        getCommand("tanadmin").setExecutor(new AdminCommandManager(playerDataStorage, sudoPlayerStorage, claimBlacklistStorage, iconManager));
+        getCommand("tanadmin").setExecutor(new AdminCommandManager(playerDataStorage, sudoPlayerStorage, claimBlacklistStorage, iconManager, treasuryService));
         getCommand("tandebug").setExecutor(new DebugCommandManager(saveStats, dailyTasks));
         getCommand("tanserver").setExecutor(new ServerCommandManager(playerDataStorage, townStorage, landmarkStorage));
 
@@ -453,6 +457,9 @@ public class TownsAndNations extends JavaPlugin {
         getLogger().info("[TaN] Savings Data");
 
         saveStats.saveAll();
+        if (transactionManager != null) {
+            transactionManager.close();
+        }
 
         try {
             Thread.sleep(50);
@@ -646,6 +653,10 @@ public class TownsAndNations extends JavaPlugin {
 
     public TruceStorage getTruceStorage() {
         return truceStorage;
+    }
+
+    public TreasuryService getTreasuryService() {
+        return treasuryService;
     }
 
     public TransactionManager getTransactionManager() {

@@ -2,26 +2,30 @@ package org.leralix.tan.gui.user.territory.history;
 
 import org.bukkit.entity.Player;
 import org.leralix.tan.data.territory.Territory;
-import org.leralix.tan.storage.database.transactions.AbstractTransaction;
+import org.leralix.tan.storage.database.transactions.GenericTransaction;
 import org.leralix.tan.storage.database.transactions.EntityScope;
 import org.leralix.tan.storage.database.transactions.TransactionType;
-import org.leralix.tan.storage.database.transactions.instance.PlayerTaxTransaction;
-import org.leralix.tan.storage.database.transactions.instance.SalaryTransaction;
-import org.leralix.tan.storage.database.transactions.instance.TerritoryTaxTransaction;
-import org.leralix.tan.storage.database.transactions.instance.daily.DailyPlayerTaxTransaction;
-import org.leralix.tan.storage.database.transactions.instance.daily.DailySalaryTransaction;
-import org.leralix.tan.storage.database.transactions.instance.daily.DailyTerritoryTaxTransaction;
 
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 public class TerritoryTransactionHistory extends AbstractTransactionHistory {
+
+    /** Daily transactions shown as one entry per day. */
+    private static final Set<TransactionType> GROUPED_BY_DAY = EnumSet.of(
+            TransactionType.TAXES,
+            TransactionType.TERRITORY_TAX,
+            TransactionType.SALARY
+    );
 
     private final Territory territoryData;
 
@@ -58,56 +62,27 @@ public class TerritoryTransactionHistory extends AbstractTransactionHistory {
     }
 
     @Override
-    protected List<AbstractTransaction> fetchTransactions() {
-        List<AbstractTransaction> transactions = super.fetchTransactions();
-        List<AbstractTransaction> result = new ArrayList<>();
-        List<PlayerTaxTransaction> taxTransactions = new ArrayList<>();
-        List<TerritoryTaxTransaction> territoryTaxTransactions = new ArrayList<>();
-        List<SalaryTransaction> salaryTransactions = new ArrayList<>();
+    protected List<GenericTransaction> fetchTransactions() {
+        List<GenericTransaction> result = new ArrayList<>();
+        Map<TransactionType, Map<LocalDate, List<GenericTransaction>>> dailyGroups = new EnumMap<>(TransactionType.class);
 
-        for (AbstractTransaction transaction : transactions) {
-            switch (transaction) {
-                case PlayerTaxTransaction playerTaxTransaction -> taxTransactions.add(playerTaxTransaction);
-                case TerritoryTaxTransaction territoryTaxTransaction -> territoryTaxTransactions.add(territoryTaxTransaction);
-                case SalaryTransaction salaryTransaction -> salaryTransactions.add(salaryTransaction);
-                default -> result.add(transaction);
+        for (GenericTransaction transaction : super.fetchTransactions()) {
+            if (GROUPED_BY_DAY.contains(transaction.getType())) {
+                dailyGroups.computeIfAbsent(transaction.getType(), type -> new LinkedHashMap<>())
+                        .computeIfAbsent(new Date(transaction.getDate()).toLocalDate(), day -> new ArrayList<>())
+                        .add(transaction);
+            } else {
+                result.add(transaction);
             }
         }
 
-        if (!taxTransactions.isEmpty()) {
-            Map<LocalDate, List<PlayerTaxTransaction>> groupedTaxes = taxTransactions.stream()
-                    .collect(Collectors.groupingBy(t ->
-                            new Date(t.getDate()).toLocalDate()
-                    ));
-
-            for (List<PlayerTaxTransaction> dailyTaxes : groupedTaxes.values()) {
-                result.add(new DailyPlayerTaxTransaction(dailyTaxes));
+        for (Map<LocalDate, List<GenericTransaction>> groupsOfType : dailyGroups.values()) {
+            for (List<GenericTransaction> dailyTransactions : groupsOfType.values()) {
+                result.add(GenericTransaction.dailyGroup(getID(), dailyTransactions));
             }
         }
 
-        if (!territoryTaxTransactions.isEmpty()) {
-            Map<LocalDate, List<TerritoryTaxTransaction>> groupedTerritoryTaxes = territoryTaxTransactions.stream()
-                    .collect(Collectors.groupingBy(t ->
-                            new Date(t.getDate()).toLocalDate()
-                    ));
-
-            for (List<TerritoryTaxTransaction> dailyTaxes : groupedTerritoryTaxes.values()) {
-                result.add(new DailyTerritoryTaxTransaction(dailyTaxes));
-            }
-        }
-
-        if (!salaryTransactions.isEmpty()) {
-            Map<LocalDate, List<SalaryTransaction>> groupedSalaries = salaryTransactions.stream()
-                    .collect(Collectors.groupingBy(t ->
-                            new Date(t.getDate()).toLocalDate()
-                    ));
-
-            for (List<SalaryTransaction> dailySalaries : groupedSalaries.values()) {
-                result.add(new DailySalaryTransaction(dailySalaries));
-            }
-        }
-
-        result.sort(Comparator.comparing(AbstractTransaction::getDate).reversed());
+        result.sort(Comparator.comparing(GenericTransaction::getDate).reversed());
         return result;
     }
 }

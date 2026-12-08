@@ -1,6 +1,10 @@
 package org.leralix.tan.data.territory;
 
 
+import org.leralix.tan.economy.Transfer;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.storage.database.transactions.TransactionDetails;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -51,9 +55,6 @@ import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
-import org.leralix.tan.storage.database.transactions.instance.DonationTransaction;
-import org.leralix.tan.storage.database.transactions.instance.SalaryTransaction;
-import org.leralix.tan.storage.database.transactions.instance.TerritoryChunkUpkeepTransaction;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.constants.enums.ChunkCapExtendedStrategy;
 import org.leralix.tan.utils.economy.EconomyUtil;
@@ -630,10 +631,11 @@ public abstract class TerritoryData implements TanTerritory, Territory {
         }
 
 
-        EconomyUtil.removeFromBalance(player, amount);
-        addToBalance(amount);
-
-        TownsAndNations.getPlugin().getTransactionManager().register(new DonationTransaction(this, player, amount));
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.DONATION, amount)
+                .from(treasury.account(player))
+                .to(treasury.account(this))
+                .execute();
         TanChatUtils.message(player, Lang.PLAYER_SEND_MONEY_SUCCESS.get(Double.toString(amount), this.getColoredName()).translate(langType), SoundEnum.MINOR_GOOD);
     }
 
@@ -805,17 +807,28 @@ public abstract class TerritoryData implements TanTerritory, Territory {
         payChunkUpkeep();
     }
 
+    /**
+     * Pay the cost of claiming one chunk.
+     */
+    protected void payClaimCost() {
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        treasury.transfer(TransactionType.CLAIM_CHUNK, getClaimCost())
+                .from(treasury.account(this))
+                .execute();
+    }
+
     private void payTribute() {
         for (Tribute tribute : TownsAndNations.getPlugin().getTributeStorage().getTributeOfTributary(this)) {
             int amountToPay = tribute.getRemaningDailyAmount();
             int toPay = Math.min((int) getBalance(), amountToPay);
 
-            removeFromBalance(toPay);
             tribute.pay(toPay);
             Territory masterTerriory = TerritoryUtil.getTerritory(tribute.getMasterID());
-            if(masterTerriory != null){
-                masterTerriory.addToBalance(toPay);
-            }
+            TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+            treasury.transfer(TransactionType.TRIBUTE, toPay)
+                    .from(treasury.account(this))
+                    .to(masterTerriory == null ? null : treasury.account(masterTerriory))
+                    .execute();
         }
     }
 
@@ -828,11 +841,13 @@ public abstract class TerritoryData implements TanTerritory, Territory {
             if (rankSalary == 0 || costOfSalary > getBalance()) {
                 continue;
             }
-            removeFromBalance(costOfSalary);
+            TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
             for (UUID playerId : playerIdList) {
                 ITanPlayer tanPlayer = TownsAndNations.getPlugin().getPlayerDataStorage().get(playerId);
-                EconomyUtil.addFromBalance(tanPlayer, rankSalary);
-                TownsAndNations.getPlugin().getTransactionManager().register(new SalaryTransaction(getID(), playerId.toString(), rankSalary));
+                treasury.transfer(TransactionType.SALARY, rankSalary)
+                        .from(treasury.account(this))
+                        .to(treasury.account(tanPlayer))
+                        .execute();
             }
         }
     }
@@ -847,12 +862,17 @@ public abstract class TerritoryData implements TanTerritory, Territory {
             totalUpkeep *= getChunkLimit().getOverextensionRatio(numberClaimedChunk);
         }
 
+        TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+        Transfer upkeep = treasury.transfer(TransactionType.TERRITORY_CHUNK_UPKEEP, totalUpkeep)
+                .from(treasury.account(this))
+                .detail(TransactionDetails.COST_PER_CHUNK, upkeepCost)
+                .detail(TransactionDetails.NUMBER_OF_CHUNKS, numberClaimedChunk);
+
         if (totalUpkeep > getBalance()) {
             deletePortionOfChunk(Constants.getMinimumNumberOfChunksUnclaimed(), Constants.getPercentageOfChunksUnclaimed());
-            TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryChunkUpkeepTransaction(getID(), upkeepCost, numberClaimedChunk, false));
+            upkeep.failed().recordOnly();
         } else {
-            removeFromBalance(totalUpkeep);
-            TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryChunkUpkeepTransaction(getID(), upkeepCost, numberClaimedChunk, true));
+            upkeep.execute();
         }
     }
 

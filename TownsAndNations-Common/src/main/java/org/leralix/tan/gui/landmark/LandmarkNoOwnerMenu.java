@@ -1,5 +1,7 @@
 package org.leralix.tan.gui.landmark;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
+import org.leralix.tan.economy.TreasuryService;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -107,7 +109,10 @@ public class LandmarkNoOwnerMenu extends BasicGui {
                             player,
                             Lang.GUI_GENERIC_NEW_BALANCE_MENU.get(Double.toString(actualBalance), Double.toString(newBalance)),
                             () -> {
-                                playerTown.removeFromBalance(cost);
+                                TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+                                treasury.transfer(TransactionType.LANDMARK_PURCHASE, cost)
+                                        .from(treasury.account(playerTown))
+                                        .execute();
                                 landmark.setOwner(playerTown);
                                 playerTown.broadcastMessageWithSound(Lang.GUI_LANDMARK_CLAIMED.get(), GOOD);
                                 PlayerGUI.dispatchLandmarkGui(player, tanPlayer, landmark);

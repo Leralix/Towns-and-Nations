@@ -2,7 +2,6 @@ package org.leralix.tan.events.newsletter;
 
 import org.leralix.tan.gui.scope.DisplayableEnum;
 import org.leralix.tan.lang.Lang;
-import org.leralix.tan.lang.LangType;
 
 public enum NewsletterScope implements DisplayableEnum {
     SHOW_ALL(Lang.NEWSLETTER_SHOW_ALL),
@@ -20,8 +19,8 @@ public enum NewsletterScope implements DisplayableEnum {
         SHOW_ONLY_UNREAD.nextScope = SHOW_ALL;
     }
 
-    public String getDisplayName(LangType langType) {
-        return name.translate(langType);
+    public Lang getDisplayName() {
+        return name;
     }
 
     public NewsletterScope getNextScope() {

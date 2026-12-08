@@ -1,5 +1,8 @@
 package org.leralix.tan.data.territory;
 
+import org.leralix.tan.economy.Transfer;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.bukkit.ChatColor;
 import org.bukkit.Chunk;
 import org.bukkit.entity.Player;
@@ -17,7 +20,6 @@ import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.LangType;
-import org.leralix.tan.storage.database.transactions.instance.TerritoryTaxTransaction;
 import org.leralix.tan.utils.gameplay.TerritoryUtil;
 import org.leralix.tan.utils.text.StringUtil;
 
@@ -115,7 +117,7 @@ public class RegionData extends TerritoryData implements Region {
     @Override
     public void abstractClaimChunk(Chunk chunk, boolean ignoreAdjacent) {
 
-        removeFromBalance(getClaimCost());
+        payClaimCost();
         TownsAndNations.getPlugin().getClaimStorage().unclaimChunk(TownsAndNations.getPlugin().getClaimStorage().get(chunk));
         TownsAndNations.getPlugin().getClaimStorage().claimRegionChunk(chunk, getID());
     }
@@ -160,17 +162,15 @@ public class RegionData extends TerritoryData implements Region {
             double tax = getTax();
             double currentBalance = town.getBalance();
 
-            //If town does not have enough money, take what they can give
+            //If the vassal does not have enough money, take what it can give
+            TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
+            Transfer payment = treasury.transfer(TransactionType.TERRITORY_TAX, Math.min(currentBalance, tax))
+                    .from(treasury.account(town))
+                    .to(treasury.account(this));
             if (currentBalance < tax) {
-                addToBalance(currentBalance);
-                town.removeFromBalance(currentBalance);
-                TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryTaxTransaction(town.getID(), this.getID(), currentBalance, false));
+                payment.failed();
             }
-            else {
-                town.removeFromBalance(tax);
-                addToBalance(tax);
-                TownsAndNations.getPlugin().getTransactionManager().register(new TerritoryTaxTransaction(town.getID(), this.getID(), tax, true));
-            }
+            payment.execute();
         }
     }
 

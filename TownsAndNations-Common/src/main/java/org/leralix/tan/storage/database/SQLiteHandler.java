@@ -34,6 +34,8 @@ public class SQLiteHandler extends DatabaseHandler {
 
         SQLiteDataSource sqLiteDataSource = new SQLiteDataSource();
         sqLiteDataSource.setUrl("jdbc:sqlite:" + databasePath);
+        // Transactions are written from another thread: wait for the lock instead of failing at once
+        sqLiteDataSource.setBusyTimeout(5000);
         this.dataSource = sqLiteDataSource;
     }
 }

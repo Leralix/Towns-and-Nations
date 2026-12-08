@@ -1,5 +1,6 @@
 package org.leralix.tan.gui.user.territory;
 
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
@@ -89,7 +90,7 @@ public class BuildingMenu extends IteratorGUI {
         }
         List<IndividualRequirement> requirements = new ArrayList<>();
         requirements.add(new RankPermissionRequirement(territoryData, tanPlayer, RolePermission.MANAGE_WARS));
-        requirements.add(new MoneyRequirement(territoryData, Constants.getFortCost()));
+        requirements.add(new MoneyRequirement(territoryData, Constants.getFortCost(), TransactionType.FORT_BUILDING));
 
 
         return iconManager.get(IconKey.FORT_BUILDING_ICON)

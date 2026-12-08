@@ -6,8 +6,8 @@ import org.bukkit.entity.Player;
 import org.leralix.lib.commands.PlayerSubCommand;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.lang.Lang;
-import org.leralix.tan.storage.database.transactions.TransactionManager;
-import org.leralix.tan.storage.database.transactions.instance.PaymentTransaction;
+import org.leralix.tan.economy.TreasuryService;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.leralix.tan.storage.stored.PlayerDataStorage;
 import org.leralix.tan.utils.economy.EconomyUtil;
 import org.leralix.tan.utils.text.TanChatUtils;
@@ -21,10 +21,10 @@ public class PayCommand extends PlayerSubCommand {
 
     private final PlayerDataStorage playerDataStorage;
 
-    private final TransactionManager transactionManager;
+    private final TreasuryService treasuryService;
 
-    public PayCommand(double maxPayDistance, PlayerDataStorage playerDataStorage, TransactionManager transactionManager) {
-        this.transactionManager = transactionManager;
+    public PayCommand(double maxPayDistance, PlayerDataStorage playerDataStorage, TreasuryService treasuryService) {
+        this.treasuryService = treasuryService;
         this.maxPayDistance = maxPayDistance;
         this.playerDataStorage = playerDataStorage;
     }
@@ -103,16 +103,10 @@ public class PayCommand extends PlayerSubCommand {
             );
             return;
         }
-        EconomyUtil.removeFromBalance(player, amount);
-        EconomyUtil.addFromBalance(receiver, amount);
-
-        transactionManager.register(
-                new PaymentTransaction(
-                        player.getUniqueId().toString(),
-                        receiver.getUniqueId().toString(),
-                        amount
-                )
-        );
+        treasuryService.transfer(TransactionType.PAYMENT, amount)
+                .from(treasuryService.account(player))
+                .to(treasuryService.account(receiver))
+                .execute();
         TanChatUtils.message(tanPlayer, Lang.PAY_CONFIRMED_SENDER.get(Integer.toString(amount), receiver.getName()));
         ITanPlayer receiverData = playerDataStorage.get(receiver);
         TanChatUtils.message(receiverData, Lang.PAY_CONFIRMED_RECEIVER.get(Integer.toString(amount), player.getName()));

@@ -1,6 +1,6 @@
 package org.leralix.tan.commands.player;
 
-import org.leralix.tan.storage.database.transactions.TransactionManager;
+import org.leralix.tan.economy.TreasuryService;
 import org.leralix.tan.war.cosmetic.BoundaryRegister;
 import org.leralix.tan.storage.PlayerAutoClaimStorage;
 import org.leralix.tan.storage.invitation.TownInviteDataStorage;
@@ -35,7 +35,7 @@ public class PlayerCommandManager extends CommandManager {
             PlayerAutoClaimStorage playerAutoClaimStorage,
             TownInviteDataStorage townInviteDataStorage,
             TeleportationRegister teleportationRegister,
-            TransactionManager transactionManager
+            TreasuryService treasuryService
     ){
         super("tan.base.commands");
         addSubCommand(new InvitePlayerCommand(playerDataStorage, townStorage, townInviteDataStorage));
@@ -45,7 +45,7 @@ public class PlayerCommandManager extends CommandManager {
         addSubCommand(new UnclaimCommand(playerDataStorage));
         addSubCommand(new MapCommand(playerDataStorage));
         addSubCommand(new SeeBalanceCommand(playerDataStorage));
-        addSubCommand(new PayCommand(Constants.getMaxPayRange(), playerDataStorage, transactionManager));
+        addSubCommand(new PayCommand(Constants.getMaxPayRange(), playerDataStorage, treasuryService));
         addSubCommand(new OpenGuiCommand(playerDataStorage));
         addSubCommand(new OpenNewsletterCommand(playerDataStorage));
         addSubCommand(new ChannelChatScopeCommand(playerDataStorage, localChatStorage));
