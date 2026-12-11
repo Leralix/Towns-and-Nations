@@ -1068,6 +1068,8 @@ language:
   GUI_CONFIRM_CHANGE_TOWN_LEADER: "§3{0}§f will be the new leader of the town"
   GUI_CONFIRM_CHANGE_NATION_LEADER: "§3{0}§f will be the new leader of the nation"
   CONFIRM_PLAYER_KICKED: "§3{0}§f will be kicked from the town"
+  CONFIRM_LEAVE_TOWN: "§fYou will leave the town §3{0}"
+  TOWN_LEAVE_SUCCESS: "§aYou have left the town §3{0}"
   REGION_BROADCAST_REGION_LEFT_NATION: "§b{0}§f has left the nation §6{1}"
   NATION_BROADCAST_REGION_LEFT_NATION: "§b{0}§f has left the nation"
   GUI_CONFIRM_DELETE_REGION: "§fThe region §b{0}§f will be deleted"

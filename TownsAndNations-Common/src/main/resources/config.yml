@@ -32,6 +32,11 @@ EnablePlayerColorCode: false
 # Enable town tag
 # Players in a town will be shown with a prefix of their town name or tag
 enableTownTag: true
+
+# Show a "Leave the town" button in the town menu, so members can leave on their own.
+# The leader cannot leave (they must transfer the ownership or delete the town).
+# Disabled by default: members are then only removed by being kicked.
+enableLeaveTownButton: false
 #If tag enabled:
 tagMinSize: 3
 tagMaxSize: 4

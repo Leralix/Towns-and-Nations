@@ -892,6 +892,8 @@ language:
   TOWN_BROADCAST_TOWN_LEFT_REGION: "§9{0}§f deixou a região §b{1}"
   GUI_CONFIRM_CHANGE_TOWN_LEADER: "§3{0}§f será o novo líder da cidade"
   CONFIRM_PLAYER_KICKED: "§3{0}§f será expulso da cidade"
+  CONFIRM_LEAVE_TOWN: "§fVocê vai sair da cidade §3{0}"
+  TOWN_LEAVE_SUCCESS: "§aVocê saiu da cidade §3{0}"
   GUI_CONFIRM_DELETE_REGION: "§fA região §b{0}§f será deletada"
   GUI_CONFIRM_CHANGE_LEADER: "§3{0}§f será o novo líder da região"
   CONQUER_WAR_GOAL: "§aConquistar território"
