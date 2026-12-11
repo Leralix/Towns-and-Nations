@@ -44,6 +44,7 @@ public class Constants {
      * This option cannot be enabled with allowColorCodes.
      */
     private static boolean allowTownTag;
+    private static boolean enableLeaveTownButton;
     private static Range prefixSize;
     private static String townTagFormat;
     private static boolean allowColorCode;
@@ -189,6 +190,7 @@ public class Constants {
         maxPayRange = config.getDouble("maxPayDistance", 15);
         //Cosmetic
         allowTownTag = config.getBoolean("enableTownTag", false);
+        enableLeaveTownButton = config.getBoolean("enableLeaveTownButton", false);
         prefixSize = new Range(
                 config.getInt("tagMinSize", 3),
                 config.getInt("tagMaxSize", 4)
@@ -682,6 +684,10 @@ public class Constants {
 
     public static boolean enableTownTag() {
         return allowTownTag;
+    }
+
+    public static boolean enableLeaveTownButton() {
+        return enableLeaveTownButton;
     }
 
     public static boolean enableColorUsernames() {
