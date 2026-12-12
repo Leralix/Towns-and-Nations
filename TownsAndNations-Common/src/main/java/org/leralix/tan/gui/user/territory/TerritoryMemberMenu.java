@@ -57,6 +57,7 @@ public class TerritoryMemberMenu extends IteratorGUI {
         gui.setItem(6, 4, getManageRankButton());
         if (territoryData instanceof Town townData) {
             gui.setItem(6, 5, getManageApplicationsButton(townData));
+            gui.setItem(6, 6, getInvitePlayerButton(townData));
         }
         gui.open(player);
     }
@@ -131,6 +132,15 @@ public class TerritoryMemberMenu extends IteratorGUI {
                 .setName(Lang.GUI_TOWN_MEMBERS_MANAGE_ROLES.translate(langType))
                 .setRequirements(new RankPermissionRequirement(territoryData, tanPlayer, RolePermission.MANAGE_RANKS))
                 .setAction(p -> new TerritoryRanksMenu(player, territoryData).open())
+                .asGuiItem(player, langType);
+    }
+
+    private GuiItem getInvitePlayerButton(Town townData) {
+        return iconManager.get(IconKey.GUI_INVITE_PLAYER_ICON)
+                .setName(Lang.GUI_INVITE_PLAYER_BUTTON.translate(langType))
+                .setDescription(Lang.GUI_INVITE_PLAYER_BUTTON_DESC.get())
+                .setRequirements(new RankPermissionRequirement(territoryData, tanPlayer, RolePermission.INVITE_PLAYER))
+                .setAction(p -> new InvitePlayerMenu(player, townData, this))
                 .asGuiItem(player, langType);
     }
 
