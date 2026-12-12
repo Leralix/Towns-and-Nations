@@ -345,6 +345,24 @@ public class ChunkListener implements Listener {
             }
     }
 
+    /**
+     * Pulling a player with a fishing rod hurts and moves them, but it is not an EntityDamageByEntityEvent.
+     * It follows the same PvP rules as a direct hit.
+     */
+    @EventHandler
+    public void onPlayerFish(PlayerFishEvent event) {
+
+        if (Constants.noCheckIfEventCancelled() && event.isCancelled()) {
+            return;
+        }
+        if (event.getState() != PlayerFishEvent.State.CAUGHT_ENTITY) {
+            return;
+        }
+        if (event.getCaught() instanceof Player caught && !canPvpHappen(event.getPlayer(), caught)) {
+            event.setCancelled(true);
+        }
+    }
+
     private static boolean isPassiveMob(Entity entity) {
         return entity instanceof Allay ||
                 entity instanceof Axolotl ||
