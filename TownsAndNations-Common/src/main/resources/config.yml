@@ -323,6 +323,9 @@ EnableWar: true
 
 #WarDeclareCost
 warDeclareCost: 1000
+#If true, a town must buy an upgrade with the UNLOCK_WAR_DECLARATION benefit (see upgrades.yml) before declaring wars.
+#Disabled by default: every town can declare wars. Regions and nations are not affected.
+warRequiresUpgrade: false
 
 # Simple war mode
 # If enabled, a war will not require attacks to capture chunks.

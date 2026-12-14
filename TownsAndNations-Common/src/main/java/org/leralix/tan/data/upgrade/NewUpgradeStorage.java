@@ -12,6 +12,7 @@ import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.upgrade.rewards.IndividualStat;
 import org.leralix.tan.data.upgrade.rewards.StatsType;
 import org.leralix.tan.data.upgrade.rewards.bool.EnableMobBan;
+import org.leralix.tan.data.upgrade.rewards.bool.EnableWarDeclaration;
 import org.leralix.tan.data.upgrade.rewards.bool.EnableTownSpawn;
 import org.leralix.tan.data.upgrade.rewards.list.BiomeStat;
 import org.leralix.tan.data.upgrade.rewards.list.PermissionList;
@@ -152,6 +153,7 @@ public class NewUpgradeStorage {
                     case "LANDMARKS_CAP" -> rewards.add(new LandmarkCap((int) value, isUnlimited));
                     case "UNLOCK_TOWN_SPAWN" -> rewards.add(new EnableTownSpawn(true));
                     case "UNLOCK_MOB_BAN" -> rewards.add(new EnableMobBan(true));
+                    case "UNLOCK_WAR_DECLARATION" -> rewards.add(new EnableWarDeclaration(true));
                     case "LANDMARK_BONUS" -> rewards.add(new LandmarkBonus(
                             benefitsSection.getDouble(benefitKey) / 100
                     ));
