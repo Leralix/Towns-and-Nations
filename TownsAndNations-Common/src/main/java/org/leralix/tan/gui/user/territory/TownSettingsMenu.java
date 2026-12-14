@@ -30,9 +30,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.leralix.lib.data.SoundEnum.GOOD;
-import static org.leralix.lib.data.SoundEnum.NOT_ALLOWED;
-
 public class TownSettingsMenu extends SettingsMenus {
 
     private final Town townData;
@@ -65,7 +62,8 @@ public class TownSettingsMenu extends SettingsMenus {
         gui.setItem(3, 8, setBannerButton());
 
 
-        gui.setItem(2, 7, getChangeOwnershipButton());
+        gui.setItem(2, 6, getChangeOwnershipButton());
+        gui.setItem(2, 7, getQuitButton());
         gui.setItem(2, 8, getDeleteButton());
 
         gui.setItem(4, 1, createBackArrow(player, p -> returnGui.open(), langType));
@@ -146,7 +144,7 @@ public class TownSettingsMenu extends SettingsMenus {
                     }
 
                     if (!player.hasPermission("tan.base.town.disband")) {
-                        TanChatUtils.message(player, Lang.PLAYER_NO_PERMISSION.translate(tanPlayer), NOT_ALLOWED);
+                        TanChatUtils.message(player, Lang.PLAYER_NO_PERMISSION.translate(tanPlayer), SoundEnum.NOT_ALLOWED);
                         return;
                     }
 
@@ -158,12 +156,54 @@ public class TownSettingsMenu extends SettingsMenus {
                                 TownsAndNations.getPlugin().getEventManager().callEvent(new TownDeletedInternalEvent(townData, tanPlayer));
                                 townData.delete();
                                 player.closeInventory();
-                                SoundUtil.playSound(player, GOOD);
+                                SoundUtil.playSound(player, SoundEnum.GOOD);
                             },
                             this::open
                     );
                 })
                 .asGuiItem(player, langType);
+    }
+
+    private GuiItem getQuitButton() {
+        return iconManager.get(IconKey.TOWN_QUIT_TOWN_ICON)
+                .setName(Lang.GUI_TOWN_SETTINGS_LEAVE_TOWN.translate(tanPlayer))
+                .setDescription(
+                        Lang.GUI_TOWN_SETTINGS_LEAVE_TOWN_DESC1.get(townData.getName()),
+                        Lang.GUI_TOWN_SETTINGS_LEAVE_TOWN_DESC2.get()
+                )
+                .setAction(event -> {
+                    event.setCancelled(true);
+
+                    if (!player.hasPermission("tan.base.town.quit")) {
+                        TanChatUtils.message(player, Lang.PLAYER_NO_PERMISSION, SoundEnum.NOT_ALLOWED);
+                        return;
+                    }
+
+                    if (townData.isLeader(tanPlayer)) {
+                        TanChatUtils.message(player, Lang.CHAT_CANT_LEAVE_TOWN_IF_LEADER, SoundEnum.NOT_ALLOWED);
+                        return;
+                    }
+
+                    var optOverlord = territoryData.getOverlordInternal();
+                    if (optOverlord.isPresent() && optOverlord.get().isLeader(tanPlayer)) {
+                        TanChatUtils.message(player, Lang.CHAT_CANT_LEAVE_TOWN_IF_REGION_LEADER, SoundEnum.NOT_ALLOWED);
+                    }
+
+
+                    new ConfirmMenu(
+                            player,
+                            Lang.GUI_CONFIRM_PLAYER_LEAVE_TOWN.get(tanPlayer.getNameStored()),
+                            () -> {
+                                player.closeInventory();
+                                townData.removePlayer(tanPlayer);
+                                TanChatUtils.message(tanPlayer, Lang.CHAT_PLAYER_LEFT_THE_TOWN);
+                                townData.broadcastMessageWithSound(Lang.TOWN_BROADCAST_PLAYER_LEAVE_THE_TOWN.get(tanPlayer.getNameStored()), SoundEnum.BAD);
+                            },
+                            this::open
+                    );
+                })
+                .asGuiItem(player, langType);
+
     }
 
     private @NotNull GuiItem getChangeApplicationRulesButton() {
