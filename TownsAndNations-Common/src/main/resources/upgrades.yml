@@ -42,6 +42,18 @@
 # - LANDMARKS_CAP: maximum number of owned landmarks per town [-1,0,1,2... or infinity]
 # - UNLOCK_TOWN_SPAWN: unlock /tan spawn [level 0 -> locked, level 1 -> unlock]
 # - UNLOCK_MOB_BAN: unlock the mob ban tab [level 0 -> locked, level 1 -> unlock]
+# - UNLOCK_WAR_DECLARATION: unlock declaring wars, only used if warRequiresUpgrade is true in config.yml
+#                           [level 0 -> locked, level 1 -> unlock]. Example:
+#   WAR_PREPARATION:
+#     col: 5
+#     row: 0
+#     itemCode: 'IRON_SWORD'
+#     maxLevel: 1
+#     cost: [ '30000' ]
+#     prerequisites:
+#       TOWN_LEVEL: 3
+#     benefits:
+#       UNLOCK_WAR_DECLARATION: +1
 # - LANDMARK_BONUS: percentage of bonus on landmarks (ex 50 = 50%) [10 = 10%]
 # - AUTHORIZED_BIOMES: allowed biomes for claiming [level 0 -> locked, level 1 -> unlock]
 #                      You can either use standard biome names (OCEAN, DEEP_OCEAN, WARM_OCEAN, LUKEWARM_OCEAN...)
