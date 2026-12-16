@@ -80,6 +80,16 @@ public class InvitePlayerCommand extends PlayerSubCommand {
     }
 
     private void invite(Player player, String playerToInvite) {
+        Player invite = Bukkit.getPlayer(playerToInvite);
+        if (invite == null) {
+            TanChatUtils.message(player, Lang.PLAYER_NOT_FOUND.translate(playerDataStorage.get(player).getLang()));
+            return;
+        }
+        invite(player, invite);
+    }
+
+    /** Convida um jogador online para a cidade de quem convida. Também usado pelo menu de membros. */
+    public void invite(Player player, Player invite) {
         ITanPlayer tanPlayer = playerDataStorage.get(player);
         Town townData = townStorage.get(tanPlayer);
         LangType langType = tanPlayer.getLang();
@@ -92,13 +102,6 @@ public class InvitePlayerCommand extends PlayerSubCommand {
             TanChatUtils.message(player, Lang.PLAYER_NO_PERMISSION.translate(langType));
             return;
         }
-
-        Player invite = Bukkit.getPlayer(playerToInvite);
-        if (invite == null) {
-            TanChatUtils.message(player, Lang.PLAYER_NOT_FOUND.translate(langType));
-            return;
-        }
-
 
         if (townData.isFull()) {
             TanChatUtils.message(player, Lang.INVITATION_TOWN_FULL.translate(langType));
