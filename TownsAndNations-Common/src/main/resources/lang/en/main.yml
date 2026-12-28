@@ -345,7 +345,6 @@ language:
   NEWSLETTER_SHOW_ONLY_UNREAD: "Show only unread news"
   #Town menu - no town
   GUI_NO_TOWN_CREATE_NEW_TOWN: "§aCreate a new town"
-  GUI_NO_TOWN_CREATE_NEW_TOWN_DESC1: "§fCost : §6{0}{MONEY_CHAR}"
   GUI_NO_TOWN_JOIN_A_TOWN: "§aJoin a town"
   GUI_NO_TOWN_JOIN_A_TOWN_DESC1: "§fThere are currently §e{0}§f towns in total"
   #Town menu - have town
@@ -691,6 +690,11 @@ language:
   REQUIREMENT_TERRITORY_LEADER_POSITIVE: "§a- Leader of the territory"
   REQUIREMENT_COST_NEGATIVE: "§c- Cost : {0}{MONEY_CHAR}"
   REQUIREMENT_COST_POSITIVE: "§a- Cost : {0}{MONEY_CHAR}"
+  REQUIREMENT_MISSING_TERRITORY: "§c- Missing territory"
+  REQUIREMENT_PERMISSION_MISSING : "§c- Missing permissions"
+  REQUIREMENT_PERMISSION_OK : "§a- Permission granted"
+  REQUIREMENT_NO_OVERLORD_NEGATIVE : "§c- You cannot be a vassal of {0}"
+  REQUIREMENT_NO_OVERLORD_POSITIVE: "§a- No overlord"
   REQUIREMENT_MAIN_LEVEL_NEGATIVE: "§c- Level required : {0}/{1}"
   REQUIREMENT_MAIN_LEVEL_POSITIVE: "§a- Level required : {0}/{1}"
   REQUIREMENT_UPGRADE_LEVEL_NEGATIVE: "§c- Upgrade level required : {0} {1}/{2}"
@@ -877,13 +881,11 @@ language:
   #Region GUI
   GUI_ADMIN_PLAYER_ICON: "§aManage player"
   GUI_REGION_CREATE: "§aCreate a region"
-  GUI_REGION_CREATE_DESC1: "§fCost: §6{0}{MONEY_CHAR}"
   GUI_REGION_CREATE_DESC2: "§fLeft click to create a new region with your town as regional capital"
   GUI_REGION_BROWSE: "§aBrowse region"
   GUI_REGION_BROWSE_DESC1: "§fThere are {0} regions in total"
   GUI_REGION_BROWSE_DESC2: "§fLeft click to open the region browser"
   GUI_NATION_CREATE: "§aCreate a nation"
-  GUI_NATION_CREATE_DESC1: "§fCost: §6{0}{MONEY_CHAR}"
   GUI_NATION_CREATE_DESC2: "§fLeft click to create a new nation with your region as capital"
   GUI_NATION_BROWSE: "§aBrowse nation"
   GUI_NATION_BROWSE_DESC1: "§fThere are {0} nations in total"

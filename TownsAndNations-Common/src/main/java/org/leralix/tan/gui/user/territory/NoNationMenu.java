@@ -6,15 +6,19 @@ import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.territory.Region;
 import org.leralix.tan.gui.BasicGui;
 import org.leralix.tan.gui.cosmetic.IconKey;
+import org.leralix.tan.gui.cosmetic.type.IconBuilder;
 import org.leralix.tan.gui.scope.BrowseScope;
+import org.leralix.tan.gui.service.requirements.LeaderRequirement;
+import org.leralix.tan.gui.service.requirements.MissingTerritoryRequirement;
+import org.leralix.tan.gui.service.requirements.MoneyRequirement;
+import org.leralix.tan.gui.service.requirements.PermissionRequirement;
 import org.leralix.tan.gui.user.MainMenu;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.listeners.chat.PlayerChatListenerStorage;
 import org.leralix.tan.listeners.chat.events.CreateNation;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.text.TanChatUtils;
-
-import static org.leralix.lib.data.SoundEnum.NOT_ALLOWED;
 
 public class NoNationMenu extends BasicGui {
 
@@ -34,44 +38,28 @@ public class NoNationMenu extends BasicGui {
     private GuiItem getCreateNationButton() {
         int nationCost = Constants.getNationCost();
 
-        return iconManager.get(IconKey.CREATE_NATION_ICON)
+        IconBuilder iconBuilder = iconManager.get(IconKey.CREATE_NATION_ICON)
                 .setName(Lang.GUI_NATION_CREATE.translate(tanPlayer))
-                .setDescription(
-                        Lang.GUI_NATION_CREATE_DESC1.get(Integer.toString(nationCost)),
-                        Lang.GUI_NATION_CREATE_DESC2.get()
-                )
+                .setDescription(Lang.GUI_NATION_CREATE_DESC2.get())
                 .setAction(action -> {
-                    if (!player.hasPermission("tan.base.nation.create")) {
-                        TanChatUtils.message(player, Lang.PLAYER_NO_PERMISSION.translate(tanPlayer), NOT_ALLOWED);
-                        return;
-                    }
-
-                    if (!tanPlayer.hasRegion()) {
-                        TanChatUtils.message(player, Lang.PLAYER_NO_REGION.translate(tanPlayer), NOT_ALLOWED);
-                        return;
-                    }
-
-                    Region regionData = tanPlayer.getRegion();
-                    if (!regionData.isLeader(tanPlayer)) {
-                        TanChatUtils.message(player, Lang.PLAYER_ONLY_LEADER_CAN_PERFORM_ACTION.translate(tanPlayer), NOT_ALLOWED);
-                        return;
-                    }
-
-                    if (regionData.haveOverlord()) {
-                        TanChatUtils.message(player, Lang.TOWN_ALREADY_HAVE_OVERLORD.translate(tanPlayer), NOT_ALLOWED);
-                        return;
-                    }
-
-                    double regionMoney = regionData.getBalance();
-                    if (regionMoney < nationCost) {
-                        TanChatUtils.message(tanPlayer, Lang.TERRITORY_NOT_ENOUGH_MONEY.get(regionData.getColoredName(), Double.toString(nationCost - regionMoney)));
-                        return;
-                    }
-
                     TanChatUtils.message(player, Lang.WRITE_IN_CHAT_NEW_NATION_NAME.translate(tanPlayer));
                     PlayerChatListenerStorage.register(player, langType, new CreateNation(nationCost));
-                })
-                .asGuiItem(player, langType);
+                });
+
+
+        Region regionOfPlayer = tanPlayer.getRegion();
+        if (regionOfPlayer == null) {
+            iconBuilder.setRequirements(new MissingTerritoryRequirement());
+        } else {
+            iconBuilder.setRequirements(
+                    new MoneyRequirement(regionOfPlayer, nationCost, TransactionType.TERRITORY_CREATION),
+                    new PermissionRequirement(player, "tan.base.nation.create"),
+                    new LeaderRequirement(regionOfPlayer, tanPlayer),
+                    new TerritoryNoOverlord(regionOfPlayer)
+            );
+        }
+
+        return iconBuilder.asGuiItem(player, langType);
     }
 
     private GuiItem getBrowseNationsButton() {

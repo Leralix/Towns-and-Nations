@@ -1,24 +1,35 @@
 package org.leralix.tan.gui.service.requirements;
 
-import org.leralix.tan.storage.database.transactions.TransactionType;
-import org.leralix.tan.economy.TreasuryService;
 import org.leralix.tan.TownsAndNations;
+import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.Territory;
+import org.leralix.tan.economy.MoneyAccount;
+import org.leralix.tan.economy.PlayerMoneyAccount;
+import org.leralix.tan.economy.TerritoryMoneyAccount;
+import org.leralix.tan.economy.TreasuryService;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.lang.Placeholder;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.leralix.tan.utils.text.NumberUtil;
 
 public class MoneyRequirement extends IndividualRequirementWithCost {
 
-    private final Territory territoryData;
+    private final MoneyAccount moneyAccount;
     private final double amount;
     private final TransactionType transactionType;
 
+
+    public MoneyRequirement(ITanPlayer player, double amount, TransactionType transactionType) {
+        this(new PlayerMoneyAccount(player), amount, transactionType);
+    }
+    public MoneyRequirement(Territory territory, double amount, TransactionType transactionType) {
+        this(new TerritoryMoneyAccount(territory), amount, transactionType);
+    }
     /**
      * @param transactionType Reason of the payment, shown in the transaction history
      */
-    public MoneyRequirement(Territory territoryData, double amount, TransactionType transactionType) {
-        this.territoryData = territoryData;
+    private MoneyRequirement(MoneyAccount moneyAccount, double amount, TransactionType transactionType) {
+        this.moneyAccount = moneyAccount;
         this.amount = amount;
         this.transactionType = transactionType;
     }
@@ -38,7 +49,7 @@ public class MoneyRequirement extends IndividualRequirementWithCost {
 
     @Override
     public boolean isInvalid() {
-        return territoryData.getBalance() < getCost();
+        return moneyAccount.getBalance() < getCost();
     }
 
     public double getCost() {
@@ -50,7 +61,7 @@ public class MoneyRequirement extends IndividualRequirementWithCost {
         double cost = getCost();
         TreasuryService treasury = TownsAndNations.getPlugin().getTreasuryService();
         treasury.transfer(transactionType, cost)
-                .from(treasury.account(territoryData))
+                .from(moneyAccount)
                 .execute();
     }
 }

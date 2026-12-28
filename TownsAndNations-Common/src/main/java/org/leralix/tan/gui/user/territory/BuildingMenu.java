@@ -1,10 +1,9 @@
 package org.leralix.tan.gui.user.territory;
 
-import org.leralix.tan.storage.database.transactions.TransactionType;
-import org.leralix.tan.TownsAndNations;
 import dev.triumphteam.gui.guis.GuiItem;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.leralix.tan.TownsAndNations;
 import org.leralix.tan.data.building.Building;
 import org.leralix.tan.data.territory.Territory;
 import org.leralix.tan.data.territory.Town;
@@ -20,6 +19,7 @@ import org.leralix.tan.lang.FilledLang;
 import org.leralix.tan.lang.Lang;
 import org.leralix.tan.listeners.interact.events.CreateFortEvent;
 import org.leralix.tan.listeners.interact.events.property.CreateTerritoryPropertyEvent;
+import org.leralix.tan.storage.database.transactions.TransactionType;
 import org.leralix.tan.utils.constants.Constants;
 import org.leralix.tan.utils.text.TanChatUtils;
 
