@@ -105,17 +105,17 @@ public class TanEconomyVault extends TanEconomyStandalone implements Economy {
 
     @Override
     public boolean has(OfflinePlayer offlinePlayer, double v) {
-        return getBalance(offlinePlayer) > v;
+        return getBalance(offlinePlayer) >= v;
     }
 
     @Override
     public boolean has(String s, String s1, double v) {
-        return getBalance(s) > v;
+        return getBalance(s) >= v;
     }
 
     @Override
     public boolean has(OfflinePlayer offlinePlayer, String s, double v) {
-        return getBalance(offlinePlayer) > v;
+        return getBalance(offlinePlayer) >= v;
     }
 
     @Override
