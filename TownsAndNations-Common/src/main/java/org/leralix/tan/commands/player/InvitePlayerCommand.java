@@ -88,7 +88,6 @@ public class InvitePlayerCommand extends PlayerSubCommand {
         invite(player, invite);
     }
 
-    /** Convida um jogador online para a cidade de quem convida. Também usado pelo menu de membros. */
     public void invite(Player player, Player invite) {
         ITanPlayer tanPlayer = playerDataStorage.get(player);
         Town townData = townStorage.get(tanPlayer);

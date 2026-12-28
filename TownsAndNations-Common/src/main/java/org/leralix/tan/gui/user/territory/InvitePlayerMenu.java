@@ -16,7 +16,6 @@ import org.leralix.tan.utils.text.TanChatUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Lista os jogadores online sem cidade; clicar em um deles envia o convite, como o comando /tan invite. */
 public class InvitePlayerMenu extends IteratorGUI {
 
     private final Town townData;
