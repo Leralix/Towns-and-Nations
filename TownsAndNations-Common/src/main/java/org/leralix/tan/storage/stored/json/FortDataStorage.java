@@ -13,13 +13,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class FortDataStorage extends JsonStorage<Fort> implements FortStorage {
+public class FortDataStorage extends JsonStorage<FortData> implements FortStorage {
 
     private int newFortID;
     public FortDataStorage() {
         super(
                 "Forts.json",
-                new TypeToken<HashMap<String, Fort>>() {
+                new TypeToken<HashMap<String, FortData>>() {
                 }.getType(),
                 new GsonBuilder()
                         .setPrettyPrinting()
