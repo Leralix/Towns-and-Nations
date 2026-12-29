@@ -5,8 +5,15 @@ import org.junit.jupiter.api.Test;
 import org.leralix.tan.BasicTest;
 import org.leralix.tan.data.player.ITanPlayer;
 import org.leralix.tan.data.territory.rank.RankData;
+import org.leralix.tan.data.upgrade.TerritoryStats;
+import org.leralix.tan.data.upgrade.rewards.numeric.TownPlayerCap;
+
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.when;
 
 class TownDataTest extends BasicTest {
 
@@ -76,5 +83,19 @@ class TownDataTest extends BasicTest {
         assertEquals(0, townData.getBalance());
         assertEquals(0, townData.getDefaultRank().getNumberOfPlayer());
         assertEquals(Material.SKELETON_SKULL, townData.getIcon().getType());
+    }
+
+    @Test
+    void townIsFullWhenNextPlayerExceedsCapacity() {
+        TownData townData = spy(new TownData("T1", "testTown"));
+        TerritoryStats territoryStats = mock(TerritoryStats.class);
+        when(townData.getNewLevel()).thenReturn(territoryStats);
+        when(territoryStats.getStat(TownPlayerCap.class)).thenReturn(new TownPlayerCap(1, false));
+
+        assertFalse(townData.isFull());
+
+        townData.getPlayerIDList().add(UUID.randomUUID());
+
+        assertTrue(townData.isFull());
     }
 }

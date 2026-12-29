@@ -71,7 +71,7 @@ public class LandmarkNoOwnerMenu extends BasicGui {
 
         LandmarkCap landmarkCap = playerTown.getNewLevel().getStat(LandmarkCap.class);
         int currentLandmarkCount = TownsAndNations.getPlugin().getLandmarkStorage().getLandmarkOf(playerTown).size();
-        if (!landmarkCap.canDoAction(currentLandmarkCount)) {
+        if (!landmarkCap.canDoAction(currentLandmarkCount + 1)) {
             isRequirementsMet = false;
             description.add(Lang.GUI_LANDMARK_TOWN_FULL.get());
         }

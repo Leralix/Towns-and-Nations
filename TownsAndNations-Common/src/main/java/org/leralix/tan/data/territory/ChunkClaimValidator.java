@@ -37,7 +37,7 @@ public class ChunkClaimValidator {
             return ClaimChunkValidationResult.failure(Lang.CHUNK_BIOME_NOT_ALLOWED.get());
         }
 
-        if (!territory.getChunkLimit().canDoAction(nbOfClaimedChunks)) {
+        if (!territory.getChunkLimit().canDoAction(nbOfClaimedChunks + 1)) {
             return ClaimChunkValidationResult.failure(Lang.MAX_CHUNK_LIMIT_REACHED.get());
         }
 

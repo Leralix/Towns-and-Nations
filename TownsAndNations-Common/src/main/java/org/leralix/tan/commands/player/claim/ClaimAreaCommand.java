@@ -86,6 +86,12 @@ public class ClaimAreaCommand extends PlayerSubCommand {
         }
 
         ChunkLimit chunkLimit = territory.getChunkLimit();
+        int currentClaimedChunks = territory.getNumberOfClaimedChunk();
+
+        if (!chunkLimit.canDoAction(currentClaimedChunks + 1)) {
+            TanChatUtils.message(tanPlayer, Lang.MAX_CHUNK_LIMIT_REACHED);
+            return;
+        }
 
         int maxIteration = Constants.getClaimAreaChunkLimit();
         if(!chunkLimit.unlimited()){
@@ -101,13 +107,8 @@ public class ClaimAreaCommand extends PlayerSubCommand {
 
         WildernessPolygon polygon = optPolygon.get();
 
-        if(!chunkLimit.canDoAction(polygon.size())){
-            TanChatUtils.message(tanPlayer,
-                    Lang.TERRITORY_NOT_ENOUGH_MONEY.get(
-                            territory.getColoredName(),
-                            Double.toString(territory.getBalance() - (polygon.size() * territory.getClaimCost()))
-                    )
-            );
+        if(!chunkLimit.canDoAction(currentClaimedChunks + polygon.size())){
+            TanChatUtils.message(tanPlayer, Lang.MAX_CHUNK_LIMIT_REACHED);
             return;
         }
 

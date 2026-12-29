@@ -188,4 +188,29 @@ class ChunkUtilTest extends BasicTest {
         assertTrue(claimStorage.getAllChunks().contains(firstChunk));
         assertTrue(claimStorage.getAllChunks().contains(middleChunk));
     }
+
+    @Test
+    void wildernessNeighborPreventsSurroundedBySameTerritory() {
+        Town townData = townStorage.newTown("town");
+
+        claimStorage.claimTownChunk(world.getChunkAt(0, -1), townData.getID());
+        claimStorage.claimTownChunk(world.getChunkAt(-1, 0), townData.getID());
+        claimStorage.claimTownChunk(world.getChunkAt(0, 1), townData.getID());
+
+        assertFalse(claimStorage.isAllAdjacentChunksClaimedBySameTerritory(
+                world.getChunkAt(0, 0), townData.getID()));
+    }
+
+    @Test
+    void allAlliedNeighborsAllowSurroundedBySameTerritory() {
+        Town townData = townStorage.newTown("town");
+
+        claimStorage.claimTownChunk(world.getChunkAt(0, -1), townData.getID());
+        claimStorage.claimTownChunk(world.getChunkAt(-1, 0), townData.getID());
+        claimStorage.claimTownChunk(world.getChunkAt(0, 1), townData.getID());
+        claimStorage.claimTownChunk(world.getChunkAt(1, 0), townData.getID());
+
+        assertTrue(claimStorage.isAllAdjacentChunksClaimedBySameTerritory(
+                world.getChunkAt(0, 0), townData.getID()));
+    }
 }

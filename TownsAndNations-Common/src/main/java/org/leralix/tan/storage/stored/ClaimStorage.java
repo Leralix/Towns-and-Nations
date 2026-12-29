@@ -110,14 +110,9 @@ public interface ClaimStorage {
         for (String adjacentChunkKey : getAdjacentChunkKeys(chunk)) {
             IClaimedChunk adjacentIClaimedChunk = get(adjacentChunkKey);
 
-            if (adjacentIClaimedChunk == null) {
+            if (!(adjacentIClaimedChunk instanceof TerritoryChunk territoryChunk)
+                    || !Objects.equals(territoryChunk.getOccupierID(), territoryID)) {
                 return false;
-            }
-
-            if (adjacentIClaimedChunk instanceof TerritoryChunk territoryChunk) {
-                if (!territoryChunk.getOccupierID().equals(territoryID)) {
-                    return false;
-                }
             }
         }
         return true;

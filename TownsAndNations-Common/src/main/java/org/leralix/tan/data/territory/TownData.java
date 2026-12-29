@@ -244,7 +244,7 @@ public class TownData extends TerritoryData implements Town {
 
     @Override
     public boolean isFull() {
-        return !getNewLevel().getStat(TownPlayerCap.class).canDoAction(this.townPlayerListId.size());
+        return !getNewLevel().getStat(TownPlayerCap.class).canDoAction(this.townPlayerListId.size() + 1);
     }
 
     @Override
