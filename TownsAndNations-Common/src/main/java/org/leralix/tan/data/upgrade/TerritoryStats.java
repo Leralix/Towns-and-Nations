@@ -4,6 +4,7 @@ import org.leralix.tan.data.upgrade.rewards.AggregatableStat;
 import org.leralix.tan.data.upgrade.rewards.IndividualStat;
 import org.leralix.tan.data.upgrade.rewards.StatsType;
 import org.leralix.tan.data.upgrade.rewards.bool.EnableMobBan;
+import org.leralix.tan.data.upgrade.rewards.bool.EnableWarDeclaration;
 import org.leralix.tan.data.upgrade.rewards.bool.EnableTownSpawn;
 import org.leralix.tan.data.upgrade.rewards.list.BiomeStat;
 import org.leralix.tan.data.upgrade.rewards.list.PermissionList;
@@ -122,6 +123,7 @@ public class TerritoryStats {
             allStats.add(getStat(LandmarkBonus.class));
             allStats.add(getStat(EnableTownSpawn.class));
             allStats.add(getStat(EnableMobBan.class));
+            allStats.add(getStat(EnableWarDeclaration.class));
         }
         allStats.add(getStat(PermissionList.class));
         allStats.add(getStat(BiomeStat.class));

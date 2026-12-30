@@ -65,6 +65,13 @@ public class DeclareWarMenu extends IteratorGUI {
                         return;
                     }
 
+                    if (Constants.isWarRequiringUpgrade()
+                            && territoryData instanceof org.leralix.tan.data.territory.Town
+                            && !territoryData.getNewLevel().getStat(org.leralix.tan.data.upgrade.rewards.bool.EnableWarDeclaration.class).isEnabled()) {
+                        TanChatUtils.message(tanPlayer, Lang.TERRITORY_NOT_ENOUGH_LEVEL.get(Lang.UNLOCK_WAR_DECLARATION), SoundEnum.NOT_ALLOWED);
+                        return;
+                    }
+
                     int nbAllies = iterateTerritory.getRelations().getTerritoriesIDWithRelation(TownRelation.ALLIANCE).size();
 
                     List<FilledLang> confirmDescription = new ArrayList<>();

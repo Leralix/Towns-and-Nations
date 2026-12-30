@@ -103,6 +103,7 @@ public class Constants {
     //Wars
     private static boolean simpleWarMode;
     private static int warDeclareCost;
+    private static boolean warRequiresUpgrade;
     private static boolean enableLeavingWars;
     private static WarTimeSlot warTimeSlot;
     private static double warBoundaryRadius;
@@ -265,6 +266,7 @@ public class Constants {
         //Attacks
         simpleWarMode = config.getBoolean("simpleWarMode");
         warDeclareCost = config.getInt("warDeclareCost", 1000);
+        warRequiresUpgrade = config.getBoolean("warRequiresUpgrade", false);
         enableLeavingWars = config.getBoolean("enableLeavingWars", true);
         warTimeSlot = new WarTimeSlot(
                 config.getStringList("allowedTimeSlotsWar"),
@@ -762,6 +764,11 @@ public class Constants {
 
     public static PermissionAtWars getPermissionAtWars() {
         return permissionAtWars;
+    }
+
+    /** If true, a town can only declare wars after buying an upgrade with the UNLOCK_WAR_DECLARATION benefit. */
+    public static boolean isWarRequiringUpgrade() {
+        return warRequiresUpgrade;
     }
 
     public static int getWarDeclareCost() {
